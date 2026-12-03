@@ -478,7 +478,6 @@
   "워윅": "Warwick",
   "Warwick": "Warwick",
   "워웍": "Warwick",
-  "똥개": "Warwick",
   "WW": "Warwick",
   "자야": "Xayah",
   "Xayah": "Xayah",
@@ -1222,5 +1221,12 @@
    "ko": "자이라",
    "en": "Zyra"
   }
+ },
+ "ambiguous": {
+  "똥개": [
+   "Warwick",
+   "Nasus",
+   "Naafiri"
+  ]
  }
 }

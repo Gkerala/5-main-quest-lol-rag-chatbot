@@ -38,7 +38,8 @@ def split_names(cell: str):
 def build_aliases():
     """별명 → 챔피언 ID, 그리고 챔피언 ID → 공식 이름(한·영)."""
     champions, names = {}, {}
-    for cells in table_rows((DATA / "aliases_draft.md").read_text(encoding="utf-8")):
+    single = (DATA / "aliases_draft.md").read_text(encoding="utf-8").split("## 여러 챔피언을 가리키는 별명")[0]
+    for cells in table_rows(single):
         cid, ko, en, ko_alias, en_alias, check = cells[:6]
         names[cid] = {"ko": ko, "en": en}
         for name in [ko, en, *split_names(ko_alias), *split_names(en_alias)]:
@@ -96,6 +97,13 @@ def build_slang():
     return chunks, players
 
 
+def build_ambiguous() -> dict:
+    """여러 챔피언을 가리키는 별명 → 후보 챔피언 ID 목록 (예: 똥개 → 워윅·나서스·나피리)."""
+    md = (DATA / "aliases_draft.md").read_text(encoding="utf-8")
+    part = md.split("## 여러 챔피언을 가리키는 별명")[1] if "## 여러 챔피언을 가리키는 별명" in md else ""
+    return {cells[0]: [x.strip() for x in cells[1].split(",")] for cells in table_rows(part) if len(cells) >= 2}
+
+
 def build_notes() -> list:
     """제작자 정리 저장소(data/maker_notes.md): 여러 뜻 + 분류 + 근거 링크. 근거 링크가 있으면 첫 링크를 url로."""
     chunks = []
@@ -124,14 +132,16 @@ def main() -> None:
     champions, names = build_aliases()
     chunks, players = build_slang()
     chunks += build_notes()
+    ambiguous = build_ambiguous()
     (ROOT / "app" / "public").mkdir(parents=True, exist_ok=True)
     for target in (DATA / "aliases.json", ROOT / "app" / "public" / "aliases.json"):
         target.write_text(
-            json.dumps({"champions": champions, "players": players, "names": names}, ensure_ascii=False, indent=1),
+            json.dumps({"champions": champions, "players": players, "names": names, "ambiguous": ambiguous}, ensure_ascii=False, indent=1),
             encoding="utf-8")
     (DATA / "chunks").mkdir(exist_ok=True)
     (DATA / "chunks" / "term.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
-    assert champions["똥개"] == "Warwick" and champions["블츠"] == "Blitzcrank"
+    assert champions["블츠"] == "Blitzcrank" and "똥개" not in champions
+    assert ambiguous.get("똥개") == ["Warwick", "Nasus", "Naafiri"]
     assert "문즈리얼" not in champions, "보류한 별명이 들어갔다"
     assert players.get("역천괴") == "Keria"
     print(f"aliases: champions={len(champions)} players={len(players)} / term chunks={len(chunks)}")

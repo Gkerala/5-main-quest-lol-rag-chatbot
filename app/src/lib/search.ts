@@ -10,9 +10,10 @@ export type Aliases = {
   champions: Record<string, string>;
   players: Record<string, string>;
   names: Record<string, { ko: string; en: string }>;
+  ambiguous?: Record<string, string[]>; // 여러 챔피언을 가리키는 별명(예: 똥개 → 워윅·나서스·나피리)
 };
 export type Hit = { chunk: Chunk; score: number; method: "vector" | "bm25" | "rrf" };
-export type Rewrite = { from: string; to: string; kind: "alias" | "typo" | "player" };
+export type Rewrite = { from: string; to: string; kind: "alias" | "typo" | "player" | "ambiguous" };
 
 export const WEAK_THRESHOLD = 0.55;
 export const VECTOR_TOP = 10;
@@ -91,6 +92,13 @@ export function rewriteQuery(query: string, aliases: Aliases): { query: string; 
     const base = stripParticle(tok);
     const rest = tok.slice(base.length);
     const key = squash(base);
+    const many = aliases.ambiguous?.[base] ?? aliases.ambiguous?.[key];
+    if (many) {
+      many.forEach((id) => entities.add(id));
+      const names = many.map(nameOf);
+      rewrites.push({ from: base, to: names.join("·"), kind: "ambiguous" });
+      return names.join(" ") + rest;
+    }
     if (players.has(key)) {
       rewrites.push({ from: base, to: players.get(key)!, kind: "player" });
       return `${base}(${players.get(key)})${rest}`;

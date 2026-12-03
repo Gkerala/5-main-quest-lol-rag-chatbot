@@ -209,7 +209,7 @@ export default function App() {
             <div className="bubble user">{t.question}</div>
             <div className="bubble bot">
               {t.rewrites.map((r, i) => (
-                <div key={i} className="rewrite">↻ '{r.from}' → <b>{r.to}</b>{r.kind === "typo" ? " (오타로 보고 고침)" : ""}</div>
+                <div key={i} className="rewrite">↻ '{r.from}' → <b>{r.to}</b>{r.kind === "typo" ? " (오타로 보고 고침)" : r.kind === "ambiguous" ? " (여러 챔피언을 가리킬 수 있는 말이라 모두 찾았어요)" : ""}</div>
               ))}
               <Stages stage={t.stage} running={t.status === "running"} />
               {t.latest && (

@@ -167,7 +167,7 @@
 | Viktor | 빅토르 | Viktor | | | - |
 | Vladimir | 블라디미르 | Vladimir | 블라디 | Vlad | |
 | Volibear | 볼리베어 | Volibear | 볼베, 볼리, 곰 | Voli | ? 곰 |
-| Warwick | 워윅 | Warwick | 워웍, 똥개 | WW | 사용자: 똥개 |
+| Warwick | 워윅 | Warwick | 워웍 | WW | (똥개는 아래 여러 챔피언 별명) |
 | Xayah | 자야 | Xayah | | | - |
 | Xerath | 제라스 | Xerath | | | - |
 | XinZhao | 신 짜오 | Xin Zhao | 짜오 | Xin | |
@@ -184,3 +184,10 @@
 | Zilean | 질리언 | Zilean | 질리, 질리안 | Zil | ? 질리안 |
 | Zoe | 조이 | Zoe | | | - |
 | Zyra | 자이라 | Zyra | | | - |
+
+## 여러 챔피언을 가리키는 별명
+문맥에 따라 가리키는 챔피언이 달라지는 별명. 검색할 때는 후보 챔피언을 모두 찾고, 답변에서 후보를 밝힌다.
+
+| 별명 | 후보 (ID) | 성격 | 메모 |
+|---|---|---|---|
+| 똥개 | Warwick, Nasus, Naafiri | 비하 | 개 모습의 챔피언(워윅, 나서스, 나피리)을 낮잡아 부르는 말. 롤 유저는 문맥으로 구분한다 (사용자 확인 2026-12-03) |
