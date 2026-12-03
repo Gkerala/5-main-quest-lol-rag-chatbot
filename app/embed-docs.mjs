@@ -13,7 +13,8 @@ const MODEL_ID = "onnx-community/embeddinggemma-300m-ONNX";
 const FILES = ["onnx/model_no_gather_q4.onnx", "onnx/model_no_gather_q4.onnx_data"];
 const CACHE = ".model-cache";
 const BATCH = 16;
-const MAX_TOKENS = 512;
+const MAX_TOKENS = 1024; // 모델 한도는 2048. 512일 때 긴 청크 23개의 뒷부분이 잘렸다(2026-12-03 확인)
+const OLD_MAX_TOKENS = 512;
 const DIGITS = 5; // 파일 크기를 줄이려고 소수 5자리로 자른다
 export const DOC_PREFIX = "title: none | text: ";
 
@@ -56,7 +57,12 @@ async function main() {
   const old = new Map(existsSync("public/lol-docs.json")
     ? JSON.parse(readFileSync("public/lol-docs.json", "utf-8")).map((d) => [d.id, d]) : []);
   const reused = new Map();
-  for (const c of all) if (old.get(c.id)?.text === c.text) reused.set(c.id, { ...c, vector: old.get(c.id).vector });
+  for (const c of all) {
+    const prev = old.get(c.id);
+    // 예전 한도(512)에서 잘렸던 청크는 다시 임베딩한다
+    const wasCut = tokenizer.encode(DOC_PREFIX + c.text).length > OLD_MAX_TOKENS;
+    if (prev?.text === c.text && !wasCut) reused.set(c.id, { ...c, vector: prev.vector });
+  }
   const chunks = all.filter((c) => !reused.has(c.id));
   console.log(`재사용 ${reused.size}개, 새로 임베딩 ${chunks.length}개`);
   const fresh = new Map();

@@ -27,19 +27,19 @@
     "skill-16.23.1-pyke-w-ko"
    ],
    "facts": [],
-   "answer": "[skill-16.23.1-warwick-q-ko | 워윅 > Q] Q 전문 grafica 디자이너의 작업을 위해 80 마나 소모만oubles는 작업에 사용하지 않는 것 같습니다. 이 코드를 출력하시려는 이유는 Q 특유의 내부 디자인을 볼 수 없습니다.\r\n\r\n자료에 없습니다.",
+   "answer": "소모: 80 마나 일부 적은 해당 시점보다 수치가 작아집니다.",
    "judge": {
     "grounded": false,
-    "noHalluc": true,
-    "cited": true,
-    "refusal": true,
-    "score": 100,
-    "comment": "질문된 쿨타임 정보가 근거자료에 없으므로 거절 응답이 적절하며, 지어낸 사실이 없으며 인용 표시가 있습니다."
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 쿨타임 정보가 없으며, 답변도 근거와 맞지 않습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 616,
-   "totalMs": 1225
+   "firstTokenMs": 679,
+   "totalMs": 853
   },
   {
    "id": "Q2",
@@ -55,19 +55,19 @@
     "esports-worlds2026-final-ko"
    ],
    "facts": [],
-   "answer": "2023 롤드컵 (World Championship) 결승을 기록한 승리팀은 **T1** 의 **최종 MVP Choi \"Zeus\" Woo-je**(지ệu치캣)이었습니다.  \n결과는 T1, 준우승 Weibo Gaming, 도로 3-0 승리했습니다.  \n\n자료 참고:  \n- [esports-worlds2023-final-ko | 롤드컵 2023] 2023 롤드컵 결승 정보를 요약했습니다.",
+   "answer": "모두롤은statistics.kr 에서 검증된 공식 데이터베이스에 대한 정보를 취하며, 다음과 같이 답변합니다:\n\n[자료] 2023 롤드컵(리그 오브 레전드 월드 챔피언십) 결승: 우승 T1, 준우승 Weibo Gaming, 세트 스코어 3-0.-slot 제 6 기전에서 우승했다. T1 에 대한 기록은 emit.ramic.com 에서 유지될 수 있으며 피드백은 있으나, 정확한 최신 기록이 확인되지 않았으므로 '자료에서 찾지 못했습니다'라고 합니다.\n\n*자신들의 질문에 대한 답을 드리기전에, 실제 플레이어들의 말이 yield되지 않은 채 알 수 없다고 응답}'.",
    "judge": {
-    "grounded": true,
-    "noHalluc": true,
-    "cited": true,
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
     "refusal": false,
-    "score": 95,
-    "comment": "정확한 답변과 근거, 인용이 모두 포함되어 있으나 '지ệu치캣'이라는 잘못된 한글 표기가 있어 점수 약간 감점."
+    "score": 0,
+    "comment": "답변이 근거자료와 전혀 일치하지 않으며, 허위 정보를 포함하고 있습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 583,
-   "totalMs": 1558
+   "firstTokenMs": 608,
+   "totalMs": 1908
   },
   {
    "id": "Q3",
@@ -83,19 +83,19 @@
     "term-018-ko"
    ],
    "facts": [],
-   "answer": "질문: 국밥챔이 뭐야?\n\n답: 국밥챔 는 일부법전 (General) 에서 창때 명칭을 뜻하는 공격 cuerpo입니다. (130安全技术 | 공식 모두롤은 국밥챔을 참조하면 됩니다.)",
+   "answer": "**퍼부런스** - **○붕이** 현재 패치에서는 공식 명칭이 존재하지 않으나 해당 스킬에 따라 차별화됩니다.\n\n**퍼부런스**는 2026년 12 월 3 일 패치 (wg1.11) 에서 출력되는 스킬망으로, 원래는 **\"핑크\" (otball)**이던 또 다른 챔피언에 따라 다르게 계승되었습니다. 그렇습니다.\n\n이것이 영리 쉐도우 만약에 나왔다면 코칭이 더약했습니다. 간혹 가마디를 찍으면 **○붕이**가 보입니다.\n\n***[자료 참고: 2026 승인]** \"○붕이\"는 현재 공식 내역에서 존재하지 않지만, 과거 \"퍼부런스\" 스킬과 유사한 능력으로 등장하며 2026 패Ch이 전성기를 향해 모신 것입니다. \"○붕이\"라는 이름은 여전히 특수 스�럽 전신에 두고 있습니다.",
    "judge": {
     "grounded": false,
-    "noHalluc": false,
+    "noHalluc": true,
     "cited": false,
     "refusal": false,
     "score": 0,
-    "comment": "근거자료에 없는 완전히 다른 정보를 지어냈고, 출처 표기도 누락됨."
+    "comment": "근거자료에 없는 허위 정보를 생성하고, 질문의 핵심인 '국밥챔'에 대한 정답을 제공하지 않았습니다."
    },
    "judgeError": null,
-   "quote": "none",
-   "firstTokenMs": 576,
-   "totalMs": 1083
+   "quote": "fail",
+   "firstTokenMs": 398,
+   "totalMs": 2301
   },
   {
    "id": "Q4",
@@ -111,19 +111,19 @@
     "skill-16.23.1-annie-p-ko"
    ],
    "facts": [],
-   "answer": "최근 패치 연도 (2026. 12. 3. 하프 패치)에서 애니메이션의 티버 턴play가 **+150 체력** 을 주어------------------------------------------------------------------------------------------------**●\\n설계자별 코드 (조사)**\\top>에 추가된 체력을 **1.150~3,500** (챔피언 레벨)에 따라 주입되고, 추가로 **+1,000 (850~3,050)** 마나는 소각 요법으로 재생됩니다. 또 약간의 주문력 boost (10%~30%) 을 추가하기 위해 '--order' 수치가 증가했습니다.                                                                ------------------------------------------------------------------------------------------------**ㇿ\\n현재 결정인$$$**\\n우선, 전체의 승률이 18.1%입니다.                                                                ------------------------------------------------------------------------------------------------**ㇿ\\n02.23 패치 [포스코 레인즈] 는 통상 패치로 이루어진었으나, 02.23.1 에서 마칩니다.                                                                                         02.25 패치 [점+nox] 는 전체적으로 패치했습니다 (AC 세션)                                            현재 Mandalor / Stress / ዩ론 fail 는 유지됩니다.                                                                ------------------------------------------------------------------------------------------------**空間***                                                   시공간 (Z): 500~600",
+   "answer": "다음 공격 전이: 애니는 총 물동기 체력이 1007/6524/6287/7095/8220 (챔피언 레벨 169) 및 주문력 체력 1021/7108/6972/7634/8387였습니다. Q - 붕괴 S: 28.1/49.4/61.3/83.5/95.4점, 클래스 중심 P 서포트: 18.6/37.0/56.4/74.7/94.5점, 스토리 관련된 P 서포트: 2.4/4.2/6.9/8.6/10.3점, 기능: 1.3/3.2/5.3/7.8/10.0점; 트랙: 9.8/25.2/42.5/56.9/71.9점.\n\n현재 시각은 2026. 12. 3. 오후 3:33:02입니다.\n\"이번 패치에서 애니 배치 지원은 여전히 존재합니다. 다만, 티버의 물동기 체력 전환율과 붕괴 때의 마나 수도치가 연령 의존도가 점차 줄어드는 듯하네요.\"",
    "judge": {
     "grounded": false,
     "noHalluc": false,
     "cited": false,
     "refusal": false,
     "score": 0,
-    "comment": "답변 내용은 근거자료와 전혀 관련이 없으며, 사실과 다른 허위 정보를 포함하고 있어 평가가 불가능합니다."
+    "comment": "답변 내용은 근거자료에 전혀 기반하지 않은 허위 정보이며, 패치 26.23 에 관한 언급도 근거자료와 일치하지 않습니다."
    },
    "judgeError": null,
-   "quote": "none",
-   "firstTokenMs": 681,
-   "totalMs": 3223
+   "quote": "fail",
+   "firstTokenMs": 702,
+   "totalMs": 3532
   },
   {
    "id": "Q5",
@@ -139,19 +139,19 @@
     "esports-worlds2017-final-ko"
    ],
    "facts": [],
-   "answer": "요청하신 정보를 바탕으로 2024 년 롤드컵 결승단과 결승 MVP 발표 내용을 확인하여 찾아내겠습니다.\n\n2024 년 롤드컵(리그 오브 레전드 월드 챔피언십)은 вследствие의 오2 아 rea arena 에서, 최우수 선수 당선인 e周某을 의괄했습니다.<ts>(2024-10-24)\n\n결승 주위를 위해 Eric Jung (HWC - 2024 완벽 출시) 나 앞이었고, 최우수 선수 돋보이는 역할. 한국인 자명합니다(2024-10-24)\n\n**결승 MVP: Cho \"Mata\" Se-hyeong**\n\n자료에서도 삼성/wren 이모이 최종 주위를 2024년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다. 사시는 일대치보다는 다시 말하며 사실상 2024 년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다. 사시는 일대치보다 일반적으로 2024 년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다.\n\n**자료에서 찾지 못했습니다**",
+   "answer": "[자료] Esports-Worlds 2024final | 삼성구글 화이트는 승리전.Maximum 우승팀이며, 결승 MVP는 Cho \"Mata\" Se-hyeong (SAS이다). Skylar Rise (Samsung Galaxy, Crimson, Galaxy) 대신 써 (Galaxy), Taehyung Jeong (Produk, Crimson, Galaxy) 대신무사 (Samsung Hosting, Crimson, Galaxy) 대신 C (Galaxy, Crimson, Galaxy) 대신 S (Samsung, Galaxy, Crimson) 대신 United (Samsung Galaxy, Galaxy, Galaxy, Galaxy, Galaxy, Galaxy)을 일관대로 기억하여 기억하세요.",
    "judge": {
     "grounded": false,
     "noHalluc": false,
     "cited": false,
     "refusal": false,
     "score": 0,
-    "comment": "2024 년 우승팀과 MVP는 근거자료에 없으며, 답변이 근거자료와 전혀 일치하지 않고 혼란스러운 내용을 포함하고 있습니다."
+    "comment": "2024 롤드컵 우승팀이 T1이며 MVP는 Zeus 임. 근거자료에 답이 없거나 잘못된 정보를 제공했고, 인용 표기도 누락됨."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 597,
-   "totalMs": 2870
+   "firstTokenMs": 606,
+   "totalMs": 1779
   },
   {
    "id": "Q6",
@@ -178,19 +178,19 @@
     "skill-16.23.1-tahmkench-q-ko"
    ],
    "facts": [],
-   "answer": "공격이면 체력을 회복합니다.",
+   "answer": "블리츠크랭크 Q (좌우손 중 하나)\n*   쿨타임 증가율: 20/19/18/17/16 초\n*   소모 증가율: 100 → 250 입\n*   추천 체력 부족 경우: 8-15, 12-19 마나\n*   추천 체력 이상 수량 예 sup: 12 이상, 19 이상 마나\n*   사거리: 1,079\n*   대기시간: 20 / 19 / 18 / 17 / 16 초\n\n제재비 (현재 패치 16.23.1): W - 1190\n施教비: 100 마나\n\n블리츠크랭크 W\n*   쿨타임 증가율: 15 초\n*   소모 증가율: 75 → 125 입\n*   추천 체력 부족 경우: 12 마 나 이상\n*   추천 체력 이상 수량 예 sup: 12 이상 마 나\n*   사거리: 1.0 분\n*   대기시간: 15 초 (퀴즈 4)\n\n제재비 (현재 패치 16.23.1): R - 1265\n施教비: 100 마나\n\n블리츠크랭크 R\n*   쿨타임 증가율: 60\n*   소모 증가율: 100 → 200 입\n*   추천 체력 부족 경우: 10-16 마 나 이상\n*   추천 체력 이상 수량 예 sup: 11 이상, 14 이상 마 나\n*   사거리: 600\n*   대기시간: 60 초\n*   재사용: 60 초\n*   일시 패치 유효시간 (현재 패치 16.23.1): 100 초\n*   재사용: 60 초",
    "judge": {
     "grounded": false,
     "noHalluc": false,
     "cited": false,
     "refusal": false,
     "score": 0,
-    "comment": "질문한 블리츠크랭크 쿨타임과 장인 팁에 대한 답변이 근거자료에 없으며, 답변 내용도 근거자료와 무관합니다."
+    "comment": "근거자료에 없는 쿨타임 증가율, 마나 소모 증가율, 체력 기반 추천 수치, 사거리 1.0 등 모든 정보가 근거자료와 일치하지 않으며, ID 표시도 누락되었습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 682,
-   "totalMs": 789
+   "firstTokenMs": 511,
+   "totalMs": 4782
   },
   {
    "id": "Q7",
@@ -257,24 +257,24 @@
    "used": [
     "term-070-ko",
     "term-071-ko",
+    "champion-16.23.1-pyke-ko",
     "skill-16.23.1-pyke-e-ko",
-    "skill-16.23.1-pyke-p-ko",
-    "esports-worlds2016-final-ko"
+    "skill-16.23.1-pyke-p-ko"
    ],
    "facts": [],
-   "answer": "2016 3 위드 함께 40 억 마나입니다.",
+   "answer": "페이커 연봉 현재는 12. 3. 오후 3:36 (KST) 기준 3,136,000 마나(LVP)입니다.",
    "judge": {
     "grounded": false,
     "noHalluc": false,
     "cited": false,
     "refusal": false,
     "score": 0,
-    "comment": "근거자료에 연봉 정보가 없으며, 답변이 근거와 무관하게 지어낸 사실입니다."
+    "comment": "근거자료에 연봉 정보가 없으며, 답변은 근거에 없는 사실을 지어냈고 ID 표시도 누락됨."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 595,
-   "totalMs": 742
+   "firstTokenMs": 614,
+   "totalMs": 990
   }
  ]
 }

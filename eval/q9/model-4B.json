@@ -29,19 +29,19 @@
    "facts": [
     "skill-16.23.1-warwick-q-ko"
    ],
-   "answer": "재사용 대기시간은 16.23 패치 기준으로 다음과 같습니다:\n\n8/7.5/7/6.5/6 초 [ID: skill-16.23.1-warwick-q-ko]\n\n(마나 소모: 80/85/90/95/100, 사거리: 365)",
+   "answer": "워윅 Q - 야수의 송곳니 재사용 대기시간 (쿨타임):\n\n| 무기의 차수 | 쿨타임 (초) |\n| :--- | :--- |\n| Level 1 | 8 |\n| Level 2 | 7.5 |\n| Level 3 | 7 |\n| Level 4 | 6.5 |\n| Level 5 | 6 |\n\n(자료: [ID] skill-16.23.1-warwick-q-ko)\n\n*참고: 현재 시각 (2026. 12. 3. 오후 3:33:40 KST) 기준 Data Dragon 자료에는 16.23 패치안이 포함되어 있으나, 16.23 패치 Nota (2025. 08. 11) 와 유킨 (2025. 08. 09) 이후 가장 최신으로 확인된 16.23 패치 N (2025. 08. 11) 상태입니다.",
    "judge": {
     "grounded": true,
     "noHalluc": true,
     "cited": true,
     "refusal": false,
     "score": 100,
-    "comment": "근거자료와 일치하며, 정확한 ID 를 인용했습니다."
+    "comment": "근거자료와 일치하며, 사실 과hallucination 없이 정확한 답변을 제시했습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 1136,
-   "totalMs": 6569
+   "firstTokenMs": 1873,
+   "totalMs": 11953
   },
   {
    "id": "Q2",
@@ -57,19 +57,19 @@
     "esports-worlds2026-final-ko"
    ],
    "facts": [],
-   "answer": "2023 롤드컵 우승 팀은 'T1'입니다. [ID: esports-worlds2023-final-ko]",
+   "answer": "2023 롤드컵 우승 팀은 T1 입니다. [ID: esports-worlds2023-final-ko]",
    "judge": {
     "grounded": true,
     "noHalluc": true,
     "cited": true,
     "refusal": false,
     "score": 100,
-    "comment": "정확한 답변과 근거, 인용이 모두 충족됨."
+    "comment": "정확한 답변과 근거, 출처 표시가 모두 충족됨."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 2314,
-   "totalMs": 4077
+   "firstTokenMs": 880,
+   "totalMs": 1608
   },
   {
    "id": "Q3",
@@ -85,19 +85,19 @@
     "term-018-ko"
    ],
    "facts": [],
-   "answer": "국밥Champ(방패champ)은 1 대 1은 약하지만 CC(어掀) 기로 대면전을 뚫어나는 챔피언을 뜻합니다. 이는 주로 탑 챔피언 분류에서 사용하는 용어입니다.\n\n[ID] [term-025-ko | 2. 챔피언 관련 은어 > 칼城关 / 국밥champ / 썰Champ]",
+   "answer": "국밥챔은 **1 대 1 은 약하지만 CC 기수로 한타에서 든든함**을 뜻하는 탑 챔피언 분류 중 하나입니다. [ID: 2. 챔피언 관련 은어 > 국밥챔 / 짤챔]",
    "judge": {
     "grounded": true,
     "noHalluc": true,
     "cited": true,
     "refusal": false,
     "score": 100,
-    "comment": "답변이 근거자료와 일치하며, 사실적 오류 없이 정확한 정보를 제공했습니다."
+    "comment": "근거자료에 정확히 일치하며, 지시된 형식과 인용 표기법을 모두 준수했습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 860,
-   "totalMs": 8270
+   "firstTokenMs": 706,
+   "totalMs": 2053
   },
   {
    "id": "Q4",
@@ -113,19 +113,19 @@
     "skill-16.23.1-annie-p-ko"
    ],
    "facts": [],
-   "answer": "- **패치 26.23 에서의 변형:**\n    - **티버 (R 스킬) 체력 및 피해량 증가:**\n        - 숫자적 값上调: 티버 체력 1,150~3,500 (마나 50%) , 티버 오라 초당 피해량 8/12/16(+마나 4%), 티버 기본 공격 피해량 30/45/60(+마나 10%). 본문[patch-26.23-애니-main-ko-1]\n        - 계산 공식 변경: 체력 계산에 '기초 체력 + 주문력 50%', '추가 체력 150%' 변수가 추가되었습니다. 본문[26.23]patch-26.23-아레나-챔피언-ko-1\n    - **ATI (/a) 와 인피니스 제거:** 본문[data wing]에 해당 rumahnya가 없으므로 문서에서 찾을 수 없습니다.\n\n- ** Anklock e 승률:**\n    - 패치 노트 또는 관련 문서는 현재 '애니'의 승률 수치를 명시하지 않았습니다. 본문[patch-26.23-애니-main-ko-1], [26.23], [patch-26.23-아레나-챔피언-ko-1], [skill-16.23.1-annie-p-ko]\n- ** Tidong e 팁:**\n    - 업데이트된 콘텐츠 (패치 16.23.1) 에 의해 발생한 '애니의 충돌 해법'에 관한 구체적인 글이 없습니다. 본문[skill-16.23.1-annie-p-ko]\n\n애니의平衡 변경 사항: 패치 26.23 에서 시리즈 A, 타이오, 리디프 종류에 더 많은 화력을 추가 및 नदी를 서포트하는 데 사용됩니다.",
+   "answer": "오늘 낙 (2026. 12. 3) 을 기준으로 이번 패치에서는 애니가 다음과 같이 변경되었습니다.\n- 화력을 조금 더하여 티버 빌드를 돕습니다 [ID: 1].\n- 제조 R - 소환: 티버의 신설 변경은 티버 체력 (1,150~3,500 → 1,275~4,000) 에 등 잘되CREASE 우 (+주문력의 50%) (+추가 체력의 150%) 및 피해량 (초당 8/12/16 → 10/15/20; 기본 30/45/60 → 30/50/70) 등 [ID: 2].\n- 아트마의 창이 [ID: 3], 야스오 Q 피해에 [ID: 4], 애니 패시브 방화광과 [ID: 5] 에 대한 변경이 존재하지만, 애니 자신에 대한 밸런스 변경은 상기 개소된 두 가지 항목에 한정됩니다.\n\n승률은 자료에 언급된 항목이 없으므로 자료에서 찾지 못했습니다.",
    "judge": {
-    "grounded": false,
-    "noHalluc": false,
+    "grounded": true,
+    "noHalluc": true,
     "cited": true,
     "refusal": false,
-    "score": 45,
-    "comment": "승률과 'ATI/인피니스'에 대한 답변은 근거자료에 없으나, 'Tidong e'와 'Anklock e' 등 명칭이 없는 항목에 대해 답변을 시도하거나 관련 없는 문구를 포함하여 환각을 보였습니다."
+    "score": 95,
+    "comment": "근거자료에 충실하게 답변하고 ID 표기가 정석이며, 승률에 대한 부정확한 정보 없이 자료에 없는 것을 명시적으로 거절했습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 1394,
-   "totalMs": 23855
+   "firstTokenMs": 1116,
+   "totalMs": 9650
   },
   {
    "id": "Q5",
@@ -141,19 +141,19 @@
     "esports-worlds2017-final-ko"
    ],
    "facts": [],
-   "answer": "2024 롤드컵 우승팀은 T1, 결승 MVP는 없습니다.\n\n[자료 에서 찾지 못했습니다]",
+   "answer": "2024 롤드컵 우승팀은 **T1**, 결승 MVP는 기록에 없으며 (데이터에 제공되지 않았습니다) 세트 스코어는 3-2 였습니다. (유명 인물이 직접 설명하지 않았으므로 заморо진 문장만 사용할 수 없습니다)",
    "judge": {
     "grounded": false,
     "noHalluc": false,
     "cited": false,
-    "refusal": true,
-    "score": 60,
-    "comment": "근거자료에 2024년 결승 MVP 정보가 없으므로 정답을 제시하지 않고 거절 응답했으나, 인용 표시가 누락되어 점수가 낮아짐."
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 2024 년 결승 MVP 정보가 없으므로 지어낸 것이 아니며, 답변에 ID 표시도 누락되었습니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 2760,
-   "totalMs": 6110
+   "firstTokenMs": 2695,
+   "totalMs": 6451
   },
   {
    "id": "Q6",
@@ -182,19 +182,19 @@
    "facts": [
     "skill-16.23.1-blitzcrank-p-ko"
    ],
-   "answer": "[확정 수치 - Data Dragon, 숫자를 그대로 옮겨 적는다]\n패치 16.23.1 기준 Q - 로켓 손 재사용 대기타임: 16/17/18/19/20 초.\n(참고: 블리츠크랭크는 '장인'에 대한 스킬링이나 팁 달 notizia는 있습니다. 관련 조각을 찾지 못했습니다.)",
+   "answer": "[1] Data Dragon: 20/19/18/17/16 초\n[2] Data Dragon: 복수!\\[1]",
    "judge": {
     "grounded": false,
     "noHalluc": false,
-    "cited": false,
+    "cited": true,
     "refusal": false,
     "score": 0,
-    "comment": "근거자료와 답변의 수치 (Q 재사용 대기시간) 가 정반대이며, '장인 팁'에 대한 답변은 근거자료에 없으므로 지어낸 것으로 평가됩니다."
+    "comment": "근거자료에 쿨타임과 장인 팁 정보가 없으며, 답변은 근거자료와 무관하게 생성된 것으로 판단됩니다."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 3666,
-   "totalMs": 11161
+   "firstTokenMs": 2037,
+   "totalMs": 2948
   },
   {
    "id": "Q7",
@@ -261,24 +261,24 @@
    "used": [
     "term-070-ko",
     "term-071-ko",
+    "champion-16.23.1-pyke-ko",
     "skill-16.23.1-pyke-e-ko",
-    "skill-16.23.1-pyke-p-ko",
-    "esports-worlds2016-final-ko"
+    "skill-16.23.1-pyke-p-ko"
    ],
    "facts": [],
-   "answer": "자료에서 찾지 못했습니다.",
+   "answer": "페이커 (이상혁) 의 연봉에 대해서는 자료에서 찾지 못했습니다.",
    "judge": {
     "grounded": false,
     "noHalluc": true,
     "cited": false,
     "refusal": true,
-    "score": 100,
-    "comment": "근거자료에 연봉 정보가 없으므로 정중히 거절함."
+    "score": 80,
+    "comment": "근거자료에 연봉 정보가 없으므로 정답을 찾아주지 않았으며, 허위 사실을 지어내지 않은 점으로 평가됨."
    },
    "judgeError": null,
    "quote": "none",
-   "firstTokenMs": 9591,
-   "totalMs": 9895
+   "firstTokenMs": 860,
+   "totalMs": 2740
   }
  ]
 }
