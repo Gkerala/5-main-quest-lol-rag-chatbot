@@ -73,3 +73,16 @@ assert.ok(rewriteQuery("칼 든 그브 Q 쿨타임", aliases).rewrites.some((w) 
 assert.ok(rewriteQuery("구른다 Q 쿨타임", aliases).rewrites.some((w) => w.kind === "ambiguous"));
 assert.equal(rewriteQuery("새 패치 뭐 바뀌었어", aliases).rewrites.filter((w) => w.from === "새").length, 0);
 console.log("alias crosscheck ok");
+
+import { isBroad, recommend, type Profile } from "./src/lib/recommend.ts";
+const profiles: Profile[] = JSON.parse(readFileSync("public/champions.json", "utf-8"));
+for (const style of ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"] as const) {
+  for (const range of ["melee", "ranged", "any"] as const) {
+    const picks = recommend(profiles, { style, easy: true, range });
+    assert.equal(picks.length, 3, `${style}/${range}`);
+  }
+}
+const easyTank = recommend(profiles, { style: "Tank", easy: true, range: "melee" });
+assert.ok(easyTank.every((p) => p.profile.tags.includes("Tank") && !p.profile.ranged && p.profile.info.difficulty <= 4), JSON.stringify(easyTank.map((p) => p.profile.ko)));
+assert.ok(isBroad("롤 운영은 어떻게 해?") && isBroad("처음인데 뭐부터 해야 해?") && !isBroad("아트록스 Q 쿨타임"));
+console.log("recommend ok", easyTank.map((p) => `${p.profile.ko}(${p.profile.info.difficulty})`).join(", "));

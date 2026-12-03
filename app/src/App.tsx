@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import { MenuCard, SurveyCard } from "./Beginner";
+import { isBroad, type Profile } from "./lib/recommend";
 import {
   PRESETS, buildMessages, checkModels, checkQuotes, judgeAnswer, selectForPrompt, streamChat,
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
 import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
-import { Bm25, RECOMMEND, hybridLms, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
+import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
+  kind?: "menu" | "survey"; // 입문자 메뉴·설문(모델을 부르지 않는 턴)
   id: number; question: string; answer: string; rewrites: Rewrite[]; hits: Hit[]; used: Hit[]; facts: SkillFact[]; latest?: LatestPatch | null;
   weak: boolean; stage: string; status: "running" | "done" | "aborted" | "cut" | "error"; error?: string;
   judge?: Judge; judgeInput?: object; judgeError?: string; judgeModel?: string; quote?: "pass" | "fail" | "none";
@@ -48,7 +51,7 @@ export default function App() {
   const [strict, setStrict] = useState(() => localStorage.getItem("strict") !== "off");
   // 켜짐: 출처 링크가 있는 자료(공식·위키)로만 답한다. 꺼짐: 제작자 정리(근거 미확인 용례 등)도 함께 쓴다.
   const [verifiedOnly, setVerifiedOnly] = useState(() => localStorage.getItem("verifiedOnly") !== "off");
-  const [docs, setDocs] = useState<{ chunks: Chunk[]; bm25: Bm25; verified: { chunks: Chunk[]; bm25: Bm25 }; aliases: Aliases } | null>(null);
+  const [docs, setDocs] = useState<{ chunks: Chunk[]; bm25: Bm25; verified: { chunks: Chunk[]; bm25: Bm25 }; aliases: Aliases; profiles: Profile[]; changed: string[] } | null>(null);
   const [loadError, setLoadError] = useState("");
   const [progress, setProgress] = useState<Progress | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -59,10 +62,12 @@ export default function App() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    Promise.all([fetch(`${base}lol-docs.json`).then((r) => r.json()), fetch(`${base}aliases.json`).then((r) => r.json())])
-      .then(([chunks, aliases]) => {
+    Promise.all([`${base}lol-docs.json`, `${base}aliases.json`, `${base}champions.json`].map((u) => fetch(u).then((r) => r.json())))
+      .then(([chunks, aliases, profiles]) => {
         const sourced = (chunks as Chunk[]).filter(isSourced);
-        setDocs({ chunks, bm25: new Bm25(chunks), verified: { chunks: sourced, bm25: new Bm25(sourced) }, aliases });
+        const latest = latestPatch(chunks);
+        const changed = latest ? latestPatchChanges(chunks, latest.version, "ko").champions : [];
+        setDocs({ chunks, bm25: new Bm25(chunks), verified: { chunks: sourced, bm25: new Bm25(sourced) }, aliases, profiles, changed });
       })
       .catch((e) => setLoadError(`자료를 불러오지 못했습니다: ${e}`));
     checkModels(cfg).then(setConn);
@@ -77,10 +82,18 @@ export default function App() {
   }
   const update = (id: number, patch: Partial<Turn>) => setTurns((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
 
-  async function ask(question: string) {
+  // fromGuide: 메뉴·설문에서 고른 질문은 다시 메뉴로 돌리지 않는다
+  async function ask(question: string, fromGuide = false) {
     if (!docs || !question.trim()) return;
     const id = Date.now();
     const rw = rewriteQuery(question, docs.aliases);
+    // 입문자의 넓은 질문: 챔피언 추천은 설문으로, 운영처럼 넓은 질문은 주제 메뉴로(모델을 부르지 않음)
+    const wantsChampion = RECOMMEND.test(question) && /챔|champion/i.test(question);
+    if (!fromGuide && !rw.entities.length && (wantsChampion || isBroad(question))) {
+      openGuide(wantsChampion ? "survey" : "menu", question);
+      setInput("");
+      return;
+    }
     const pool = verifiedOnly ? docs.verified : docs;
     const facts = findSkillFacts(question, rw.entities, pool.chunks);
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
@@ -154,6 +167,10 @@ export default function App() {
     }
   }
 
+  function openGuide(kind: "menu" | "survey", question: string) {
+    setTurns((ts) => [...ts, { kind, id: Date.now(), question, answer: "", rewrites: [], hits: [], used: [], facts: [], weak: false, stage: "완료", status: "done" }]);
+  }
+
   function giveFeedback(t: Turn, helpful: boolean, reason?: string, note?: string) {
     const feedback = { helpful, reason, note };
     update(t.id, { feedback });
@@ -224,6 +241,7 @@ export default function App() {
           <section className="hero">
             <h2>무엇이 궁금하세요?</h2>
             <p>패치 변경점 · 챔피언 스킬 수치 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요.</p>
+            <button className="beginner" onClick={() => openGuide("menu", "처음이에요")} disabled={!docs}>🌱 롤이 처음이에요</button>
             <p className="ask-hint">어떻게 질문해야 할지 모르겠다면?</p>
             <div className="examples">
               {EXAMPLES.map((e) => (
@@ -239,7 +257,9 @@ export default function App() {
         {turns.map((t) => (
           <article key={t.id} className="turn">
             <div className="bubble user">{t.question}</div>
-            <div className="bubble bot">
+            {t.kind === "menu" && docs && <MenuCard onAsk={(q) => ask(q, true)} onSurvey={() => openGuide("survey", "챔피언 고르기")} />}
+            {t.kind === "survey" && docs && <SurveyCard profiles={docs.profiles} changed={docs.changed} onDetail={(q) => ask(q, true)} />}
+            {!t.kind && <div className="bubble bot">
               {t.rewrites.map((r, i) => (
                 <div key={i} className="rewrite">↻ '{r.from}' → <b>{r.to}</b>{r.kind === "typo" ? " (오타로 보고 고침)" : r.kind === "ambiguous" ? " (여러 챔피언을 가리킬 수 있는 말이라 모두 찾았어요)" : ""}</div>
               ))}
@@ -297,7 +317,7 @@ export default function App() {
               {t.status !== "running" && t.answer && !t.feedback && <Feedback onSubmit={(h, r, n) => giveFeedback(t, h, r, n)} />}
               {t.status !== "running" && t.answer && <div className="disclaimer">AI 답변에는 오류가 있을 수 있어요. 출처 칩을 눌러 원문을 확인하세요.</div>}
               {t.feedback && <div className="hint">피드백 고마워요 · {t.feedback.helpful ? "도움이 됐어요" : `별로예요 (${t.feedback.reason}${t.feedback.note ? `: ${t.feedback.note}` : ""})`}</div>}
-            </div>
+            </div>}
           </article>
         ))}
         <div ref={endRef} />
@@ -378,7 +398,7 @@ function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null, changes?:
   ];
 }
 
-const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개", note: "제작자 정리" };
+const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개", note: "제작자 정리", guide: "기초" };
 const STAGES = ["임베딩", "검색", "생성", "판정"];
 
 function Stages({ stage, running }: { stage: string; running: boolean }) {
