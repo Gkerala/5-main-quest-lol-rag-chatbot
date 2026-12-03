@@ -69,3 +69,7 @@ assert.equal(definitionTerm("원챔이 뭐야?"), "원챔");
 assert.equal(definitionTerm("국밥챔 뜻 알려줘"), "국밥챔");
 assert.equal(definitionTerm("아트록스 Q 쿨타임 뭐야?"), "아트록스 Q 쿨타임");
 console.log("define ok");
+assert.ok(rewriteQuery("칼 든 그브 Q 쿨타임", aliases).rewrites.some((w) => w.to === "마스터 이"));
+assert.ok(rewriteQuery("구른다 Q 쿨타임", aliases).rewrites.some((w) => w.kind === "ambiguous"));
+assert.equal(rewriteQuery("새 패치 뭐 바뀌었어", aliases).rewrites.filter((w) => w.from === "새").length, 0);
+console.log("alias crosscheck ok");
