@@ -219,7 +219,7 @@ export function hybridRrf(chunks: Chunk[], bm25: Bm25, query: string, qv: number
 const RECENT = /최근|최신|이번|지금|요즘|현재|latest|current|recent|newest|this patch/i;
 const ABOUT_PATCH = /패치|patch|바뀌|변경|너프|버프|상향|하향|nerf|buff|change/i;
 // 추천 질문("어떤 챔피언 할까?")도 최신 패치의 상향·하향 정보를 근거로 쓴다
-const RECOMMEND = /추천|뭐\s*하(지|는\s*게|면)|어떤\s*챔(피언)?.*(좋|할)|할\s*만한|recommend|which champion/i;
+export const RECOMMEND = /추천|뭐\s*하(지|는\s*게|면)|어떤\s*챔(피언)?.*(좋|할)|할\s*만한|recommend|which champion/i;
 const versionKey =(v: string) => v.split(".").map((n) => n.padStart(3, "0")).join(".");
 
 export type LatestPatch = { version: string; published: string };
@@ -250,4 +250,17 @@ export function preferLatestPatch(question: string, hits: Hit[], chunks: Chunk[]
     fresh.push(...summary.slice(0, 6).map((c) => ({ chunk: c, score: 1, method: "bm25" as const })));
   }
   return { hits: [...fresh, ...others], latest };
+}
+
+/** 최신 패치에서 바뀐 챔피언·아이템 이름 목록(코드가 패치노트 구조에서 뽑는다). */
+export function latestPatchChanges(chunks: Chunk[], version: string, lang: "ko" | "en") {
+  const champs = new Set<string>(), items = new Set<string>();
+  for (const c of chunks) {
+    if (c.type !== "patch" || c.when !== version || c.lang !== lang) continue;
+    const [top, name] = c.section.split(" > ");
+    if (!name) continue;
+    if (/^(챔피언|Champions)$/.test(top)) champs.add(name);
+    if (/^(아이템|Items)$/.test(top)) items.add(name);
+  }
+  return { champions: [...champs], items: [...items] };
 }

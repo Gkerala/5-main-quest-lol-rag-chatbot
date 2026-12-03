@@ -28,7 +28,9 @@ def merge_short(chunks: list) -> list:
         prev = out[-1] if out else None
         short = prev and (len(prev["text"]) < MIN_CHARS or len(c["text"]) < MIN_CHARS)
         if short and group_key(prev) == group_key(c) and len(prev["text"]) + len(c["text"]) < MAX_CHARS:
-            out[-1] = {**prev, "text": f"{prev['text']} {c['text']}",
+            # 스킬 청크를 합치면 섹션에도 합친 스킬을 적는다(예: 아트록스 > 패시브·Q). 출처 칩과 [ID | section]이 내용과 맞도록
+            section = prev["section"] + "·" + c["section"].split(" > ")[-1] if c["type"] == "skill" else prev["section"]
+            out[-1] = {**prev, "section": section, "text": f"{prev['text']} {c['text']}",
                        "entities": sorted(set(prev["entities"]) | set(c["entities"]))}
         else:
             out.append(dict(c))

@@ -6,7 +6,7 @@ import {
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
 import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
-import { Bm25, hybridLms, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
+import { Bm25, RECOMMEND, hybridLms, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
   id: number; question: string; answer: string; rewrites: Rewrite[]; hits: Hit[]; used: Hit[]; facts: SkillFact[]; latest?: LatestPatch | null;
@@ -98,7 +98,8 @@ export default function App() {
     // "최근/이번 패치" 질문은 자료의 최신 패치를 코드가 정하고 그 청크를 앞에 둔다
     const { hits, latest } = preferLatestPatch(question, searched.hits, pool.chunks, rw.entities);
     const weak = searched.weak && !latest;
-    const used = selectForPrompt(question, hits);
+    const used = selectForPrompt(question, hits, undefined, rw.entities);
+    const changes = latest ? latestPatchChanges(pool.chunks, latest.version, /[가-힣]/.test(question) ? "ko" : "en") : null;
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
@@ -126,8 +127,11 @@ export default function App() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      const factLines = factLinesFor(facts, latest);
-      const messages = buildMessages(rw.query, used, weak && !facts.length, factLines);
+      const messages = buildMessages(rw.query, used, {
+        weak: weak && !facts.length,
+        recommend: RECOMMEND.test(question),
+        ambiguous: rw.rewrites.some((r) => r.kind === "ambiguous"),
+      }, factLinesFor(facts, latest, changes));
       const status = await streamChat(cfg, messages, ctrl.signal, (t) => { answer += t; update(id, { answer }); });
       update(id, { status, stage: status === "cut" ? "응답이 중단됨" : "판정", quote: checkQuotes(answer, used) });
     } catch (e) {
@@ -141,7 +145,7 @@ export default function App() {
     // 판정은 답변과 다른 서버(기본: 공용 4B)로 보낸다. 실패하면 답변 서버로 한 번 더.
     for (const jc of judgeConn.ok ? [judgeCfg, cfg] : [cfg]) {
       try {
-        const { judge, input: judgeInput } = await judgeAnswer(jc, question, used, answer, factLinesFor(facts, latest));
+        const { judge, input: judgeInput } = await judgeAnswer(jc, question, used, answer, factLinesFor(facts, latest, changes));
         update(id, { judge, judgeInput, judgeModel: jc.model, judgeError: undefined, stage: "완료" });
         return;
       } catch (e) {
@@ -366,9 +370,10 @@ function isSourced(c: Chunk): boolean {
   return c.type !== "note" && c.url.startsWith("http");
 }
 
-function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null): string[] {
+function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null, changes?: { champions: string[]; items: string[] } | null): string[] {
   return [
     ...(latest ? [`모두롤 자료에 있는 가장 최근 패치는 ${latest.version}이다(패치노트 ${latest.published} 공개). 최근·이번 패치를 물으면 이 패치로 답한다.`] : []),
+    ...(latest && changes?.champions.length ? [`${latest.version} 패치에서 바뀐 챔피언: ${changes.champions.join(", ")}${changes.items.length ? ` / 바뀐 아이템: ${changes.items.join(", ")}` : ""}`] : []),
     ...facts.map(factLine),
   ];
 }

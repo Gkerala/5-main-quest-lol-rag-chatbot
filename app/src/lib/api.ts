@@ -40,39 +40,69 @@ export async function checkModels(cfg: ApiConfig): Promise<{ ok: boolean; models
   }
 }
 
-/** 프롬프트 조립: [ID | section] 본문 형식, 근거 약함 문구는 weak일 때만. */
-/** 작은 모델이 헷갈리지 않게 프롬프트에는 질문과 같은 언어의 상위 근거 몇 개만 넣는다(검색은 15개). */
+/** 작은 모델이 헷갈리지 않게 프롬프트에는 상위 근거 몇 개만 넣는다(검색은 15개).
+ *  - 질문과 같은 언어를 먼저
+ *  - 질문에 챔피언이 있으면 다른 챔피언 청크는 뺀다(챔피언과 무관한 은어·소개·기록은 둔다)
+ *  - 아레나·칼바람 같은 게임 모드를 묻지 않았으면 모드 전용 패치 청크는 뺀다 */
 export const PROMPT_TOP = 5;
 export const ANSWER_TEMPERATURE = 0.3;
-export function selectForPrompt(question: string, hits: Hit[], top = PROMPT_TOP): Hit[] {
+const MODE_SECTION = /^(아레나|Arena|무작위 총력전|ARAM|URF|우르프)/;
+const MODE_ASKED = /아레나|칼바람|무작위|아수라장|aram|arena|urf|우르프/i;
+export function selectForPrompt(question: string, hits: Hit[], top = PROMPT_TOP, entities: string[] = []): Hit[] {
   const lang = /[가-힣]/.test(question) ? "ko" : "en";
-  return [...hits.filter((h) => h.chunk.lang === lang), ...hits.filter((h) => h.chunk.lang !== lang)].slice(0, top);
+  const modeAsked = MODE_ASKED.test(question);
+  const relevant = hits.filter((h) =>
+    (modeAsked || !MODE_SECTION.test(h.chunk.section))
+    && (!entities.length || !h.chunk.entities.length || h.chunk.entities.some((e) => entities.includes(e))));
+  const pool = relevant.length ? relevant : hits;
+  return [...pool.filter((h) => h.chunk.lang === lang), ...pool.filter((h) => h.chunk.lang !== lang)].slice(0, top);
 }
 
-/** facts는 코드가 Data Dragon에서 확정한 수치(모델은 그대로 옮겨 적기만 한다). */
-export function buildMessages(question: string, hits: Hit[], weak: boolean, facts: string[] = [], now = new Date()) {
-  const kst = now.toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
-  const docs = hits.map((h) => `[${h.chunk.id} | ${h.chunk.section}] ${h.chunk.text}`).join("\n");
-  const system = [
-    "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. 아래 자료는 Riot 공식 패치노트, Data Dragon(스킬·챔피언 소개), 위키백과(게임 소개·롤드컵), 제작자 정리 은어 사전·정리 저장소에서 뽑은 조각이다.",
-    "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말한다. 추측하거나 수치를 지어내지 않는다.",
-    "각 문장이나 항목 끝에 근거가 된 조각의 [ID]를 붙인다(예: ... 뜻해요 [term-국밥챔-ko]). 수치·기록에는 패치 번호나 연도를 함께 적는다.",
-    "실존 인물의 말은 자료에 글자 그대로 있는 문장만 따옴표로 인용한다.",
-    "비하 표현은 뜻을 설명할 때만 '비하 표현'이라고 밝히고 쓰며, 사용자를 그렇게 부르지 않는다. 핵·대리·계정 거래 질문에는 답하지 않는다.",
-    "질문과 같은 언어(한국어 또는 영어)로 답한다. 한국어는 친근한 해요체로, 자연스러운 한국어 문장만 쓰고 한자·중국어·불필요한 영어 단어를 섞지 않는다.",
-    "답 양식: 첫 문단에 핵심 답을 1~2문장으로 쓴다. 설명할 내용이 여러 개면 빈 줄 뒤에 **주요 내용** 한 줄을 쓰고 그 아래 • 로 시작하는 항목을 2~4개 쓴다. 수치 하나, 이름 하나를 묻는 간단한 질문은 첫 문단만 쓴다. 아래는 형식만 보여 주는 예시다(내용은 따라 하지 말 것).\n---\n칼챔은 1대1과 성장 후 파괴력이 큰 대신 한타에서는 약한 챔피언을 뜻해요. [term-칼챔-ko]\n\n**주요 내용**\n• 강점: 1대1 싸움과 잘 컸을 때의 파괴력이 커요. [term-칼챔-ko]\n• 약점: 정식 한타에서는 약해요. [term-칼챔-ko]\n---",
-    "챔피언·아이템·선수 이름은 자료에 나온 것만 쓴다. 자료에 없는 예시, 승률, 티어, 순위는 쓰지 않는다.",
-    "추천·의견을 물으면(예: 어떤 챔피언을 할까) 정답이 없다고 먼저 밝히고, 자료에 있는 기준(최신 패치에서 상향·하향된 챔피언, 국밥챔·칼챔 같은 성향)으로 고르는 방법을 알려 준다.",
-    "현재 날짜는 질문이 날짜나 시간을 물을 때만 말한다.",
-    "질문의 별명이 여러 챔피언을 가리킬 수 있으면(예: 똥개 → 워윅·나서스·나피리) 어느 챔피언일 수 있는지 먼저 밝히고, 자료에 있는 후보 챔피언별로 나눠 답한다. 그 별명을 답변에서 다시 쓰지 않는다.",
-    "[note-…] 조각은 제작자가 여러 출처를 모아 정리한 자료다. 이 자료로 답할 때는 '제작자 정리에 따르면'이라고 밝히고, 분류가 용례면 '커뮤니티에서는 이렇게 쓰여요', 제작자 경험이면 '공식 근거는 없지만'이라고 함께 말한다. 뜻이 여러 개면 모두 알려 준다.",
-    "자료 문장을 그대로 베끼지 말고 롤을 잘 모르는 사람도 이해하게 쉽게 풀어 쓴다. 게임 용어(한타, CC기, 라인전)는 그대로 써도 된다.",
-    weak ? "주의: 검색된 조각의 유사도가 낮다. 짧게 답하고, 근거가 부족하면 없다고 말한다." : "",
-    `현재 시각은 ${kst}(KST)이다. '지금', '이번 패치', '올해'는 이 시각과 자료의 최신 패치를 기준으로 해석한다.`,
-  ].filter(Boolean).join("\n");
+// 시스템 프롬프트의 고정 부분: 요청마다 같아서 vLLM이 앞부분 계산을 재사용(prefix caching)할 수 있다.
+const SYSTEM_BASE = [
+  "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. [자료]는 공개 자료에서 뽑은 조각이다.",
+  "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말한다. 추측하거나 수치를 지어내지 않는다.",
+  "질문한 용어나 챔피언이 자료에 없으면 다른 조각의 내용을 빌려 그 용어를 설명하지 않는다.",
+  "각 문장이나 항목 끝에 근거가 된 조각의 [ID]를 붙인다(예: ... 뜻해요 [term-국밥챔-ko]). 수치·기록에는 패치 번호나 연도를 함께 적는다.",
+  "챔피언·아이템·선수 이름은 자료에 나온 것만 쓴다. 자료에 없는 예시, 승률, 티어, 순위는 쓰지 않는다.",
+  "실존 인물의 말은 자료에 글자 그대로 있는 문장만 따옴표로 인용한다.",
+  "비하 표현은 뜻을 설명할 때만 '비하 표현'이라고 밝히고 쓰며, 사용자를 그렇게 부르지 않는다. 핵·대리·계정 거래 질문에는 답하지 않는다.",
+  "질문과 같은 언어(한국어 또는 영어)로 답한다. 한국어는 친근한 해요체로, 자연스러운 한국어 문장만 쓰고 한자·중국어·불필요한 영어 단어를 섞지 않는다.",
+  "자료 문장을 그대로 베끼지 말고 롤을 잘 모르는 사람도 이해하게 쉽게 풀어 쓴다. 게임 용어(한타, CC기, 라인전)는 그대로 써도 된다.",
+  "현재 날짜는 질문이 날짜나 시간을 물을 때만 말한다.",
+  "답 양식: 첫 문단에 핵심 답을 1~2문장으로 쓴다. 설명할 내용이 여러 개면 빈 줄 뒤에 **주요 내용** 한 줄을 쓰고 그 아래 • 로 시작하는 항목을 2~4개 쓴다. 수치 하나, 이름 하나를 묻는 간단한 질문은 첫 문단만 쓴다. 아래는 형식만 보여 주는 예시다(내용은 따라 하지 말 것).\n---\n칼챔은 1대1과 성장 후 파괴력이 큰 대신 한타에서는 약한 챔피언을 뜻해요. [term-칼챔-ko]\n\n**주요 내용**\n• 강점: 1대1 싸움과 잘 컸을 때의 파괴력이 커요. [term-칼챔-ko]\n• 약점: 정식 한타에서는 약해요. [term-칼챔-ko]\n---",
+].join("\n");
+
+// 상황별 규칙: 해당할 때만 붙인다(상관없는 규칙이 작은 모델을 헷갈리게 하지 않도록).
+const RULES = {
+  weak: "주의: 검색된 조각의 유사도가 낮다. 짧게 답하고, 근거가 부족하면 없다고 말한다.",
+  recommend: "추천·의견 질문이다. 정답이 없다고 먼저 밝히고, 자료에 있는 기준(최신 패치에서 상향·하향된 챔피언, 국밥챔·칼챔 같은 성향)으로 고르는 방법을 알려 준다.",
+  ambiguous: "질문의 별명이 여러 챔피언을 가리킬 수 있다. 어느 챔피언일 수 있는지 먼저 밝히고, 자료에 있는 후보 챔피언별로 나눠 답한다. 그 별명을 답변에서 다시 쓰지 않는다.",
+  notes: "[note-…] 조각은 제작자가 여러 출처를 모아 정리한 자료다. 이 자료로 답할 때는 '제작자 정리에 따르면'이라고 밝히고, 분류가 용례면 '커뮤니티에서는 이렇게 쓰여요', 제작자 경험이면 '공식 근거는 없지만'이라고 함께 말한다. 뜻이 여러 개면 모두 알려 준다.",
+};
+export type PromptContext = { weak?: boolean; recommend?: boolean; ambiguous?: boolean };
+
+/** 프롬프트 조립. 고정 규칙(system) + 상황별 규칙 + [확정 정보] + [자료: ID | section] + [질문].
+ *  facts: 코드가 확인한 정보(Data Dragon 수치, 최신 패치). "[청크ID] …" 형태면 같은 청크를 [자료]에서 빼서 중복을 막는다. */
+export function buildMessages(question: string, hits: Hit[], ctx: PromptContext = {}, facts: string[] = [], now = new Date()) {
+  const factIds = new Set(facts.map((f) => f.match(/^\[([^\]]+)\]/)?.[1]).filter(Boolean));
+  const docs = hits.filter((h) => !factIds.has(h.chunk.id)).map((h) => `[${h.chunk.id} | ${h.chunk.section}] ${h.chunk.text}`).join("\n");
+  const rules = [
+    ctx.weak && RULES.weak,
+    ctx.recommend && RULES.recommend,
+    ctx.ambiguous && RULES.ambiguous,
+    hits.some((h) => h.chunk.type === "note") && RULES.notes,
+  ].filter(Boolean);
+  // 날짜는 일 단위로, 시스템이 아니라 사용자 메시지에(시스템 프롬프트를 요청마다 같게 유지)
+  const today = now.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
   return [
-    { role: "system", content: system },
-    { role: "user", content: `${facts.length ? `[확정 수치 - Data Dragon, 숫자를 그대로 옮겨 적는다]\n${facts.join("\n")}\n\n` : ""}[자료]\n${docs}\n\n[질문]\n${question}` },
+    { role: "system", content: rules.length ? `${SYSTEM_BASE}\n${rules.join("\n")}` : SYSTEM_BASE },
+    { role: "user", content: [
+      `[오늘] ${today} (KST). '지금', '이번 패치', '올해'는 오늘과 자료의 최신 패치를 기준으로 해석한다.`,
+      facts.length ? `[확정 정보 - 코드가 확인한 사실, 그대로 옮겨 적는다]\n${facts.join("\n")}` : "",
+      `[자료]\n${docs || "(없음)"}`,
+      `[질문]\n${question}`,
+    ].filter(Boolean).join("\n\n") },
   ];
 }
 
