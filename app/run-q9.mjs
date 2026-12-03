@@ -4,7 +4,7 @@
 import { AutoTokenizer } from "@huggingface/transformers";
 import * as ort from "onnxruntime-node";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { Bm25, hybridLms, rewriteQuery } from "./src/lib/search.ts";
+import { Bm25, hybridLms, preferLatestPatch, rewriteQuery } from "./src/lib/search.ts";
 import { blockedTopic, findSkillFacts } from "./src/lib/facts.ts";
 import { PRESETS, buildMessages, checkQuotes, judgeAnswer, selectForPrompt, streamChat } from "./src/lib/api.ts";
 
@@ -49,7 +49,9 @@ async function embedder() {
 async function runOne(c, q, ctx) {
   const rw = rewriteQuery(q.q, ctx.aliases);
   const facts = c.facts ? findSkillFacts(q.q, rw.entities, ctx.docs) : [];
-  const { hits, weak } = hybridLms(ctx.docs, ctx.bm25, rw.query, await ctx.embed(rw.query));
+  const searched = hybridLms(ctx.docs, ctx.bm25, rw.query, await ctx.embed(rw.query));
+  const { hits, latest } = preferLatestPatch(q.q, searched.hits, ctx.docs, rw.entities);
+  const weak = searched.weak && !latest;
   const used = selectForPrompt(q.q, hits, c.top);
   const start = performance.now();
   let first = null;
@@ -60,7 +62,9 @@ async function runOne(c, q, ctx) {
   } else if (c.strict && weak && !facts.length) {
     answer = REFUSAL;
   } else {
-    await streamChat(c.answer, buildMessages(rw.query, used, weak && !facts.length, facts.map((f) => `[${f.chunk.id}] ${f.text}`)),
+    await streamChat(c.answer, buildMessages(rw.query, used, weak && !facts.length, [
+      ...(latest ? [`모두롤 자료에 있는 가장 최근 패치는 ${latest.version}이다(패치노트 ${latest.published} 공개). 최근·이번 패치를 물으면 이 패치로 답한다.`] : []),
+      ...facts.map((f) => `[${f.chunk.id}] ${f.text}`)]),
       new AbortController().signal, (t) => { first ??= performance.now() - start; answer += t; });
   }
   const total = performance.now() - start;

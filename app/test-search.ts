@@ -50,3 +50,11 @@ console.log("roleplay ok");
 assert.ok(rewriteQuery("롤이 뭐야?", aliases).query.startsWith("리그 오브 레전드"));
 assert.equal(rewriteQuery("2023 롤드컵 우승팀은?", aliases).query, "2023 롤드컵 우승팀은?");
 console.log("game alias ok");
+
+import { latestPatch, preferLatestPatch } from "./src/lib/search.ts";
+const lp = latestPatch(chunks);
+assert.equal(lp?.version, "26.23");
+const pl = preferLatestPatch("가장 최근 패치내역 알려줘", [], chunks);
+assert.ok(pl.latest && pl.hits.length > 0 && pl.hits.every((h) => h.chunk.when === "26.23"), JSON.stringify(pl.hits.map((h) => h.chunk.id)));
+assert.equal(preferLatestPatch("2023 롤드컵 우승팀은?", [], chunks).latest, null);
+console.log("latest ok", lp, pl.hits.map((h) => h.chunk.id));

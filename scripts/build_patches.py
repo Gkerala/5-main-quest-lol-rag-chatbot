@@ -6,6 +6,7 @@
 원문 HTML은 data/raw/patch/ 에 저장한다(다시 받지 않도록, 저장소에는 올리지 않음).
 """
 import html
+from datetime import datetime, timedelta, timezone
 import json
 import re
 import ssl
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PATCHES = ["26.19", "26.20", "26.21", "26.22", "26.23"]  # 최근 5개. 새 패치는 여기에 추가
 LANGS = {"ko": "ko-kr", "en": "en-us"}
 URL = "https://www.leagueoflegends.com/{loc}/news/game-updates/league-of-legends-patch-{v}-notes/"
-SKIP_H2 = {"", "Related Articles", "관련 기사", "Upcoming Skins & Chromas", "출시 예정 스킨 & 크로마"}
+SKIP_H2 = {"", "Related Articles", "관련 기사", "관련 글", "Upcoming Skins & Chromas", "출시 예정 스킨 & 크로마", "앞으로 나올 스킨 및 크로마"}  # 다른 글 링크·스킨 광고는 뺀다
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 MIN_TEXT = 15  # 이보다 짧은 본문은 청크로 만들지 않는다
 
@@ -91,10 +92,21 @@ def slug(text: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]+", "-", text.lower()).strip("-")[:40] or "x"
 
 
+def published_kst(page: str) -> str:
+    """패치노트 공개일(datePublished)을 한국 시간 날짜로."""
+    m = re.search(r'"datePublished":"([^"]+)"', page)
+    if not m:
+        return ""
+    utc = datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+    return (utc.astimezone(timezone(timedelta(hours=9)))).strftime("%Y-%m-%d")
+
+
 def build(version: str, lang: str, names: dict) -> list:
     loc = LANGS[lang]
+    page = fetch(version, loc)
+    date = published_kst(page)
     parser = PatchParser()
-    parser.feed(fetch(version, loc))
+    parser.feed(page)
     groups = {}
     for h2, h3, h4, text in parser.blocks:
         if h2 in SKIP_H2:
@@ -115,8 +127,9 @@ def build(version: str, lang: str, names: dict) -> list:
             "url": URL.format(loc=loc, v=version.replace(".", "-")),
             "title": f"{'패치' if lang == 'ko' else 'Patch'} {version}",
             "section": section,
-            "text": f"[{version}] {section}: {body}",
+            "text": f"[{version}] {section}: {body}",  # 공개일은 published 필드로(본문을 바꾸면 전부 다시 임베딩해야 함)
             "when": version,
+            "published": date,
             "entities": [names[h3]] if h3 in names else [],
         })
     return chunks

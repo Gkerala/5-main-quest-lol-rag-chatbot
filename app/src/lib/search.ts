@@ -20,7 +20,7 @@ export const BM25_EXTRA = 5;
 const RRF_K = 60;
 const MIN_TYPO_SYLLABLES = 3; // 진·멜·렐처럼 짧은 이름은 오타 수정에서 뺀다
 const PARTICLES = ["으로", "에서", "한테", "에게", "이랑", "은", "는", "이", "가", "을", "를", "의", "도", "에", "로", "랑", "와", "과", "만"];
-const STOPWORDS = new Set(["뭐야", "뭐", "알려줘", "알려", "어떻게", "바뀌었어", "됐어", "the", "is", "what", "how", "of", "and", "to", "a", "in"]);
+const STOPWORDS = new Set(["뭐야", "뭐", "알려줘", "알려", "어떻게", "바뀌었어", "됐어", "최근", "최신", "가장", "이번", "지금", "요즘", "현재", "내역", "latest", "recent", "current", "the", "is", "what", "how", "of", "and", "to", "a", "in"]);
 
 const squash = (s: string) => s.toLowerCase().replace(/[\s'’.]/g, "");
 
@@ -205,4 +205,38 @@ export function hybridRrf(chunks: Chunk[], bm25: Bm25, query: string, qv: number
   const hits: Hit[] = [...fused.values()].sort((a, b) => b.score - a.score).slice(0, top).map((h) => ({ ...h, method: "rrf" }));
   const topVector = lists[0][0]?.score ?? null;
   return { hits, weak: topVector === null || topVector < WEAK_THRESHOLD, topVector };
+}
+
+// ---------- 최신 패치 ----------
+const RECENT = /최근|최신|이번|지금|요즘|현재|latest|current|recent|newest|this patch/i;
+const ABOUT_PATCH = /패치|patch|바뀌|변경|너프|버프|상향|하향|nerf|buff|change/i;
+const versionKey = (v: string) => v.split(".").map((n) => n.padStart(3, "0")).join(".");
+
+export type LatestPatch = { version: string; published: string };
+
+/** 자료에 있는 가장 최근 패치(버전 번호 기준). */
+export function latestPatch(chunks: Chunk[]): LatestPatch | null {
+  const patches = chunks.filter((c) => c.type === "patch");
+  if (!patches.length) return null;
+  const top = patches.reduce((a, b) => (versionKey(b.when) > versionKey(a.when) ? b : a));
+  return { version: top.when, published: (top as Chunk & { published?: string }).published ?? "" };
+}
+
+/** "최근/이번 패치" 질문이면 최신 패치 청크를 앞으로, 옛 패치 청크는 뺀다. 최신 청크가 없으면 하이라이트를 넣는다. */
+export function preferLatestPatch(question: string, hits: Hit[], chunks: Chunk[], entities: string[] = []): { hits: Hit[]; latest: LatestPatch | null } {
+  if (!RECENT.test(question) || !ABOUT_PATCH.test(question)) return { hits, latest: null };
+  const latest = latestPatch(chunks);
+  if (!latest) return { hits, latest: null };
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  const fresh = hits.filter((h) => h.chunk.type === "patch" && h.chunk.when === latest.version);
+  // 챔피언을 콕 집어 물은 게 아니면(예: "최근 패치내역") 패치 자료만 쓴다
+  const others = entities.length ? hits.filter((h) => h.chunk.type !== "patch") : [];
+  if (fresh.length < 3 && !entities.length) {
+    // 최신 패치의 하이라이트와 챔피언·아이템별 요약(main)을 보탠다
+    const seen = new Set(fresh.map((h) => h.chunk.id));
+    const summary = chunks.filter((c) => c.type === "patch" && c.when === latest.version && c.lang === lang && !seen.has(c.id)
+      && (/하이라이트|Highlights/.test(c.section) || (c.id.includes("-main-") && c.section.split(" > ").length === 2)));
+    fresh.push(...summary.slice(0, 6).map((c) => ({ chunk: c, score: 1, method: "bm25" as const })));
+  }
+  return { hits: [...fresh, ...others], latest };
 }

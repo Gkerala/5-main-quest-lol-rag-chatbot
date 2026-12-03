@@ -6,10 +6,10 @@ import {
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
 import { blockedTopic, findSkillFacts, roleplayGuide, type SkillFact } from "./lib/facts";
-import { Bm25, hybridLms, rewriteQuery, type Aliases, type Chunk, type Hit, type Rewrite } from "./lib/search";
+import { Bm25, hybridLms, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
-  id: number; question: string; answer: string; rewrites: Rewrite[]; hits: Hit[]; used: Hit[]; facts: SkillFact[];
+  id: number; question: string; answer: string; rewrites: Rewrite[]; hits: Hit[]; used: Hit[]; facts: SkillFact[]; latest?: LatestPatch | null;
   weak: boolean; stage: string; status: "running" | "done" | "aborted" | "cut" | "error"; error?: string;
   judge?: Judge; judgeInput?: object; judgeError?: string; judgeModel?: string; quote?: "pass" | "fail" | "none";
   feedback?: { helpful: boolean; reason?: string; note?: string };
@@ -88,9 +88,12 @@ export default function App() {
       update(id, { error: `임베딩 실패, BM25만 사용: ${e}` });
     }
     update(id, { stage: "검색" });
-    const { hits, weak } = hybridLms(docs.chunks, docs.bm25, rw.query, qv);
+    const searched = hybridLms(docs.chunks, docs.bm25, rw.query, qv);
+    // "최근/이번 패치" 질문은 자료의 최신 패치를 코드가 정하고 그 청크를 앞에 둔다
+    const { hits, latest } = preferLatestPatch(question, searched.hits, docs.chunks, rw.entities);
+    const weak = searched.weak && !latest;
     const used = selectForPrompt(question, hits);
-    update(id, { hits, used, weak: weak && !facts.length, stage: "생성" });
+    update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
     const guide = roleplayGuide(question, rw.entities[0] ? docs.aliases.names[rw.entities[0]][/[가-힣]/.test(question) ? "ko" : "en"] : null);
@@ -108,7 +111,9 @@ export default function App() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      const messages = buildMessages(rw.query, used, weak && !facts.length, facts.map((f) => `[${f.chunk.id}] ${f.text}`));
+      const factLines = facts.map((f) => `[${f.chunk.id}] ${f.text}`);
+      if (latest) factLines.unshift(`모두롤 자료에 있는 가장 최근 패치는 ${latest.version}이다(패치노트 ${latest.published} 공개). 최근·이번 패치를 물으면 이 패치로 답한다.`);
+      const messages = buildMessages(rw.query, used, weak && !facts.length, factLines);
       const status = await streamChat(cfg, messages, ctrl.signal, (t) => { answer += t; update(id, { answer }); });
       update(id, { status, stage: status === "cut" ? "응답이 중단됨" : "판정", quote: checkQuotes(answer, used) });
     } catch (e) {
@@ -208,6 +213,12 @@ export default function App() {
                 <div key={i} className="rewrite">↻ '{r.from}' → <b>{r.to}</b>{r.kind === "typo" ? " (오타로 보고 고침)" : ""}</div>
               ))}
               <Stages stage={t.stage} running={t.status === "running"} />
+              {t.latest && (
+                <div className="fact">
+                  <div className="fact-head">코드가 확인한 최신 패치</div>
+                  모두롤 자료의 가장 최근 패치는 <b>{t.latest.version}</b>입니다 (패치노트 {t.latest.published} 공개).
+                </div>
+              )}
               {t.facts.map((f) => (
                 <div key={f.chunk.id + f.key} className="fact">
                   <div className="fact-head">Data Dragon {f.chunk.when} · 코드가 확인한 수치</div>
