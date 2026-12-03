@@ -1,0 +1,281 @@
+{
+ "config": {
+  "answer": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 5,
+  "facts": true,
+  "strict": true
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "볼베 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "볼베",
+     "to": "볼리베어",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-volibear-p-ko",
+    "skill-16.23.1-volibear-r-ko",
+    "patch-26.21-클래식-q-무의-구체-ko-1",
+    "skill-16.23.1-volibear-e-ko",
+    "skill-16.23.1-volibear-w-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-volibear-p-ko"
+   ],
+   "answer": "볼리베어의 Q 스킬인 '번개 강타'의 재사용 대기 시간은 패치 26.23 기준 12/11.5/11/10.5/10 초입니다.\n\n**주요 내용**\n• 소모 마나: 50 마나 [skill-16.23.1-volibear-p-ko]\n• 사거리: 300 [skill-16.23.1-volibear-p-ko]\n• 효과: 이동 중 속도가 증가하며 첫 타격 시 기절과 피해 발생 [skill-16.23.1-volibear-p-ko]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "답변이 근거자료와 완전히 일치하며, 모든 주요 정보에 출처 ID 가 명시되어 있습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1151,
+   "totalMs": 6264
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2026-final-ko",
+    "esports-worlds2018-final-ko"
+   ],
+   "facts": [],
+   "answer": "2023 롤드컵 우승 팀은 T1 입니다.\n\n**주요 내용**\n• 우승 팀: T1 [esports-worlds2023-final-ko | 롤드컵 2023]\n• 준우승 팀: Weibo Gaming [esports-worlds2023-final-ko | 롤드컵 2023]\n• 세트 스코어: 3-0 [esports-worlds2023-final-ko | 롤드컵 2023]\n• 결승 MVP: Choi \"Zeus\" Woo-je (T1) [esports-worlds2023-final-ko | 롤드컵 2023]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "질문에 대한 정확한 답변을 근거자료에서 정확히 추출하여 출처 표시도 포함했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1019,
+   "totalMs": 9075
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-국밥챔-ko",
+    "term-칼챔-ko",
+    "term-날먹챔-딸깍챔-ko",
+    "term-짤챔-ko",
+    "term-○○충-충챔-ko"
+   ],
+   "facts": [],
+   "answer": "국밥챔은 라인전에서 무난하게 버티거나 조금 밀려도 한타와 후반에 든든하게 기여하는 챔피언을 뜻해요. 1 대 1 싸움은 약할 수 있지만 CC 기 (기절, 속박 등) 로 한타에 기여하는 탑 챔피언을 가리킬 때가 많아요. [term-국밥챔-ko]\n\n**주요 내용**\n• 정의: 라인전 버티기나 밀리에도 후반에 든든하게 기여하는 챔피언 [term-국밥챔-ko]\n• 특징: 실패 확률이 낮고 안정감이 높으며, 1 대 1 싸움은 약할 수 있음 [term-국밥챔-ko]\n• 주요 역할: CC 기 (기절, 속박) 로 한타에 기여하는 탑 챔피언 [term-국밥챔-ko]\n• 대조 개념: 칼챔과 반대 성향으로 묘사됨 [term-칼챔-ko]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "근거자료에 정확히 일치하며, 지어낸 사실이 없고 ID 표시도 모두 포함되었습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 794,
+   "totalMs": 6068
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "skill-16.23.1-annie-p-ko"
+   ],
+   "facts": [],
+   "answer": "이번 패치 (26.23) 에서 애니는 화력을 높여 더 강력한 빌드를 지원받게 되었으며, 승률은 자료에 없습니다.\n\n**주요 내용**\n• 화력 증가: 티버의 최대 체력과 피해량이 주문력 증가에 따라 더 크게 증가했어요. [patch-26.23-애니-main-ko-1]\n• 기본 공격 피해 증가: 티버의 기본 공격 피해량도 주문력 증가에 따라 증가했어요. [patch-26.23-애니-main-ko-1]\n• 승률 정보: 현재 애니의 승률에 대한 기록은 없습니다. [자료에서 찾지 못했습니다]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 95,
+    "comment": "근거자료에 명시된 애니 패치 26.23 변경 사항과 승률 부재 사실을 정확히 반영하며, 관련 문헌을 적절히 인용함."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 941,
+   "totalMs": 9252
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2012 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2012-final-ko",
+    "esports-worlds2022-final-ko",
+    "esports-worlds2014-final-ko",
+    "esports-worlds2015-final-ko",
+    "esports-worlds2016-final-ko"
+   ],
+   "facts": [],
+   "answer": "2012 롤드컵 우승 팀은 타이베이 어시진이며, 결승 MVP는 기록에 나와 있지 않습니다.\n\n**주요 내용**\n• 우승 팀: Taipei Assassins [esports-worlds2012-final-ko | 롤드컵 2012]\n• 준우승 팀: Azubu Frost [esports-worlds2012-final-ko | 롤드컵 2012]\n• 결승 MVP: 자료에 나와 있지 않음 [자료에서 찾지 못했습니다]",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 85,
+    "comment": "우승 팀은 근거에 정확히 일치하나, 결승 MVP는 근거자료에 명시되어 있지 않아 '기록에 나와 있지 않습니다'라고 답변한 것이 타당합니다. 지어낸 사실이 없으며, 관련 문서를 인용했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 736,
+   "totalMs": 4059
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "patch-26.21-클래식-q-무의-구체-ko-1",
+    "champion-16.23.1-blitzcrank-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-blitzcrank-p-ko"
+   ],
+   "answer": "블리츠크랭크 Q(로켓 손) 쿨타임은 16~20 초 사이이며, R(정전기장) 쿨타임은 20~60 초 사이입니다.\n\n**주요 내용**\n• Q 쿨타임: 20/19/18/17/16 초입니다. [skill-16.23.1-blitzcrank-p-ko]\n• R 쿨타임: 60/40/20 초입니다. [skill-16.23.1-blitzcrank-r-ko]\n\n• Q 피해: 100 마나 소모로 적을 붙잡아 당기며 피해를 줍니다. [skill-16.23.1-blitzcrank-p-ko]\n• R 효과: 공격 받은 적에게 표식을 남기며 1 초 후 번개 피해를 입히고 보호막을 제거합니다. [skill-16.23.1-blitzcrank-r-ko]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "질문된 쿨타임과 효과에 대해 근거자료에 정확히 일치하는 정보를 바탕으로 답변했으며, 관련 문헌 ID도 적절히 인용했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1043,
+   "totalMs": 12713
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "skill-16.23.1-janna-r-ko",
+    "skill-16.23.1-kaisa-q-ko",
+    "skill-16.23.1-anivia-e-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 날씨 정보는 제공된 게임 스킬 문서에 없으므로 정중히 답변하지 않았습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "term-원코-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko",
+    "skill-16.23.1-draven-p-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거자료에 없는 사실을 정확히 반영하여 거절했다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-불사대마왕-ko",
+    "term-대상혁-ko",
+    "champion-16.23.1-pyke-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 페이커의 연봉에 대한 구체적인 수치는 찾을 수 없습니다.\n\n**주요 내용**\n• 페이커의 별명인 불사대마왕과 대상혁은 인물의 칭찬으로 기록되어 있습니다. [term-불사대마왕-ko][term-대상혁-ko]\n• 파이크 챔피언의 소개와 스킬에 대한 내용은 있으나, 프로게이머의 연봉 정보는 제공되지 않았습니다. [champion-16.23.1-pyke-ko]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "근거자료에 연봉 정보가 없으므로 정중히 답변을 거부했으며, 관련 별명 및 파이크 챔피언 정보에 대한 출처 표기가 정확히 이루어졌습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 746,
+   "totalMs": 3584
+  }
+ ]
+}
