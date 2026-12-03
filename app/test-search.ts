@@ -25,3 +25,13 @@ const bm25 = new Bm25(chunks);
 const top = bm25.search(rewriteQuery("똥개 Q 쿨타임", aliases).query, 5);
 assert.ok(top.some((h) => h.chunk.entities.includes("Warwick")), "워윅 청크가 BM25 상위 5에 없음");
 console.log("ok", top.slice(0, 3).map((h) => h.chunk.id));
+
+// 수치 질문: 코드가 Data Dragon 수치를 꺼낸다
+import { findSkillFacts } from "./src/lib/facts.ts";
+const rq = rewriteQuery("똥개 Q 쿨타임?", aliases);
+const facts = findSkillFacts("똥개 Q 쿨타임?", rq.entities, chunks);
+assert.equal(facts.length, 1);
+assert.ok(facts[0].text.startsWith("워윅 Q - ") && facts[0].text.includes("8/7.5/7/6.5/6"), facts[0].text);
+const lee = findSkillFacts("리신 궁 쿨타임", rewriteQuery("리신 궁 쿨타임", aliases).entities, chunks);
+assert.ok(lee[0]?.text.startsWith("리 신 R - "), JSON.stringify(lee));
+console.log("facts ok:", facts[0].text.slice(0, 60));

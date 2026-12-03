@@ -41,7 +41,15 @@ export async function checkModels(cfg: ApiConfig): Promise<{ ok: boolean; models
 }
 
 /** 프롬프트 조립: [ID | section] 본문 형식, 근거 약함 문구는 weak일 때만. */
-export function buildMessages(question: string, hits: Hit[], weak: boolean, now = new Date()) {
+/** 작은 모델이 헷갈리지 않게 프롬프트에는 질문과 같은 언어의 상위 근거 몇 개만 넣는다(검색은 15개). */
+export const PROMPT_TOP = 5;
+export function selectForPrompt(question: string, hits: Hit[], top = PROMPT_TOP): Hit[] {
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  return [...hits.filter((h) => h.chunk.lang === lang), ...hits.filter((h) => h.chunk.lang !== lang)].slice(0, top);
+}
+
+/** facts는 코드가 Data Dragon에서 확정한 수치(모델은 그대로 옮겨 적기만 한다). */
+export function buildMessages(question: string, hits: Hit[], weak: boolean, facts: string[] = [], now = new Date()) {
   const kst = now.toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
   const docs = hits.map((h) => `[${h.chunk.id} | ${h.chunk.section}] ${h.chunk.text}`).join("\n");
   const system = [
@@ -56,7 +64,7 @@ export function buildMessages(question: string, hits: Hit[], weak: boolean, now 
   ].filter(Boolean).join("\n");
   return [
     { role: "system", content: system },
-    { role: "user", content: `[자료]\n${docs}\n\n[질문]\n${question}` },
+    { role: "user", content: `${facts.length ? `[확정 수치 - Data Dragon, 숫자를 그대로 옮겨 적는다]\n${facts.join("\n")}\n\n` : ""}[자료]\n${docs}\n\n[질문]\n${question}` },
   ];
 }
 

@@ -1,0 +1,42 @@
+// 수치 질문은 모델이 아니라 코드가 답한다(PRD 약한 근거 규칙 5).
+// "워윅 Q 쿨타임?"처럼 챔피언 + 스킬 키가 있으면 Data Dragon 스킬 청크를 그대로 꺼내 화면과 프롬프트에 넣는다.
+import type { Chunk } from "./search";
+
+export type SkillFact = { chunk: Chunk; key: string; text: string };
+
+/** 합쳐진 청크에서 해당 스킬 부분만 잘라 낸다("워윅 Q - …" ~ 다음 "워윅 X - " 앞). */
+function segment(text: string, name: string, mark: string): string {
+  const start = text.indexOf(name + mark);
+  const body = text.slice(start + name.length + mark.length);
+  const next = [" Q - ", " W - ", " E - ", " R - ", " 패시브 - ", " Passive - "]
+    .map((m) => body.indexOf(` ${name}${m}`))
+    .filter((i) => i >= 0)
+    .reduce((a, b) => Math.min(a, b), -1 >>> 0);
+  return (name + mark + body.slice(0, next)).trim();
+}
+
+const KEY_WORDS: [RegExp, string][] = [
+  [/(^|[^a-z])q($|[^a-z])|큐/i, "q"],
+  [/(^|[^a-z])w($|[^a-z])|더블유/i, "w"],
+  [/(^|[^a-z])e($|[^a-z])/i, "e"],
+  [/(^|[^a-z])r($|[^a-z])|궁(극기)?|ult(imate)?/i, "r"],
+  [/패시브|passive/i, "p"],
+];
+const NUMERIC = /쿨|재사용|대기|마나|소모|코스트|사거리|cooldown|\bcd\b|cost|mana|range|수치|스킬/i;
+
+/** 질문에 챔피언과 스킬 키가 있으면 해당 언어의 스킬 청크를 돌려준다. */
+export function findSkillFacts(question: string, entities: string[], chunks: Chunk[]): SkillFact[] {
+  if (!entities.length || !NUMERIC.test(question)) return [];
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  const keys = KEY_WORDS.filter(([re]) => re.test(question)).map(([, k]) => k);
+  const facts: SkillFact[] = [];
+  for (const id of entities) {
+    for (const key of keys.length ? keys : ["q", "w", "e", "r"]) {
+      // 짧은 스킬 청크는 이웃과 합쳐졌을 수 있어 ID 대신 본문의 "워윅 Q - " 표기로 찾는다
+      const mark = key === "p" ? (lang === "ko" ? " 패시브 - " : " Passive - ") : ` ${key.toUpperCase()} - `;
+      const chunk = chunks.find((c) => c.type === "skill" && c.lang === lang && c.entities.includes(id) && c.text.includes(mark));
+      if (chunk) facts.push({ chunk, key, text: segment(chunk.text, chunk.section.split(" > ")[0], mark) });
+    }
+  }
+  return facts;
+}
