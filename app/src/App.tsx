@@ -5,7 +5,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, findSkillFacts, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, hybridLms, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -111,8 +111,7 @@ export default function App() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      const factLines = facts.map((f) => `[${f.chunk.id}] ${f.text}`);
-      if (latest) factLines.unshift(`모두롤 자료에 있는 가장 최근 패치는 ${latest.version}이다(패치노트 ${latest.published} 공개). 최근·이번 패치를 물으면 이 패치로 답한다.`);
+      const factLines = factLinesFor(facts, latest);
       const messages = buildMessages(rw.query, used, weak && !facts.length, factLines);
       const status = await streamChat(cfg, messages, ctrl.signal, (t) => { answer += t; update(id, { answer }); });
       update(id, { status, stage: status === "cut" ? "응답이 중단됨" : "판정", quote: checkQuotes(answer, used) });
@@ -127,7 +126,7 @@ export default function App() {
     // 판정은 답변과 다른 서버(기본: 공용 4B)로 보낸다. 실패하면 답변 서버로 한 번 더.
     for (const jc of judgeConn.ok ? [judgeCfg, cfg] : [cfg]) {
       try {
-        const { judge, input: judgeInput } = await judgeAnswer(jc, question, used, answer);
+        const { judge, input: judgeInput } = await judgeAnswer(jc, question, used, answer, factLinesFor(facts, latest));
         update(id, { judge, judgeInput, judgeModel: jc.model, judgeError: undefined, stage: "완료" });
         return;
       } catch (e) {
@@ -221,13 +220,13 @@ export default function App() {
               )}
               {t.facts.map((f) => (
                 <div key={f.chunk.id + f.key} className="fact">
-                  <div className="fact-head">Data Dragon {f.chunk.when} · 코드가 확인한 수치</div>
+                  <div className="fact-head">게임 패치 {gamePatch(f.chunk.when)} 기준 (Data Dragon {f.chunk.when}) · 코드가 확인한 수치</div>
                   {f.text}
                 </div>
               ))}
               {t.weak && <div className="warn">⚠ 검색된 근거가 약합니다(벡터 1위 유사도 0.55 미만). 출처를 꼭 확인하세요.</div>}
               <div className="answer">
-                {t.answer || (t.status === "running" ? <span className="typing">답변 작성 중…</span> : "")}
+                {t.answer ? <AnswerText text={t.answer} /> : (t.status === "running" ? <span className="typing">답변 작성 중…</span> : "")}
               </div>
               {t.status === "running" && <button className="stop" onClick={() => abortRef.current?.abort()}>■ 중지</button>}
               {t.status === "aborted" && <div className="hint">중지했습니다. 여기까지의 답변과 출처는 남겨 둡니다.</div>}
@@ -264,6 +263,7 @@ export default function App() {
               )}
 
               {t.status !== "running" && t.answer && !t.feedback && <Feedback onSubmit={(h, r, n) => giveFeedback(t, h, r, n)} />}
+              {t.status !== "running" && t.answer && <div className="disclaimer">AI 답변에는 오류가 있을 수 있어요. 출처 칩을 눌러 원문을 확인하세요.</div>}
               {t.feedback && <div className="hint">피드백 고마워요 · {t.feedback.helpful ? "도움이 됐어요" : `별로예요 (${t.feedback.reason}${t.feedback.note ? `: ${t.feedback.note}` : ""})`}</div>}
             </div>
           </article>
@@ -301,6 +301,37 @@ export default function App() {
       )}
     </div>
   );
+}
+
+/** 답변 표시: **굵게**, "• " 항목, [ID] 근거 표시를 화면용으로 바꾼다(마크다운 라이브러리 없이 최소한만). */
+function AnswerText({ text }: { text: string }) {
+  const inline = (line: string, key: number) => (
+    <span key={key}>
+      {line.split(/(\*\*[^*]+\*\*|\[[a-z]+-[^\]\s]+\])/g).map((part, i) =>
+        part.startsWith("**") ? <b key={i}>{part.slice(2, -2)}</b>
+          : /^\[[a-z]+-/.test(part) ? <span key={i} className="cite" title="근거 청크 ID">{part.slice(1, -1)}</span>
+            : part)}
+    </span>
+  );
+  const lines = text.split("\n");
+  return (
+    <>
+      {lines.map((line, i) => {
+        const t = line.trim();
+        if (!t) return <div key={i} className="gap" />;
+        if (/^[•\-*]\s/.test(t)) return <div key={i} className="item">• {inline(t.replace(/^[•\-*]\s/, ""), 0)}</div>;
+        if (/^\*\*[^*]+\*\*:?$/.test(t)) return <div key={i} className="heading">{t.replace(/\*\*|:$/g, "")}</div>;
+        return <p key={i}>{inline(t, 0)}</p>;
+      })}
+    </>
+  );
+}
+
+function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null): string[] {
+  return [
+    ...(latest ? [`모두롤 자료에 있는 가장 최근 패치는 ${latest.version}이다(패치노트 ${latest.published} 공개). 최근·이번 패치를 물으면 이 패치로 답한다.`] : []),
+    ...facts.map(factLine),
+  ];
 }
 
 const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개" };

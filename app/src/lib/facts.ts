@@ -59,3 +59,11 @@ export function roleplayGuide(question: string, championName: string | null): st
   const who = championName ?? "챔피언";
   return `말투 흉내나 역할극은 하지 않아요. 모두롤은 공개 자료에 있는 사실만 답해요. 대신 이렇게 물어보세요: "${who}가 누구야?", "${who} Q 쿨타임?", "이번 패치에서 ${who} 뭐 바뀌었어?"`;
 }
+
+/** Data Dragon 버전(16.23.1) → 게임 패치 번호(26.23). 2026년부터 게임 패치는 연도 기반(26.x),
+ *  Data Dragon은 예전 번호를 이어 써서 앞자리가 10 차이 난다(26.23 패치노트와 16.23 데이터가 같은 시기, 2026-12-03 확인). */
+export function gamePatch(ddVersion: string): string {
+  const [major, minor] = ddVersion.split(".");
+  return `${Number(major) + 10}.${minor}`;
+}
+export const factLine = (f: SkillFact) => `[${f.chunk.id}] (게임 패치 ${gamePatch(f.chunk.when)} 기준) ${f.text}`;

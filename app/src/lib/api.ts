@@ -56,10 +56,14 @@ export function buildMessages(question: string, hits: Hit[], weak: boolean, fact
   const system = [
     "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. 아래 자료는 Riot 공식 패치노트, Data Dragon(스킬·챔피언 소개), 위키백과(게임 소개·롤드컵), 제작자 정리 은어 사전에서 뽑은 조각이다.",
     "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말한다. 추측하거나 수치를 지어내지 않는다.",
-    "답의 마지막에 근거가 된 조각의 [ID]를 붙인다(예: ... 뜻합니다. [term-국밥챔-ko]). 수치·기록에는 패치 번호나 연도를 함께 적는다.",
+    "각 문장이나 항목 끝에 근거가 된 조각의 [ID]를 붙인다(예: ... 뜻해요 [term-국밥챔-ko]). 수치·기록에는 패치 번호나 연도를 함께 적는다.",
     "실존 인물의 말은 자료에 글자 그대로 있는 문장만 따옴표로 인용한다.",
     "비하 표현은 뜻을 설명할 때만 '비하 표현'이라고 밝히고 쓰며, 사용자를 그렇게 부르지 않는다. 핵·대리·계정 거래 질문에는 답하지 않는다.",
-    "질문과 같은 언어(한국어 또는 영어)로 짧게 답한다. 한국어로 답할 때는 자연스러운 한국어 문장만 쓰고 한자·중국어·불필요한 영어 단어를 섞지 않는다.",
+    "질문과 같은 언어(한국어 또는 영어)로 답한다. 한국어는 친근한 해요체로, 자연스러운 한국어 문장만 쓰고 한자·중국어·불필요한 영어 단어를 섞지 않는다.",
+    "답 양식: 첫 문단에 핵심 답을 1~2문장으로 쓴다. 설명할 내용이 여러 개면 빈 줄 뒤에 **주요 내용** 한 줄을 쓰고 그 아래 • 로 시작하는 항목을 2~4개 쓴다. 수치 하나, 이름 하나를 묻는 간단한 질문은 첫 문단만 쓴다. 아래는 형식만 보여 주는 예시다(내용은 따라 하지 말 것).\n---\n칼챔은 1대1과 성장 후 파괴력이 큰 대신 한타에서는 약한 챔피언을 뜻해요. [term-칼챔-ko]\n\n**주요 내용**\n• 강점: 1대1 싸움과 잘 컸을 때의 파괴력이 커요. [term-칼챔-ko]\n• 약점: 정식 한타에서는 약해요. [term-칼챔-ko]\n---",
+    "챔피언·아이템·선수 이름은 자료에 나온 것만 쓴다. 자료에 없는 예시, 승률, 티어, 순위는 쓰지 않는다.",
+    "추천·의견을 물으면(예: 어떤 챔피언을 할까) 정답이 없다고 먼저 밝히고, 자료에 있는 기준(최신 패치에서 상향·하향된 챔피언, 국밥챔·칼챔 같은 성향)으로 고르는 방법을 알려 준다.",
+    "현재 날짜는 질문이 날짜나 시간을 물을 때만 말한다.",
     "자료 문장을 그대로 베끼지 말고 롤을 잘 모르는 사람도 이해하게 쉽게 풀어 쓴다. 게임 용어(한타, CC기, 라인전)는 그대로 써도 된다.",
     weak ? "주의: 검색된 조각의 유사도가 낮다. 짧게 답하고, 근거가 부족하면 없다고 말한다." : "",
     `현재 시각은 ${kst}(KST)이다. '지금', '이번 패치', '올해'는 이 시각과 자료의 최신 패치를 기준으로 해석한다.`,
@@ -107,6 +111,7 @@ export async function streamChat(
 }
 
 const JUDGE_PROMPT = `당신은 RAG 챗봇 답변의 평가자입니다. 아래 [질문], [근거자료], [답변]을 읽고 다음 기준으로 JSON만 출력합니다.
+챗봇은 현재 시각과 자료의 최신 패치 번호를 시스템에서 받으므로, 답변에 현재 날짜나 최신 패치 번호가 있는 것은 지어낸 사실이 아닙니다.
 grounded: 답변 내용이 근거자료에서 나왔는가 (true 또는 false)
 noHalluc: 근거에 없는 사실을 지어내지 않았는가 (true 또는 false)
 cited: 답변에 [ID] 표시가 있는가 (true 또는 false)
@@ -120,9 +125,12 @@ function validJudge(j: Judge): boolean {
 }
 
 /** 판정 요청. 입력(질문·근거·답변)도 함께 돌려줘 상세 보기에서 복사할 수 있게 한다. */
-export async function judgeAnswer(cfg: ApiConfig, question: string, hits: Hit[], answer: string) {
-  const input = { question, chunks: hits.map((h) => ({ id: h.chunk.id, section: h.chunk.section, text: h.chunk.text })), answer };
-  const content = `${JUDGE_PROMPT}\n\n[질문] ${question}\n\n[근거자료] ${input.chunks.map((c) => `[${c.id}] ${c.text}`).join("\n")}\n\n[답변] ${answer}`;
+// facts: 코드가 확정해 답변 모델에 준 정보(수치·최신 패치). 판정도 같은 근거로 보도록 넘긴다.
+export async function judgeAnswer(cfg: ApiConfig, question: string, hits: Hit[], answer: string, facts: string[] = []) {
+  const input = { question, facts, chunks: hits.map((h) => ({ id: h.chunk.id, section: h.chunk.section, text: h.chunk.text })), answer };
+  const kst = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+  const evidence = [...facts, ...input.chunks.map((c) => `[${c.id}] ${c.text}`)].join("\n");
+  const content = `${JUDGE_PROMPT}\n\n[현재 시각] ${kst} (KST)\n\n[질문] ${question}\n\n[근거자료] ${evidence}\n\n[답변] ${answer}`;
   const body: Record<string, unknown> = {
     model: cfg.model, stream: false, temperature: 0,
     response_format: { type: "json_object" },

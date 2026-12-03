@@ -210,7 +210,9 @@ export function hybridRrf(chunks: Chunk[], bm25: Bm25, query: string, qv: number
 // ---------- 최신 패치 ----------
 const RECENT = /최근|최신|이번|지금|요즘|현재|latest|current|recent|newest|this patch/i;
 const ABOUT_PATCH = /패치|patch|바뀌|변경|너프|버프|상향|하향|nerf|buff|change/i;
-const versionKey = (v: string) => v.split(".").map((n) => n.padStart(3, "0")).join(".");
+// 추천 질문("어떤 챔피언 할까?")도 최신 패치의 상향·하향 정보를 근거로 쓴다
+const RECOMMEND = /추천|뭐\s*하(지|는\s*게|면)|어떤\s*챔(피언)?.*(좋|할)|할\s*만한|recommend|which champion/i;
+const versionKey =(v: string) => v.split(".").map((n) => n.padStart(3, "0")).join(".");
 
 export type LatestPatch = { version: string; published: string };
 
@@ -224,13 +226,14 @@ export function latestPatch(chunks: Chunk[]): LatestPatch | null {
 
 /** "최근/이번 패치" 질문이면 최신 패치 청크를 앞으로, 옛 패치 청크는 뺀다. 최신 청크가 없으면 하이라이트를 넣는다. */
 export function preferLatestPatch(question: string, hits: Hit[], chunks: Chunk[], entities: string[] = []): { hits: Hit[]; latest: LatestPatch | null } {
-  if (!RECENT.test(question) || !ABOUT_PATCH.test(question)) return { hits, latest: null };
+  const recommend = RECOMMEND.test(question);
+  if (!recommend && (!RECENT.test(question) || !ABOUT_PATCH.test(question))) return { hits, latest: null };
   const latest = latestPatch(chunks);
   if (!latest) return { hits, latest: null };
   const lang = /[가-힣]/.test(question) ? "ko" : "en";
   const fresh = hits.filter((h) => h.chunk.type === "patch" && h.chunk.when === latest.version);
   // 챔피언을 콕 집어 물은 게 아니면(예: "최근 패치내역") 패치 자료만 쓴다
-  const others = entities.length ? hits.filter((h) => h.chunk.type !== "patch") : [];
+  const others = entities.length || recommend ? hits.filter((h) => h.chunk.type !== "patch") : [];
   if (fresh.length < 3 && !entities.length) {
     // 최신 패치의 하이라이트와 챔피언·아이템별 요약(main)을 보탠다
     const seen = new Set(fresh.map((h) => h.chunk.id));

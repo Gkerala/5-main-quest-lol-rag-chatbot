@@ -58,3 +58,6 @@ const pl = preferLatestPatch("가장 최근 패치내역 알려줘", [], chunks)
 assert.ok(pl.latest && pl.hits.length > 0 && pl.hits.every((h) => h.chunk.when === "26.23"), JSON.stringify(pl.hits.map((h) => h.chunk.id)));
 assert.equal(preferLatestPatch("2023 롤드컵 우승팀은?", [], chunks).latest, null);
 console.log("latest ok", lp, pl.hits.map((h) => h.chunk.id));
+const rec = preferLatestPatch("어떤 챔피언을 하는게 좋을까?", [], chunks);
+assert.ok(rec.latest && rec.hits.some((h) => h.chunk.when === "26.23"));
+console.log("recommend ok");
