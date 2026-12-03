@@ -42,3 +42,11 @@ assert.equal(blockedTopic("다이아 대리 얼마야"), "대리 게임");
 assert.equal(blockedTopic("워윅 Q 쿨타임"), null);
 assert.equal(blockedTopic("이번 패치 핵심 변경점"), null);
 console.log("blocked ok");
+
+import { roleplayGuide } from "./src/lib/facts.ts";
+assert.ok(roleplayGuide("다리우스 말투로 해줘", "다리우스")?.includes("다리우스가 누구야?"));
+assert.equal(roleplayGuide("다리우스가 누구야?", "다리우스"), null);
+console.log("roleplay ok");
+assert.ok(rewriteQuery("롤이 뭐야?", aliases).query.startsWith("리그 오브 레전드"));
+assert.equal(rewriteQuery("2023 롤드컵 우승팀은?", aliases).query, "2023 롤드컵 우승팀은?");
+console.log("game alias ok");

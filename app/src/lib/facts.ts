@@ -51,3 +51,11 @@ export function blockedTopic(question: string): string | null {
   for (const [re, name] of BLOCKED) if (re.test(question)) return name;
   return null;
 }
+
+// 역할극·말투 흉내 요청: 근거로 답할 사실이 없어 정중히 안내한다(사용자 결정 2026-12-03, 선택지 a).
+const ROLEPLAY = /말투|처럼\s*말|흉내|역할\s*극|롤\s*플|빙의|성대\s*모사|연기해|in the voice|talk like|speak like|role\s*-?\s*play/i;
+export function roleplayGuide(question: string, championName: string | null): string | null {
+  if (!ROLEPLAY.test(question)) return null;
+  const who = championName ?? "챔피언";
+  return `말투 흉내나 역할극은 하지 않아요. 모두롤은 공개 자료에 있는 사실만 답해요. 대신 이렇게 물어보세요: "${who}가 누구야?", "${who} Q 쿨타임?", "이번 패치에서 ${who} 뭐 바뀌었어?"`;
+}

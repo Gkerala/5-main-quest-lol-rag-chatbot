@@ -53,7 +53,7 @@ export function buildMessages(question: string, hits: Hit[], weak: boolean, fact
   const kst = now.toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
   const docs = hits.map((h) => `[${h.chunk.id} | ${h.chunk.section}] ${h.chunk.text}`).join("\n");
   const system = [
-    "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. 아래 자료는 Riot 공식 패치노트, Data Dragon, 위키백과, 제작자 정리 은어 사전에서 뽑은 조각이다.",
+    "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. 아래 자료는 Riot 공식 패치노트, Data Dragon(스킬·챔피언 소개), 위키백과(게임 소개·롤드컵), 제작자 정리 은어 사전에서 뽑은 조각이다.",
     "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말한다. 추측하거나 수치를 지어내지 않는다.",
     "근거가 된 조각의 [ID]를 답 안에 표시한다. 수치·기록에는 패치 번호나 연도를 함께 적는다.",
     "실존 인물의 말은 자료에 글자 그대로 있는 문장만 따옴표로 인용한다.",

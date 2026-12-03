@@ -67,8 +67,12 @@ export function rewriteQuery(query: string, aliases: Aliases): { query: string; 
   const entities = new Set<string>();
   const nameOf = (id: string) => (isKo ? aliases.names[id].ko : aliases.names[id].en);
 
+  // 게임 이름 줄임말: "롤", "LoL" → 리그 오브 레전드 ("롤드컵", "롤토체스"는 그대로)
+  let text = query.replace(/(^|\s)(롤|lol)(?=[이은을의도가에는\s?!.]|$)/gi, (_m, sp, w) => {
+    rewrites.push({ from: w, to: "리그 오브 레전드", kind: "alias" });
+    return `${sp}리그 오브 레전드`;
+  });
   // 띄어쓴 별명("총 든 마이")도 잡도록 두세 단어를 붙여 먼저 본다
-  let text = query;
   for (const [key, id] of [...alias].sort((a, b) => b[0].length - a[0].length)) {
     if (key.length < 3) continue;
     const spaced = [...key].join("\\s*");

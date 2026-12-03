@@ -51,8 +51,15 @@ async function main() {
   const modelPath = (await Promise.all(FILES.map(download)))[0];
   const tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID);
   const session = await ort.InferenceSession.create(modelPath);
-  const chunks = JSON.parse(readFileSync("public/chunks.json", "utf-8"));
-  const docs = [];
+  const all = JSON.parse(readFileSync("public/chunks.json", "utf-8"));
+  // 본문이 같은 청크는 이전 벡터를 그대로 쓴다(새 청크만 임베딩)
+  const old = new Map(existsSync("public/lol-docs.json")
+    ? JSON.parse(readFileSync("public/lol-docs.json", "utf-8")).map((d) => [d.id, d]) : []);
+  const reused = new Map();
+  for (const c of all) if (old.get(c.id)?.text === c.text) reused.set(c.id, { ...c, vector: old.get(c.id).vector });
+  const chunks = all.filter((c) => !reused.has(c.id));
+  console.log(`재사용 ${reused.size}개, 새로 임베딩 ${chunks.length}개`);
+  const fresh = new Map();
   for (let i = 0; i < chunks.length; i += BATCH) {
     const part = chunks.slice(i, i + BATCH);
     const enc = await tokenizer(part.map((c) => DOC_PREFIX + c.text), {
@@ -66,9 +73,10 @@ async function main() {
     const out = await session.run(feeds);
     const hidden = out.last_hidden_state;
     const vecs = meanPoolL2(hidden.data, enc.attention_mask.data, batch, seq, hidden.dims[2]);
-    part.forEach((c, j) => docs.push({ ...c, vector: vecs[j] }));
+    part.forEach((c, j) => fresh.set(c.id, { ...c, vector: vecs[j] }));
     if ((i / BATCH) % 10 === 0) console.log(`임베딩 ${Math.min(i + BATCH, chunks.length)}/${chunks.length}`);
   }
+  const docs = all.map((c) => reused.get(c.id) ?? fresh.get(c.id));
   // 확인: 차원 768, 모든 값이 유한, L2 길이 ≈ 1
   for (const d of docs) {
     const n = Math.sqrt(d.vector.reduce((s, x) => s + x * x, 0));

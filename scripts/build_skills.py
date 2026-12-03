@@ -2,6 +2,7 @@
 
 실행: uv run --no-project --with certifi python -I scripts/build_skills.py
 출력: data/chunks/skill.json  (ko + en, 챔피언 x (패시브 + Q/W/E/R))
+      data/chunks/champion.json (ko + en, 챔피언 칭호·역할·배경 이야기)
 키가 필요 없는 공개 파일만 쓴다. 최신 버전은 versions.json에서 자동으로 고른다.
 """
 import html
@@ -77,20 +78,39 @@ def passive_chunk(champ, lang, version):
     }
 
 
+def champion_chunk(champ, lang, version):
+    """챔피언 소개: 칭호, 역할군, 공식 배경 이야기(lore)."""
+    roles = ", ".join(champ.get("tags", []))
+    head = f"{champ['name']} - {champ['title']}." + (f" 역할군: {roles}." if lang == "ko" else f" Roles: {roles}.")
+    return {
+        "id": f"champion-{version}-{champ['id'].lower()}-{lang}",
+        "type": "champion",
+        "lang": lang,
+        "url": f"{BASE}/cdn/{version}/data/{LANGS[lang]}/champion/{champ['id']}.json",
+        "title": f"Data Dragon {version}",
+        "section": f"{champ['name']} > {'소개' if lang == 'ko' else 'Overview'}",
+        "text": f"{head} {clean(champ.get('lore') or champ.get('blurb', ''))}",
+        "when": version,
+        "entities": [champ["id"]],
+    }
+
+
 def main() -> None:
     version = get_json(f"{BASE}/api/versions.json")[0]
-    chunks = []
+    chunks, intros = [], []
     for lang, locale in LANGS.items():
         data = get_json(f"{BASE}/cdn/{version}/data/{locale}/championFull.json")["data"]
         for cid in sorted(data):
             champ = data[cid]
+            intros.append(champion_chunk(champ, lang, version))
             chunks.append(passive_chunk(champ, lang, version))
             for key, spell in zip(KEYS, champ["spells"]):
                 chunks.append(spell_chunk(champ, spell, key, lang, version))
     out = ROOT / "data" / "chunks" / "skill.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
-    ids = [c["id"] for c in chunks]
+    (ROOT / "data" / "chunks" / "champion.json").write_text(json.dumps(intros, ensure_ascii=False, indent=1), encoding="utf-8")
+    ids = [c["id"] for c in chunks + intros]
     assert len(ids) == len(set(ids)), "청크 ID가 겹친다"
     print(f"version={version} chunks={len(chunks)} -> {out}")
 

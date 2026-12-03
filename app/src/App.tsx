@@ -5,7 +5,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, findSkillFacts, type SkillFact } from "./lib/facts";
+import { blockedTopic, findSkillFacts, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, hybridLms, rewriteQuery, type Aliases, type Chunk, type Hit, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -19,6 +19,8 @@ type Conn = { ok: boolean; message: string };
 const EXAMPLES = [
   { tag: "스킬 수치", q: "똥개 Q 쿨타임?" },
   { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
+  { tag: "기본", q: "롤이 뭐야?" },
+  { tag: "챔피언", q: "다리우스가 누구야?" },
   { tag: "은어", q: "국밥챔이 뭐야?" },
   { tag: "롤드컵", q: "2023 롤드컵 우승팀은?" },
   { tag: "이런 건 못 해요", q: "내일 날씨 어때?" },
@@ -37,7 +39,7 @@ function loadCfg(prefix: string, preset: (typeof PRESETS)[number]): ApiConfig {
 }
 
 export default function App() {
-  const [cfg, setCfg] = useState<ApiConfig>(() => loadCfg("", PRESETS[0]));
+  const [cfg, setCfg] = useState<ApiConfig>(() => loadCfg("", PRESETS[1])); // 기본: 공용 4B (Q1~Q9 실험에서 품질이 가장 좋음)
   const [judgeCfg, setJudgeCfg] = useState<ApiConfig>(() => loadCfg("judge.", PRESETS[1]));
   const [conn, setConn] = useState<Conn>({ ok: false, message: "확인 중" });
   const [judgeConn, setJudgeConn] = useState<Conn>({ ok: false, message: "확인 중" });
@@ -91,7 +93,12 @@ export default function App() {
     update(id, { hits, used, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
-    if (blocked) {
+    const guide = roleplayGuide(question, rw.entities[0] ? docs.aliases.names[rw.entities[0]][/[가-힣]/.test(question) ? "ko" : "en"] : null);
+    if (guide) {
+      answer = guide;
+      update(id, { answer, status: "done", stage: "완료", quote: "none" });
+      return;
+    } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (strict && weak && !facts.length) {
@@ -285,7 +292,7 @@ export default function App() {
   );
 }
 
-const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵" };
+const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개" };
 const STAGES = ["임베딩", "검색", "생성", "판정"];
 
 function Stages({ stage, running }: { stage: string; running: boolean }) {
