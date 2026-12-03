@@ -895,23 +895,6 @@
   ]
  },
  {
-  "id": "note-똥개-ko",
-  "type": "note",
-  "lang": "ko",
-  "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/champion/Nasus.json",
-  "title": "제작자 정리",
-  "section": "똥개 > 여러 뜻",
-  "text": "똥개 (제작자 정리, 분류: 용례): 개 모습의 챔피언(워윅, 나서스, 나피리)을 낮잡아 부르는 비하 표현. 한 챔피언을 가리키는 고정 별명이 아니라, 롤 유저는 문맥(라인, 대화 흐름)으로 어느 챔피언인지 알아듣는다. 개 이미지로 묶이는 이유: 나서스는 공식 소개에 \"자칼의 머리를 한 반인반수\", 나피리는 공식 칭호가 \"백 번 무는 사냥개\"로 사냥개 무리에 다르킨의 힘이 깃든 챔피언, 워윅은 실험으로 늑대인간처럼 변한 괴수다. 커뮤니티에서는 나서스를 \"멍서스\", 워윅을 \"댕댕이\"라고도 부른다 근거: 비하 표현 자체는 제작자 확인(2026-12-03). 개 이미지 근거: Data Dragon 나서스 소개, Data Dragon 나피리 소개, 나무위키: 워윅), 아카라이브: 챔피언들의 별명을 알아보자(2022)",
-  "when": "2026-12",
-  "entities": [],
-  "sources": [
-   "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/champion/Nasus.json",
-   "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/ko_KR/champion/Naafiri.json",
-   "https://namu.wiki/w/워윅(리그%20오브%20레전드",
-   "https://arca.live/b/leagueoflegends/42539149"
-  ]
- },
- {
   "id": "note-탑신봉자-ko",
   "type": "note",
   "lang": "ko",

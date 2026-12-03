@@ -10,7 +10,7 @@ export type Aliases = {
   champions: Record<string, string>;
   players: Record<string, string>;
   names: Record<string, { ko: string; en: string }>;
-  ambiguous?: Record<string, string[]>; // 여러 챔피언을 가리키는 별명(예: 똥개 → 워윅·나서스·나피리)
+  ambiguous?: Record<string, string[]>; // 여러 챔피언을 가리키는 별명(예: 구른다 → 람머스·베인)
 };
 export type Hit = { chunk: Chunk; score: number; method: "vector" | "bm25" | "rrf" };
 export type Rewrite = { from: string; to: string; kind: "alias" | "typo" | "player" | "ambiguous" };

@@ -98,7 +98,7 @@ def build_slang():
 
 
 def build_ambiguous() -> dict:
-    """여러 챔피언을 가리키는 별명 → 후보 챔피언 ID 목록 (예: 똥개 → 워윅·나서스·나피리)."""
+    """여러 챔피언을 가리키는 별명 → 후보 챔피언 ID 목록 (예: 구른다 → 람머스·베인)."""
     md = (DATA / "aliases_draft.md").read_text(encoding="utf-8")
     part = md.split("## 여러 챔피언을 가리키는 별명")[1] if "## 여러 챔피언을 가리키는 별명" in md else ""
     return {cells[0]: [x.strip() for x in cells[1].split(",")] for cells in table_rows(part) if len(cells) >= 2}
@@ -140,8 +140,8 @@ def main() -> None:
             encoding="utf-8")
     (DATA / "chunks").mkdir(exist_ok=True)
     (DATA / "chunks" / "term.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
-    assert champions["블츠"] == "Blitzcrank" and "똥개" not in champions
-    assert ambiguous.get("똥개") == ["Warwick", "Nasus", "Naafiri"]
+    assert champions["블츠"] == "Blitzcrank"
+    assert ambiguous.get("구른다") == ["Rammus", "Vayne"]
     assert "문즈리얼" not in champions, "보류한 별명이 들어갔다"
     assert players.get("역천괴") == "Keria"
     print(f"aliases: champions={len(champions)} players={len(players)} / term chunks={len(chunks)}")

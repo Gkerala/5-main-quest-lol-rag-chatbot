@@ -7,7 +7,7 @@ const aliases: Aliases = JSON.parse(readFileSync("public/aliases.json", "utf-8")
 const chunks: Chunk[] = JSON.parse(readFileSync("public/chunks.json", "utf-8"));
 
 const cases: [string, string, string][] = [
-  ["똥개 Q 쿨타임?", "워윅·나서스·나피리", "ambiguous"],
+  ["구른다 Q 쿨타임?", "람머스·베인", "ambiguous"],
   ["워웍 Q 쿨타임?", "워윅", "alias"],
   ["블츠는 이번 패치에 바뀌었어?", "블리츠크랭크", "alias"],
   ["총 든 마이 W 뭐야", "그레이브즈", "alias"],
@@ -29,9 +29,9 @@ console.log("ok", top.slice(0, 3).map((h) => h.chunk.id));
 
 // 수치 질문: 코드가 Data Dragon 수치를 꺼낸다
 import { findSkillFacts } from "./src/lib/facts.ts";
-const rq = rewriteQuery("똥개 Q 쿨타임?", aliases);
-assert.deepEqual(rq.entities.sort(), ["Naafiri", "Nasus", "Warwick"]);
-const facts = findSkillFacts("똥개 Q 쿨타임?", rq.entities, chunks).filter((f) => f.chunk.entities.includes("Warwick"));
+const rq = rewriteQuery("워웍 Q 쿨타임?", aliases);
+assert.deepEqual(rq.entities, ["Warwick"]);
+const facts = findSkillFacts("워웍 Q 쿨타임?", rq.entities, chunks);
 assert.equal(facts.length, 1);
 assert.ok(facts[0].text.startsWith("워윅 Q - ") && facts[0].text.includes("8/7.5/7/6.5/6"), facts[0].text);
 const lee = findSkillFacts("리신 궁 쿨타임", rewriteQuery("리신 궁 쿨타임", aliases).entities, chunks);
