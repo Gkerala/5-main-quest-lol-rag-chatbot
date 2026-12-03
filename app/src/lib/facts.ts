@@ -67,3 +67,10 @@ export function gamePatch(ddVersion: string): string {
   return `${Number(major) + 10}.${minor}`;
 }
 export const factLine = (f: SkillFact) => `[${f.chunk.id}] (게임 패치 ${gamePatch(f.chunk.when)} 기준) ${f.text}`;
+
+// "○○이 뭐야?", "○○ 뜻" 같은 용어 질문에서 용어를 뽑는다. 자료에 그 용어가 없으면 다른 용어의 뜻을 빌려 쓰지 않도록 코드가 막는다.
+const DEFINE = /^\s*['"]?(.{1,15}?)['"]?\s*(?:이|가|은|는|란|이란)?\s*(?:뭐야|뭐예요|뭐에요|뭔가요|뭐임|무슨\s*뜻|뜻이?\s*뭐|뜻\s*알려|무엇인가요|what\s+is|what's)/i;
+export function definitionTerm(question: string): string | null {
+  const m = question.match(DEFINE);
+  return m ? m[1].trim() : null;
+}

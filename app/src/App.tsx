@@ -5,7 +5,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, hybridLms, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -46,7 +46,9 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   // 근거가 약하면 모델을 부르지 않고 코드가 거절한다(작은 모델이 지어내는 것을 막는다). 실험 때 끌 수 있다.
   const [strict, setStrict] = useState(() => localStorage.getItem("strict") !== "off");
-  const [docs, setDocs] = useState<{ chunks: Chunk[]; bm25: Bm25; aliases: Aliases } | null>(null);
+  // 켜짐: 출처 링크가 있는 자료(공식·위키)로만 답한다. 꺼짐: 제작자 정리(근거 미확인 용례 등)도 함께 쓴다.
+  const [verifiedOnly, setVerifiedOnly] = useState(() => localStorage.getItem("verifiedOnly") !== "off");
+  const [docs, setDocs] = useState<{ chunks: Chunk[]; bm25: Bm25; verified: { chunks: Chunk[]; bm25: Bm25 }; aliases: Aliases } | null>(null);
   const [loadError, setLoadError] = useState("");
   const [progress, setProgress] = useState<Progress | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -58,7 +60,10 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([fetch(`${base}lol-docs.json`).then((r) => r.json()), fetch(`${base}aliases.json`).then((r) => r.json())])
-      .then(([chunks, aliases]) => setDocs({ chunks, bm25: new Bm25(chunks), aliases }))
+      .then(([chunks, aliases]) => {
+        const sourced = (chunks as Chunk[]).filter(isSourced);
+        setDocs({ chunks, bm25: new Bm25(chunks), verified: { chunks: sourced, bm25: new Bm25(sourced) }, aliases });
+      })
       .catch((e) => setLoadError(`자료를 불러오지 못했습니다: ${e}`));
     checkModels(cfg).then(setConn);
     checkModels(judgeCfg).then(setJudgeConn);
@@ -76,7 +81,8 @@ export default function App() {
     if (!docs || !question.trim()) return;
     const id = Date.now();
     const rw = rewriteQuery(question, docs.aliases);
-    const facts = findSkillFacts(question, rw.entities, docs.chunks);
+    const pool = verifiedOnly ? docs.verified : docs;
+    const facts = findSkillFacts(question, rw.entities, pool.chunks);
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
     let qv: number[] | null = null;
@@ -88,14 +94,16 @@ export default function App() {
       update(id, { error: `임베딩 실패, BM25만 사용: ${e}` });
     }
     update(id, { stage: "검색" });
-    const searched = hybridLms(docs.chunks, docs.bm25, rw.query, qv);
+    const searched = hybridLms(pool.chunks, pool.bm25, rw.query, qv);
     // "최근/이번 패치" 질문은 자료의 최신 패치를 코드가 정하고 그 청크를 앞에 둔다
-    const { hits, latest } = preferLatestPatch(question, searched.hits, docs.chunks, rw.entities);
+    const { hits, latest } = preferLatestPatch(question, searched.hits, pool.chunks, rw.entities);
     const weak = searched.weak && !latest;
     const used = selectForPrompt(question, hits);
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
+    const term = definitionTerm(question);
+    const missingTerm = term && !rw.entities.length && !rw.rewrites.length && !pool.chunks.some((c) => mentions(c, term)) ? term : null;
     const guide = roleplayGuide(question, rw.entities[0] ? docs.aliases.names[rw.entities[0]][/[가-힣]/.test(question) ? "ko" : "en"] : null);
     if (guide) {
       answer = guide;
@@ -103,6 +111,13 @@ export default function App() {
       return;
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
+      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+    } else if (missingTerm) {
+      // 용어 질문인데 그 용어가 자료에 없으면 다른 용어 뜻을 빌려 쓰지 않게 코드가 답한다
+      const inMakerNotes = verifiedOnly && docs.chunks.some((c) => mentions(c, missingTerm));
+      answer = inMakerNotes
+        ? `'${missingTerm}'은(는) 출처와 근거가 확실한 자료에는 없어요. ⚙ 설정에서 '출처와 근거가 확실한 자료만 답하기'를 끄면 제작자가 정리한 내용으로 답해 드려요.`
+        : `'${missingTerm}'은(는) 모두롤 자료에서 찾지 못했어요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (strict && weak && !facts.length) {
       answer = REFUSAL;
@@ -155,6 +170,9 @@ export default function App() {
             <p>롤 정보를 공개 자료로 답하고 출처를 보여 주는 챗봇</p>
           </div>
         </div>
+        <span className={`mode ${verifiedOnly ? "on" : ""}`} title={verifiedOnly ? "출처와 근거가 확실한 자료만 답하는 중 (⚙에서 끌 수 있어요)" : "제작자 정리도 함께 답하는 중 (⚙에서 켤 수 있어요)"}>
+          {verifiedOnly ? "출처 확실 자료만" : "제작자 정리 포함"}
+        </span>
         <button className={`pill ${conn.ok ? "on" : "off"}`} onClick={() => setShowSettings(!showSettings)} aria-expanded={showSettings}>
           <span className="dot" /> {conn.ok ? cfg.model.split("/").pop() : "서버 연결 안 됨"} ⚙
         </button>
@@ -166,6 +184,16 @@ export default function App() {
             onChange={(c) => save("", c, setCfg)} onCheck={(c) => checkModels(c).then(setConn)} />
           <ServerForm title="판정 서버 (답변과 다른 모델 권장)" cfg={judgeCfg} conn={judgeConn}
             onChange={(c) => save("judge.", c, setJudgeCfg)} onCheck={(c) => checkModels(c).then(setJudgeConn)} />
+          <div className="toggle">
+            <button type="button" className={`switch ${verifiedOnly ? "on" : ""}`} aria-pressed={verifiedOnly}
+              title={verifiedOnly
+                ? "켜짐: 공식 자료·위키처럼 출처 링크가 있는 자료로만 답해요. 끄면 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요."
+                : "꺼짐: 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요. 켜면 출처 링크가 있는 자료로만 답해요."}
+              onClick={() => { const v = !verifiedOnly; setVerifiedOnly(v); localStorage.setItem("verifiedOnly", v ? "on" : "off"); }}>
+              {verifiedOnly ? "✔ 출처와 근거가 확실한 자료만 답하기" : "출처와 근거가 확실한 자료만 답하기 (꺼짐)"}
+            </button>
+            <span className="hint">{verifiedOnly ? "제작자 정리는 빼고 답해요" : "제작자 정리도 함께 답해요"}</span>
+          </div>
           <label className="toggle">
             <input type="checkbox" checked={strict} onChange={(e) => { setStrict(e.target.checked); localStorage.setItem("strict", e.target.checked ? "on" : "off"); }} />
             근거가 약하면(벡터 1위 유사도 0.55 미만) 모델을 부르지 않고 "자료에서 찾지 못했습니다"로 답하기 (권장)
@@ -325,6 +353,17 @@ function AnswerText({ text }: { text: string }) {
       })}
     </>
   );
+}
+
+/** 청크의 제목·본문에 그 용어가 들어 있는가(띄어쓰기 무시). */
+function mentions(c: Chunk, term: string): boolean {
+  const t = term.replace(/\s/g, "");
+  return (c.section + c.text).replace(/\s/g, "").includes(t);
+}
+
+/** 출처 링크가 있는 자료인가(제작자 정리·근거 미확인 항목은 제외). */
+function isSourced(c: Chunk): boolean {
+  return c.type !== "note" && c.url.startsWith("http");
 }
 
 function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null): string[] {

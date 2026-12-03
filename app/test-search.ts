@@ -63,3 +63,9 @@ console.log("latest ok", lp, pl.hits.map((h) => h.chunk.id));
 const rec = preferLatestPatch("어떤 챔피언을 하는게 좋을까?", [], chunks);
 assert.ok(rec.latest && rec.hits.some((h) => h.chunk.when === "26.23"));
 console.log("recommend ok");
+
+import { definitionTerm } from "./src/lib/facts.ts";
+assert.equal(definitionTerm("원챔이 뭐야?"), "원챔");
+assert.equal(definitionTerm("국밥챔 뜻 알려줘"), "국밥챔");
+assert.equal(definitionTerm("아트록스 Q 쿨타임 뭐야?"), "아트록스 Q 쿨타임");
+console.log("define ok");
