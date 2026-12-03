@@ -27,7 +27,7 @@ const EXAMPLES = [
 ];
 const REASONS = ["정보가 틀려요", "원하는 정보가 없어요", "출처와 답변 내용이 달라요", "너무 길거나 어려워요", "기타"];
 const LOG_KEY = "lol-rag-log";
-const REFUSAL = "자료에서 찾지 못했습니다. 모두롤은 패치 변경점, 챔피언 스킬 수치, 은어·별명, 롤드컵 결승 기록만 답할 수 있어요.";
+const REFUSAL = "자료에서 찾지 못했습니다. 모두롤은 게임·챔피언 소개, 패치 변경점, 챔피언 스킬 수치, 은어·별명, 롤드컵 결승 기록만 답할 수 있어요.";
 const base = import.meta.env.BASE_URL;
 
 function loadCfg(prefix: string, preset: (typeof PRESETS)[number]): ApiConfig {

@@ -36,7 +36,7 @@ export async function checkModels(cfg: ApiConfig): Promise<{ ok: boolean; models
     const ok = models.includes(cfg.model);
     return { ok, models, message: ok ? "연결됨" : `모델명이 목록에 없습니다: ${models.join(", ")}` };
   } catch {
-    return { ok: false, models: [], message: "연결 실패: 서버가 꺼져 있거나 주소가 틀렸습니다(CORS일 수도 있음)." };
+    return { ok: false, models: [], message: "연결 실패: 서버가 꺼져 있거나 주소가 틀렸습니다(CORS일 수도 있음)" };
   }
 }
 
