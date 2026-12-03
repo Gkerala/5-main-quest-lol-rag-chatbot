@@ -81,8 +81,11 @@ def build_slang():
                 term, kind, meaning = cells[:3]
                 text, url = f"{term} ({kind}): {meaning}", SLANG_URL
             text = text.replace("**", "")
-            if "사용자" in text and url == SLANG_URL:
-                url = MADE_BY_ME
+            # 뜻 칸에 [이름](링크)가 있으면 그 링크를 출처로 쓴다(나무위키 은어 문서 밖의 근거)
+            own = re.search(r"\[([^]]+)\]\((https?://[^)]+)\)", text)
+            if own and url == SLANG_URL:
+                url = own.group(2)
+                text = text.replace(own.group(0), own.group(1))
             chunks.append({
                 "id": term_id(term, chunks),
                 "type": "concept",
