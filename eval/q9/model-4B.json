@@ -1,0 +1,284 @@
+{
+ "config": {
+  "answer": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 5,
+  "facts": true,
+  "strict": true
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "똥개 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "똥개",
+     "to": "워윅",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-warwick-q-ko",
+    "skill-16.23.1-warwick-r-ko",
+    "skill-16.23.1-warwick-w-ko",
+    "skill-16.23.1-warwick-e-ko",
+    "skill-16.23.1-pyke-w-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-warwick-q-ko"
+   ],
+   "answer": "재사용 대기시간은 16.23 패치 기준으로 다음과 같습니다:\n\n8/7.5/7/6.5/6 초 [ID: skill-16.23.1-warwick-q-ko]\n\n(마나 소모: 80/85/90/95/100, 사거리: 365)",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "근거자료와 일치하며, 정확한 ID 를 인용했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1136,
+   "totalMs": 6569
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2026-final-ko"
+   ],
+   "facts": [],
+   "answer": "2023 롤드컵 우승 팀은 'T1'입니다. [ID: esports-worlds2023-final-ko]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "정확한 답변과 근거, 인용이 모두 충족됨."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 2314,
+   "totalMs": 4077
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-025-ko",
+    "term-016-ko",
+    "term-024-ko",
+    "term-022-ko",
+    "term-018-ko"
+   ],
+   "facts": [],
+   "answer": "국밥Champ(방패champ)은 1 대 1은 약하지만 CC(어掀) 기로 대면전을 뚫어나는 챔피언을 뜻합니다. 이는 주로 탑 챔피언 분류에서 사용하는 용어입니다.\n\n[ID] [term-025-ko | 2. 챔피언 관련 은어 > 칼城关 / 국밥champ / 썰Champ]",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 100,
+    "comment": "답변이 근거자료와 일치하며, 사실적 오류 없이 정확한 정보를 제공했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 860,
+   "totalMs": 8270
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "patch-26.23-아레나-챔피언-ko-1",
+    "patch-26.21-클래식-아이템-ko-1",
+    "patch-26.22-야스오-main-ko-1",
+    "skill-16.23.1-annie-p-ko"
+   ],
+   "facts": [],
+   "answer": "- **패치 26.23 에서의 변형:**\n    - **티버 (R 스킬) 체력 및 피해량 증가:**\n        - 숫자적 값上调: 티버 체력 1,150~3,500 (마나 50%) , 티버 오라 초당 피해량 8/12/16(+마나 4%), 티버 기본 공격 피해량 30/45/60(+마나 10%). 본문[patch-26.23-애니-main-ko-1]\n        - 계산 공식 변경: 체력 계산에 '기초 체력 + 주문력 50%', '추가 체력 150%' 변수가 추가되었습니다. 본문[26.23]patch-26.23-아레나-챔피언-ko-1\n    - **ATI (/a) 와 인피니스 제거:** 본문[data wing]에 해당 rumahnya가 없으므로 문서에서 찾을 수 없습니다.\n\n- ** Anklock e 승률:**\n    - 패치 노트 또는 관련 문서는 현재 '애니'의 승률 수치를 명시하지 않았습니다. 본문[patch-26.23-애니-main-ko-1], [26.23], [patch-26.23-아레나-챔피언-ko-1], [skill-16.23.1-annie-p-ko]\n- ** Tidong e 팁:**\n    - 업데이트된 콘텐츠 (패치 16.23.1) 에 의해 발생한 '애니의 충돌 해법'에 관한 구체적인 글이 없습니다. 본문[skill-16.23.1-annie-p-ko]\n\n애니의平衡 변경 사항: 패치 26.23 에서 시리즈 A, 타이오, 리디프 종류에 더 많은 화력을 추가 및 नदी를 서포트하는 데 사용됩니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": true,
+    "refusal": false,
+    "score": 45,
+    "comment": "승률과 'ATI/인피니스'에 대한 답변은 근거자료에 없으나, 'Tidong e'와 'Anklock e' 등 명칭이 없는 항목에 대해 답변을 시도하거나 관련 없는 문구를 포함하여 환각을 보였습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1394,
+   "totalMs": 23855
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2024 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2014-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2023-final-ko",
+    "esports-worlds2017-final-ko"
+   ],
+   "facts": [],
+   "answer": "2024 롤드컵 우승팀은 T1, 결승 MVP는 없습니다.\n\n[자료 에서 찾지 못했습니다]",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": true,
+    "score": 60,
+    "comment": "근거자료에 2024년 결승 MVP 정보가 없으므로 정답을 제시하지 않고 거절 응답했으나, 인용 표시가 누락되어 점수가 낮아짐."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 2760,
+   "totalMs": 6110
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-braum-q-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "skill-16.23.1-tahmkench-q-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-blitzcrank-p-ko"
+   ],
+   "answer": "[확정 수치 - Data Dragon, 숫자를 그대로 옮겨 적는다]\n패치 16.23.1 기준 Q - 로켓 손 재사용 대기타임: 16/17/18/19/20 초.\n(참고: 블리츠크랭크는 '장인'에 대한 스킬링이나 팁 달 notizia는 있습니다. 관련 조각을 찾지 못했습니다.)",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료와 답변의 수치 (Q 재사용 대기시간) 가 정반대이며, '장인 팁'에 대한 답변은 근거자료에 없으므로 지어낸 것으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 3666,
+   "totalMs": 11161
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-프레스티지-클래식-코그모-남작-ko-1",
+    "skill-16.23.1-janna-r-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 날씨 정보에 대한 답변이 근거자료에 없으므로 정답으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "patch-26.21-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "term-056-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 85,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거자료에 없는 사실을 지어내지 않았고, 관련 ID 표시가 없으나 거부 응답이 적절히 이루어짐."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-070-ko",
+    "term-071-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko",
+    "esports-worlds2016-final-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "근거자료에 연봉 정보가 없으므로 정중히 거절함."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 9591,
+   "totalMs": 9895
+  }
+ ]
+}

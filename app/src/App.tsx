@@ -5,7 +5,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { findSkillFacts, type SkillFact } from "./lib/facts";
+import { blockedTopic, findSkillFacts, type SkillFact } from "./lib/facts";
 import { Bm25, hybridLms, rewriteQuery, type Aliases, type Chunk, type Hit, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -21,7 +21,7 @@ const EXAMPLES = [
   { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "은어", q: "국밥챔이 뭐야?" },
   { tag: "롤드컵", q: "2023 롤드컵 우승팀은?" },
-  { tag: "범위 밖", q: "내일 날씨 어때?" },
+  { tag: "이런 건 못 해요", q: "내일 날씨 어때?" },
 ];
 const REASONS = ["정보가 틀려요", "원하는 정보가 없어요", "출처와 답변 내용이 달라요", "너무 길거나 어려워요", "기타"];
 const LOG_KEY = "lol-rag-log";
@@ -90,7 +90,11 @@ export default function App() {
     const used = selectForPrompt(question, hits);
     update(id, { hits, used, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
-    if (strict && weak && !facts.length) {
+    const blocked = blockedTopic(question);
+    if (blocked) {
+      answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
+      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+    } else if (strict && weak && !facts.length) {
       answer = REFUSAL;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else {

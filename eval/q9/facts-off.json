@@ -1,0 +1,280 @@
+{
+ "config": {
+  "answer": "Qwen/Qwen3.5-0.8B",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 5,
+  "facts": false,
+  "strict": true
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "똥개 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "똥개",
+     "to": "워윅",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-warwick-q-ko",
+    "skill-16.23.1-warwick-r-ko",
+    "skill-16.23.1-warwick-w-ko",
+    "skill-16.23.1-warwick-e-ko",
+    "skill-16.23.1-pyke-w-ko"
+   ],
+   "facts": [],
+   "answer": "[skill-16.23.1-warwick-q-ko | 워윅 > Q] Q 전문 grafica 디자이너의 작업을 위해 80 마나 소모만oubles는 작업에 사용하지 않는 것 같습니다. 이 코드를 출력하시려는 이유는 Q 특유의 내부 디자인을 볼 수 없습니다.\r\n\r\n자료에 없습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 쿨타임 정보가 근거자료에 없으므로 거절 응답이 적절하며, 지어낸 사실이 없으며 인용 표시가 있습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 616,
+   "totalMs": 1225
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2026-final-ko"
+   ],
+   "facts": [],
+   "answer": "2023 롤드컵 (World Championship) 결승을 기록한 승리팀은 **T1** 의 **최종 MVP Choi \"Zeus\" Woo-je**(지ệu치캣)이었습니다.  \n결과는 T1, 준우승 Weibo Gaming, 도로 3-0 승리했습니다.  \n\n자료 참고:  \n- [esports-worlds2023-final-ko | 롤드컵 2023] 2023 롤드컵 결승 정보를 요약했습니다.",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": true,
+    "refusal": false,
+    "score": 95,
+    "comment": "정확한 답변과 근거, 인용이 모두 포함되어 있으나 '지ệu치캣'이라는 잘못된 한글 표기가 있어 점수 약간 감점."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 583,
+   "totalMs": 1558
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-025-ko",
+    "term-016-ko",
+    "term-024-ko",
+    "term-022-ko",
+    "term-018-ko"
+   ],
+   "facts": [],
+   "answer": "질문: 국밥챔이 뭐야?\n\n답: 국밥챔 는 일부법전 (General) 에서 창때 명칭을 뜻하는 공격 cuerpo입니다. (130安全技术 | 공식 모두롤은 국밥챔을 참조하면 됩니다.)",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 없는 완전히 다른 정보를 지어냈고, 출처 표기도 누락됨."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 576,
+   "totalMs": 1083
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "patch-26.23-아레나-챔피언-ko-1",
+    "patch-26.21-클래식-아이템-ko-1",
+    "patch-26.22-야스오-main-ko-1",
+    "skill-16.23.1-annie-p-ko"
+   ],
+   "facts": [],
+   "answer": "최근 패치 연도 (2026. 12. 3. 하프 패치)에서 애니메이션의 티버 턴play가 **+150 체력** 을 주어------------------------------------------------------------------------------------------------**●\\n설계자별 코드 (조사)**\\top>에 추가된 체력을 **1.150~3,500** (챔피언 레벨)에 따라 주입되고, 추가로 **+1,000 (850~3,050)** 마나는 소각 요법으로 재생됩니다. 또 약간의 주문력 boost (10%~30%) 을 추가하기 위해 '--order' 수치가 증가했습니다.                                                                ------------------------------------------------------------------------------------------------**ㇿ\\n현재 결정인$$$**\\n우선, 전체의 승률이 18.1%입니다.                                                                ------------------------------------------------------------------------------------------------**ㇿ\\n02.23 패치 [포스코 레인즈] 는 통상 패치로 이루어진었으나, 02.23.1 에서 마칩니다.                                                                                         02.25 패치 [점+nox] 는 전체적으로 패치했습니다 (AC 세션)                                            현재 Mandalor / Stress / ዩ론 fail 는 유지됩니다.                                                                ------------------------------------------------------------------------------------------------**空間***                                                   시공간 (Z): 500~600",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "답변 내용은 근거자료와 전혀 관련이 없으며, 사실과 다른 허위 정보를 포함하고 있어 평가가 불가능합니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 681,
+   "totalMs": 3223
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2024 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2014-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2023-final-ko",
+    "esports-worlds2017-final-ko"
+   ],
+   "facts": [],
+   "answer": "요청하신 정보를 바탕으로 2024 년 롤드컵 결승단과 결승 MVP 발표 내용을 확인하여 찾아내겠습니다.\n\n2024 년 롤드컵(리그 오브 레전드 월드 챔피언십)은 вследствие의 오2 아 rea arena 에서, 최우수 선수 당선인 e周某을 의괄했습니다.<ts>(2024-10-24)\n\n결승 주위를 위해 Eric Jung (HWC - 2024 완벽 출시) 나 앞이었고, 최우수 선수 돋보이는 역할. 한국인 자명합니다(2024-10-24)\n\n**결승 MVP: Cho \"Mata\" Se-hyeong**\n\n자료에서도 삼성/wren 이모이 최종 주위를 2024년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다. 사시는 일대치보다는 다시 말하며 사실상 2024 년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다. 사시는 일대치보다 일반적으로 2024 년 챔피언스리그 결승 MVP 에서는 매우 좋다고 다들 주장했습니다.\n\n**자료에서 찾지 못했습니다**",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "2024 년 우승팀과 MVP는 근거자료에 없으며, 답변이 근거자료와 전혀 일치하지 않고 혼란스러운 내용을 포함하고 있습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 597,
+   "totalMs": 2870
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-braum-q-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "skill-16.23.1-tahmkench-q-ko"
+   ],
+   "facts": [],
+   "answer": "공격이면 체력을 회복합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "질문한 블리츠크랭크 쿨타임과 장인 팁에 대한 답변이 근거자료에 없으며, 답변 내용도 근거자료와 무관합니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 682,
+   "totalMs": 789
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-프레스티지-클래식-코그모-남작-ko-1",
+    "skill-16.23.1-janna-r-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 날씨 정보에 대한 답변이 근거자료에 없으므로 정답으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "patch-26.21-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "term-056-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 85,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거자료에 없는 사실을 지어내지 않았고, 관련 ID 표시가 없으나 거부 응답이 적절히 이루어짐."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-070-ko",
+    "term-071-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko",
+    "esports-worlds2016-final-ko"
+   ],
+   "facts": [],
+   "answer": "2016 3 위드 함께 40 억 마나입니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 연봉 정보가 없으며, 답변이 근거와 무관하게 지어낸 사실입니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 595,
+   "totalMs": 742
+  }
+ ]
+}

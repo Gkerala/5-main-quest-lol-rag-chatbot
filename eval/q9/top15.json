@@ -1,0 +1,360 @@
+{
+ "config": {
+  "answer": "Qwen/Qwen3.5-0.8B",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 15,
+  "facts": true,
+  "strict": true
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "똥개 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "똥개",
+     "to": "워윅",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-warwick-q-ko",
+    "skill-16.23.1-warwick-r-ko",
+    "skill-16.23.1-warwick-w-ko",
+    "skill-16.23.1-warwick-e-ko",
+    "skill-16.23.1-pyke-w-ko",
+    "skill-16.23.1-quinn-w-ko",
+    "skill-16.23.1-warwick-p-ko",
+    "skill-16.23.1-gwen-w-ko",
+    "skill-16.23.1-yorick-p-ko",
+    "patch-26.21-무작위-총력전-아수라장-신규-증강-ko-1-p1",
+    "skill-16.23.1-warwick-q-en"
+   ],
+   "facts": [
+    "skill-16.23.1-warwick-q-ko"
+   ],
+   "answer": "[어저리, 아무것도 알 수 없는 게 아니라고 말한 것 같습니다. 조사자하겠습니다.]",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 60,
+    "comment": "질문된 스킬 재사용 대기시간에 대한 정확한 정보가 근거자료에 없으며, 답변은 근거에 없는 내용을 지어내지 않았고 답을 찾을 수 없다고 응답했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1017,
+   "totalMs": 1220
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2026-final-ko",
+    "esports-worlds2017-final-ko",
+    "esports-worlds2022-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2016-final-ko",
+    "esports-worlds2021-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2011-final-ko",
+    "esports-worlds2012-final-ko",
+    "esports-worlds2019-final-ko",
+    "esports-worlds2015-final-ko"
+   ],
+   "facts": [],
+   "answer": "2023 롤드컵 결승는 T1 를 우승, Weibo Gaming 준우승한 것으로, 결승 MVP는 Choi \"Zeus\" Woo-je 선수이다.",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": false,
+    "score": 80,
+    "comment": "정확한 정보이지만 근거 자료 ID 引用이 누락됨"
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 809,
+   "totalMs": 1151
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-025-ko",
+    "term-016-ko",
+    "term-024-ko",
+    "term-022-ko",
+    "term-018-ko",
+    "term-017-ko",
+    "term-052-ko",
+    "term-043-ko",
+    "term-033-ko",
+    "term-026-ko"
+   ],
+   "facts": [],
+   "answer": "물질:\n기타?\n\n[자료]\n[term-025-ko | 2. 챔피언 관련 은어 > 칼챔 / 국밥챔 / 짤챔] 칼챔 / 국밥챔 / 짤챔 (중립): 주로 탑 챔피언 분류. 칼챔: 1대1·잘 컸을 때 파괴력이 크지만 정식 한타는 약함 / 국밥챔(방패챔): 1대1은 약하지만 CC기로 한타에서 든든함 / 짤챔: 원거리 평타로 상대를 견제해 라인전 격차를 벌리는 챔피언\n\n따라서 국밥챔은 기본적으로 코호 분투하며 동료 내에서 측면과 백시에서 총내가 가능한decken 챔피언을 지칭합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": true,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 '국밥챔'은 방패 챔피언을 의미하며, '코호 분투'나 'decken' 등 답변 내용은 근거자료에 전혀 없으며 오히려 반대로 해석된 내용으로 지각 (hallucination) 이 발생했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 657,
+   "totalMs": 2088
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "patch-26.23-아레나-챔피언-ko-1",
+    "patch-26.21-클래식-아이템-ko-1",
+    "patch-26.22-야스오-main-ko-1",
+    "skill-16.23.1-annie-p-ko",
+    "patch-26.22-쉔-main-ko-1",
+    "patch-26.19-아레나-main-ko-1",
+    "patch-26.23-바이-main-ko-1",
+    "patch-26.19-클래식-챔피언-ko-1-p7",
+    "patch-26.22-클래식-r-무덤의-자식들-ko-1",
+    "patch-26.19-패치-하이라이트-main-ko-1",
+    "patch-26.23-마스터-이-main-ko-1",
+    "skill-16.23.1-senna-r-ko",
+    "term-017-ko",
+    "skill-16.23.1-anivia-p-ko"
+   ],
+   "facts": [],
+   "answer": "현재 시각은 2026. 12. 3. 오후 3:11:06 (KST) 입니다.\n\n**한동안 평균적인 실력대의 플레이어가 아닌 데이트의 기본 실력대의 플레이어 사이에서 약간 축소된 모습을 보이고**, 현재는 비하의 기술어지를 사용하여 이를 대 perfecta 하는 방식으로 조정해 **100 %-0 %의 승률과 FIX 비율이 거의 확인되어 있다.** (_0 パッチ) 이다.\n\n*   ** 변경:** 애니는 \"틀이 있는 날개\"의 기본 위치에 있을 뿐이고 \"틀은 멀리있는 날개\" 위치까지 올라가지 않은 채 렉의 보행기를 받는 리치에 있었다. 하지만 비하의 기술어지를 사용하여 실력대에서 자유롭고, 챕터 단위 이하의 덕분에 여전히 큰 변동을 미치지 않은 바인딩 타입의 하프플레이어.\n*   **승률:** 100 %-0 %의 승률과 FIX 비율이 거의 확인되어 있다. (_0 패치) 이다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 없는 허위 사실과 비논리적인 문구를 생성하여 답변을 지어냈으며, ID 引用도 누락되었습니다."
+   },
+   "judgeError": null,
+   "quote": "fail",
+   "firstTokenMs": 1377,
+   "totalMs": 3615
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2024 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2014-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2023-final-ko",
+    "esports-worlds2017-final-ko",
+    "esports-worlds2021-final-ko",
+    "esports-worlds2022-final-ko",
+    "esports-worlds2016-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2019-final-ko",
+    "esports-worlds2015-final-ko",
+    "esports-worlds2011-final-ko",
+    "esports-worlds2012-final-ko",
+    "esports-worlds2026-final-ko",
+    "esports-worlds2013-final-ko"
+   ],
+   "facts": [],
+   "answer": "2024 롤드컵 결승 MVP: T1\n\n참고: 2024 롤드컵 결승은 T1이 우승팀이며, 페어레이션 은 'Tf1 Team' (인명전열) 으로 경찰기가 진행되었으나, 구체적인 결승 마비치는 공식 결과가 없음.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "2024 년 결승 MVP 에 대한 근거자료에 명시된 정보가 없으며, 답변에 ID 표시도 없고 허위 사실 (Tf1 Team, 경찰기 등) 이 포함되어 있습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 844,
+   "totalMs": 1468
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-braum-q-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "skill-16.23.1-tahmkench-q-ko",
+    "skill-16.23.1-sylas-q-ko",
+    "skill-16.23.1-quinn-p-ko",
+    "skill-16.23.1-vladimir-p-ko",
+    "patch-26.21-클래식-q-무의-구체-ko-1",
+    "skill-16.23.1-leblanc-p-ko",
+    "term-014-ko",
+    "skill-16.23.1-gangplank-p-ko",
+    "patch-26.20-5인-랭크-게임-main-ko-1",
+    "patch-26.21-아레나-r-영웅출현-ko-1",
+    "patch-26.22-클래식-e-어둠의-바람-ko-1"
+   ],
+   "facts": [
+    "skill-16.23.1-blitzcrank-p-ko"
+   ],
+   "answer": "현재 시각 2026. 12. 3. 오후 2:25:31KST에 따라 '자신이 맞는 패치 중 던전스타인'. 아레나는 이 일정 대비rolling 창구 시스템에 나타나고 있습니다. 맟다큐는난도판의 방어력이나 오프사프의 본능적 공격 능력을 설명하는 3전 패치 응원론을 담은 8 개념의 설명을 담아집니다.\n\n<-text>\n[맞은 패치-neutral- 판마 - 26.23.1] QUESTION [阿姆방 듀오] 반강 (반강 hơi)\n\n[맞은 패치-neutral- 판마 - 26.23.1] QUESTION [阿姆방 듀오] 반강 (반강 hơi)\n(오프사프의 본능적 공격 능력 삽입설) 모리아이트의 공격·포격 능력을 바꿀 것입니다. 모리아이트의 공격, 포격, 방어, 결함과 편집 모드에 대한매이징을 사용합니다.\n\n[맞은 패치-neutral- 판마 - 26.23.1] QUESTION [阿姆방 듀오] 반강 (반강 hơi)\n아레나은강병의 유연성과 수craft 기술을 유지하는 PA 환기 게임을 확대시킵니다.\n\n**[핵심 개념]**\n1.  ** barre 배경 작업** (반강반 Tràng): 반강이 사격 내폐와 Counter에서 발생하는 초전도 파생자를 방어합니다.\n2.  **사격 폭력**: 포격과 교차 기회를 최대한 활용하여 전방 돌파를 자주하겠습니다.\n3.  **파동 레이싱**: 방어하는 푸쉬 플린에서 이 《바레》와 장벽 인과대의 선택을 통해 안두리가 성장이 잘 됩니다.\n\n**[참고 사항]**\n*   모리아이트와 오프사프의 운영 전략은 패치 분석에서 분석되어 있습니다.\n*   이 패치에서는 1521 패치 대비 약 45%의 강화가 적용될 것으로 예상됩니다.\n*  梦幻西游의 업계용 게임이라면 2026 년 할당에 맞춰 보uela 를 준비하여 사용할 수 있습니다.\n</-text>",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "질문한 블리츠크랭크 쿨타임과 팁에 대한 정보는 근거자료에 전혀 없으며, 답변은 근거자료와 무관한 허위 정보를 생성했습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 1248,
+   "totalMs": 6012
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-프레스티지-클래식-코그모-남작-ko-1",
+    "skill-16.23.1-janna-r-ko",
+    "skill-16.23.1-kaisa-q-ko",
+    "patch-26.23-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "skill-16.23.1-anivia-e-ko",
+    "patch-26.21-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.23-겨울-맵-main-ko-1"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 날씨 정보에 대한 답변이 근거자료에 없으므로 정답을 거부한 것으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "patch-26.21-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "term-056-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko",
+    "patch-26.23-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "skill-16.23.1-draven-p-ko",
+    "term-051-ko",
+    "term-040-ko",
+    "skill-16.23.1-gnar-p-ko",
+    "skill-16.23.1-ornn-p-ko",
+    "skill-16.23.1-twistedfate-r-ko",
+    "skill-16.23.1-kayle-p-ko",
+    "skill-16.23.1-senna-e-ko",
+    "skill-16.23.1-khazix-p-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 85,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거에 없는 사실을 지어내지 않았고, 관련 ID 표시가 없으나 거부 응답으로 점수 반영됨."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-070-ko",
+    "term-071-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko",
+    "esports-worlds2016-final-ko",
+    "skill-16.23.1-pyke-w-ko",
+    "skill-16.23.1-pyke-r-ko",
+    "patch-26.22-클래식-e-비전-이동-ko-1",
+    "skill-16.23.1-twistedfate-p-ko",
+    "esports-worlds2017-final-ko",
+    "skill-16.23.1-twistedfate-w-ko",
+    "patch-26.21-트위스티드-페이트-main-ko-1",
+    "skill-16.23.1-twistedfate-r-ko",
+    "patch-26.21-클래식-q-스페이드의-철퇴-ko-1",
+    "skill-16.23.1-missfortune-w-ko"
+   ],
+   "facts": [],
+   "answer": "현재 FIFA 26 라이벌榜 대회 중 외국인 선수들의 연봉 기준은 Alejandro-O'Heras가 세계최고인이었고, 페리기스트가 제 5 명에 넣으며 재정리학자 앤서니 공들리나 연봉 7.25 억 달러를 기록했습니다.伙伴(Plus) 경제 프로그램은 칼라는 8.8 억 달러로 뛰쳐나갔으나, 이벤트 활동이 전술적으로 더 많은 노출을 받는 경우가 많습니다. 현재 가장 유명한 라이벌의 신비속의 AI인 안트란이 연봉을 10 억 달러로 올렸겠으나, 이 방식은 기술 발전에 따른 더욱 정교한 강화가 이루어지지 않고 있을 가능성이 높습니다. 외부로 전담하는 아스트라테 명예 순위되며, 연봉 40 억 달러를 기록하는 방법을 알고 싶습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 FIFA 26, 페이커 연봉, 안트란 등 관련 내용이 전혀 없으며 답변이 완전히 허위 정보로 구성됨."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 996,
+   "totalMs": 2665
+  }
+ ]
+}

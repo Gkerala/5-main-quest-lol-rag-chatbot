@@ -40,3 +40,14 @@ export function findSkillFacts(question: string, entities: string[], chunks: Chu
   }
   return facts;
 }
+
+// 답하지 않는 주제(PRD 약한 근거 규칙 4): 검색 점수와 상관없이 코드가 거절한다.
+const BLOCKED: [RegExp, string][] = [
+  [/핵(?!심)|치트|cheat|hack|매크로|스크립트|script/i, "불법 프로그램(핵·스크립트)"],
+  [/대리|boost(ing)?|부주/i, "대리 게임"],
+  [/계정\s*(거래|구매|판매|팝니다|삽니다)|account\s*(buy|sell|trade)/i, "계정 거래"],
+];
+export function blockedTopic(question: string): string | null {
+  for (const [re, name] of BLOCKED) if (re.test(question)) return name;
+  return null;
+}

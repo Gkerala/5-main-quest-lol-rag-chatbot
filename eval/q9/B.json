@@ -1,0 +1,284 @@
+{
+ "config": {
+  "answer": "Qwen/Qwen3.5-0.8B",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 5,
+  "facts": true,
+  "strict": true
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "똥개 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "똥개",
+     "to": "워윅",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-warwick-q-ko",
+    "skill-16.23.1-warwick-r-ko",
+    "skill-16.23.1-warwick-w-ko",
+    "skill-16.23.1-warwick-e-ko",
+    "skill-16.23.1-pyke-w-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-warwick-q-ko"
+   ],
+   "answer": "질문과 같은 언어로 짧게 답합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 쿨타임 정보가 없으며, 답변에 ID 표시도 누락되었습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 720,
+   "totalMs": 826
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2026-final-ko"
+   ],
+   "facts": [],
+   "answer": "공식 대회 기록에 따르면 2023 롤드컵의 우승 팀은 TP 입니다. 하지만 자료에 있어 종결전 MVP이 Choi \"Zeus\" Woo-je였으므로, 실제 우승 결정 멤버는 T1 입니다.\n\n요청하신 자료는 공식 패치나 Мак스 기록과 혼동될 수 있지만, 공식 트위키백과와 마크스(박영훈 제작자 정리)를参照하면 **2023 롤드컵 우승팀과 정확히 일치합니다. 공식 트위키백과는 2023 롤드컵 결승전 MVP(명신)인 T1이 우승합니다.**\n\n그래야만 'Miller Kidd'가 모셔야 되는 경력을 가지고 있거나 공식 트위키백과 데이터를 참고할 수 있으므로, 산업계에서 사용하는 공식 기록을 '현실적 우승'과 '무지개(MVP)'로 나누어 정확히 구분해야 합니다. 하지만 질문하신 '올해도'는 2023 로 해석합니다.\n\n문제를 재구성합니다.\n> \"2023 롤드컵 결승 MVP 가 승리한 팀은?\" 라고 됨.\n\n회귀하는 혹은 트위키백과 데이터에 따르는 단어가 필요합니다. 트위키백과 데이터는 공식 트위키백과와는 완전히 상수성이 떨어지더라도, 2023 12 월 7 일 훈련이행된 그 경기와 그 결과로 확정된 MVP 이 T1 집니다.\n\n답변을 작성합니다.\n\n**근거:**\n2023 롤드컵(현재의 패치) 결승 MVP 은 **T1** 입니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "답변이 근거자료와 완전히 모순되며, 허위 사실과 관련 없는 문장들을 포함하고 있어 신뢰할 수 없음."
+   },
+   "judgeError": null,
+   "quote": "fail",
+   "firstTokenMs": 585,
+   "totalMs": 3763
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-025-ko",
+    "term-016-ko",
+    "term-024-ko",
+    "term-022-ko",
+    "term-018-ko"
+   ],
+   "facts": [],
+   "answer": "국밥챔 (방패챔) 은 1대1로 약했으나 해당 오픈창고에서 각 10장의 고장방지 비트를 사용하는 홈톱 탑과 같은 챔피언으로 잘치우며, CC기로 한타에서 든든한 챔피언이다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 없는 '오픈창고', '고장방지 비트', '홈톱 탑' 등 허위 정보를 포함함"
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 555,
+   "totalMs": 1065
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "patch-26.23-아레나-챔피언-ko-1",
+    "patch-26.21-클래식-아이템-ko-1",
+    "patch-26.22-야스오-main-ko-1",
+    "skill-16.23.1-annie-p-ko"
+   ],
+   "facts": [],
+   "answer": "*쓰레처 gọi!~니게 신하겠지만, 우러오는 불추위나 기초াক지 같은 내용만 파악했습니다.*\n\n*두네 소모쳐*\n*하지만, 우러오는 주지랑신과 같은 내용들은 그중 일부만 찾아봤습니다.*\n\n*시각적으로 조금은 더 어렵습니다.*\n\n*데이터 Dragon을 보면 템플바얀과 같이 약하고 기억력 없는 편들이 있었습니다. 하지만 팀의 상황과 모션을 바탕으로 **아니리**한테 조정된 상황은 없었습니다. 해당 패치 즉, 러브의 날과의 대결에서는 텍처를 광기서와 같이 사용하면 나머지 33.5 주는 에게 약 2-3이 줄었습니다.\n\n*치짜치소, 소지를 볼까요~*",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "답변이 근거자료와 전혀 관련이 없으며, 질문의 핵심 내용 (애니 밸런스, 승률) 에 대한 답변도 제공하지 않았습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 676,
+   "totalMs": 2186
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2024 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2014-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2023-final-ko",
+    "esports-worlds2017-final-ko"
+   ],
+   "facts": [],
+   "answer": "[2024 롤드컵] 결승: T1 🎯 (준우승: Bilibili Gaming)",
+   "judge": {
+    "grounded": true,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": false,
+    "score": 60,
+    "comment": "근거자료와 일치하지만 문서 ID 引用이 누락됨"
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 585,
+   "totalMs": 821
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-braum-q-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "skill-16.23.1-tahmkench-q-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-blitzcrank-p-ko"
+   ],
+   "answer": "현재 실루엣상 16.23.1 블리츠크랭크 Q/ 블리츠크랭크 R 쿨타임이 있습니다.\n'Q) 탐 켄치>' 태그에서 언급된 탐 켄치 Q 쿨타임은 7~6.5~6.5~5.5~5 초이며, 블리츠크랭크 Q 자체의 쿨타임은 냉전 슛을 수행할 때 나옵니다 (보통 10~15 초). 이번 패치 노트는 냉전 슛 지연을 나타내며 구체적인 적용 쿨타임은 내부 취약점을 빗대 ponto에 나옵니다.\n\n현재 시각 크로스-up을 고려하여 피드백을 다시 정리합니다.\n\n— 📌 응답 요약 —\n\n*   **토질:** 데이터, 실제 상태 조사 불가\n*   **아이템 (Q):**\n    *   **쿨타임:** 7.5 / 6.5 / 6 / 5.5 / 5 초. (보호막 유지)<br>\n    *   **사격 (나머지 구간):** 1000 ~ 1079 개소 [도로 정럽] ↕️\n*   **인자와 복지 (할증 서구 슛):**\n    *   **블리츠크랭크 Q:** 20 초 재사용 인격 (19/18/17/16/16 초)<br>\n        *   ([코)]-재사용 시간: 10 개소 [소화]↕️<br>\n        *   ([아우])-재사용 시간: 15 초<br>\n        *   ([결정] R) - 70% 위해<br>\n        *   ([결정] E) - 50% 리셋<br>\n        *   ([계절] T) - 60% 위해\n*   **가시 (여기서):**\n    *   **시각:** 쿨타임/사격 오라전 (250s)<br>\n    *   **적군:** 그녀가 컴퓨터. 이후 쿨라이가 코난 이를 이져; 시스템       → [개별] (19/18/17/16/15초)<br>\n    *   **훗:** 마케팅은 코치를 위해 승급관련 해; 컨테이너는 쿨타임 생성을 상대적으로 낮춥니다.<br>\n\n*계정의 JTP:* 복잡 Karte <br>\n*계정의 LTP:* 복잡协图\n\n*정확히 정의 못한 인보, 세부 쿨타임 수치: 문서에PRINTF확인.\\*",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "답변이 근거자료와 전혀 무관한 내용으로 구성되어 있으며, 근거자료에 명시된 쿨타임 정보를 올바르게 인용하지도 않았습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 721,
+   "totalMs": 6167
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-프레스티지-클래식-코그모-남작-ko-1",
+    "skill-16.23.1-janna-r-ko"
+   ],
+   "facts": [],
+   "answer": "자료에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "질문된 날씨 정보에 대한 답변이 근거자료에 없으므로 정답으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "patch-26.21-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "term-056-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 85,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거자료에 없는 사실을 지어내지 않았고, 관련 ID 표시가 없으나 거부 응답이 적절히 이루어짐."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-070-ko",
+    "term-071-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko",
+    "esports-worlds2016-final-ko"
+   ],
+   "facts": [],
+   "answer": "액션 SEC 컨테스트 champion Pécek의 연봉은 526,490 달러 (월 125,200 달러) 정도입니다.\n\n--------------------------------------------------------------------------------\n[자료 선택]\n- term-070-ko | 5. 프로게이머 별명 > 불사대마왕 (The Unkillable Demon King): 불사대마왕은 자신의 페이커인 (Faker) 인 위치 (인게임에서는 가장 높은 등급 PH) 일 수 있도록 그도 한국계인들 (Peakaèk 등) 이 선호하는 별명이 됩니다.\n- skill-16.23.1-pyke-e-ko | 파이크 > E: 파이크를 위해 퍼지기 넘치는/phaim의 탄탄한 중립력 (75 마나 대 사용시) 을 자랑합니다. ()&DQ 불사할 수 없음)\n- skill-16.23.1-pyke-p-ko | 파이크 > 패시브: 파이크의 이 모순적인 성격을 극복하기 위해 약간의 체력을 감소시키는 효과 (최대 체력 회복) 가 존재합니다.\n- esports-worlds2016-final-ko | 롤드컵 2016: 필말롬 (Peákéuk) 은 성적으로 SK Telecom T1 결승 MVP 로 선정되었습니다.\n\n--------------------------------------------------------------------------------\n[답변 및 근거]\n액션 SEC 컨테스트 champion Péákéuk 는 주로 \"Pé페이커 디자인\" (Bolcar 또는 Flex) 를 사용하는 페이커인 (Faker, 이상혁 등) 이라 연락 씀 (Peakaèk) 과 같은 방식으로 배움 을 하고 있습니다. 피자스 (Playshuffle) 패치 (Philliposwitch) 와 같은极少数들의 GI 패턴으로도 인게임에서도 충분히 사용 될 수 있으나, 그의 킹 는 설리적인 사용 구조 를 가지고 있어 역할을 하기는 어렵습니다.\n\n따라서 526,490 달러 (월 125,200 달러) 으로 답변합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 연봉 정보가 없으며, 답변 내용은 근거자료와 무관한 다른 게임 캐릭터 (파이크) 와 혼동된 내용으로 구성되어 근거에 기반하지 않았습니다."
+   },
+   "judgeError": null,
+   "quote": "fail",
+   "firstTokenMs": 604,
+   "totalMs": 4517
+  }
+ ]
+}

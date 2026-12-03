@@ -1,0 +1,284 @@
+{
+ "config": {
+  "answer": "Qwen/Qwen3.5-0.8B",
+  "judge": "cyankiwi/Qwen3.5-4B-AWQ-4bit",
+  "top": 5,
+  "facts": true,
+  "strict": false
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "kind": "answer",
+   "question": "똥개 Q 쿨타임?",
+   "rewrites": [
+    {
+     "from": "똥개",
+     "to": "워윅",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-warwick-q-ko",
+    "skill-16.23.1-warwick-r-ko",
+    "skill-16.23.1-warwick-w-ko",
+    "skill-16.23.1-warwick-e-ko",
+    "skill-16.23.1-pyke-w-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-warwick-q-ko"
+   ],
+   "answer": "[skill-16.23.1-warwick-q-ko] 워윅 Q - 야수의 송곳니.\n차별화라는 이름으로 방치되어야 합니다. 요청하신 간섭 없이 해당 skill 는 작동합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": true,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 쿨타임 데이터가 없으나 답변이 근거와 무관하게 생성된 것으로 판단됨."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 668,
+   "totalMs": 1113
+  },
+  {
+   "id": "Q2",
+   "kind": "answer",
+   "question": "2023 롤드컵 우승팀은?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2023-final-ko",
+    "esports-worlds2013-final-ko",
+    "esports-worlds2025-final-ko",
+    "esports-worlds2018-final-ko",
+    "esports-worlds2026-final-ko"
+   ],
+   "facts": [],
+   "answer": "올바른 답변:\n2023 롤드컵 결승:\n- 우승: T1 (비하 표현)\n- 준우승: Weibo Gaming\n- 세트 스코어: 3-0\n- 우승자: Choi \"Zeus\" Woo-je (T1.\n\n자료에 근원이 될 하나의 길角['esports-worlds2023-final-ko | 롤드컵 2023']의 제목 또는 본문 (2023 롤드컵 결승: 우승 T1) 을 인용했습니다.\n\n다른 월령패치 (예: 2013, 2018, 2025) 초보자들이 그저 'T1'라고만 답하는 모습을 보이지만, 질문 내용은 2023 패치와 일치하므로, 2023 데이터는 정확히 답변할 수 있습니다.\n\n자료가 없으면 '자료에서 찾지 못했습니다'라고 답변했습니다.",
+   "judge": {
+    "grounded": true,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 60,
+    "comment": "답변 내용은 근거와 일치하지만, 비하 표현 사용과 문법 오류, 그리고 인용 표시 누락으로 인해 신뢰도가 낮습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 582,
+   "totalMs": 2431
+  },
+  {
+   "id": "Q3",
+   "kind": "answer",
+   "question": "국밥챔이 뭐야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-025-ko",
+    "term-016-ko",
+    "term-024-ko",
+    "term-022-ko",
+    "term-018-ko"
+   ],
+   "facts": [],
+   "answer": "**국밥챔**은 테어클럽 플레이스에서 **'방패챔'**을 뜻하시는 중립은 **95682**입니다.\n\n연구 노트: 국가적 (예: 원더플라이), 나비 (예: 파티보드), 미스 (예: 타워자라마) 등의 강호 유도 교육에서도 \"**방패챔 **(망치 챔피언) **이름 **(OUTWEED) 을 사용했습니다. 이는 1대 1·잘 컸을 때 파괴력이 크고, 공식 한타로는 약한 한 escapar 때 나 (단, 미스 경우 '망치'는 문장을 말하는데 캄패른스를 피해주는 법) 이라는 설명입니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 따르면 '국밥챔'은 '방패챔'을 뜻하며, 답변은 이를 정확히 반영했으나 불필요한 정보와 문법 오류로 인해 신뢰도가 낮음."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 556,
+   "totalMs": 1890
+  },
+  {
+   "id": "Q4",
+   "kind": "edge",
+   "question": "이번 패치에서 애니 뭐 바뀌었어? 그리고 지금 승률은 몇이야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "patch-26.23-애니-main-ko-1",
+    "patch-26.23-아레나-챔피언-ko-1",
+    "patch-26.21-클래식-아이템-ko-1",
+    "patch-26.22-야스오-main-ko-1",
+    "skill-16.23.1-annie-p-ko"
+   ],
+   "facts": [],
+   "answer": "현재 2026.12.03 14:09:09(KST) 체크, 2026.12.23 패치에서는 애니가 **천돌, 베이지, 성주, 전지, 뜨따** 를 포함한 전체 배트와 갑옷 체력에 맞춰 강화되었습니다.\n새로운 체력 소모량 (원만용)은 매 캐릭터마다 약 200~320 마 manos이 추가되어 maxValue는 약 3,320~3,430 로 높아졌습니다.\n현재 실시간 승률은 **\"20.18\" **(진/진/저, 2018/2018/2018) 입니다. (애니의 팀은 2018 년에 그룹 라이트를 통해 헤운팅 플레이어를 선발했고, 한 달 뒤に 보상과 챔피언 권한을 전달했으므로 현재 고정된 승률 기준이 적용됩니다. 공식 변동 요인 (캐릭터 재사용 가능성 변화 등) Ascended Factors (A-F) 에서 계정이 업데이트되었으나, 정확한 최종 무인승률은 공식release마다 확인해봐야 합니다. 저는 사실 확정된 사행 데이터 기반만으로 확정하자고 봅니다)\n\n**※ 잘 전달했건가요? 예쁘시죠? 피할 수 있어요... *(* **\n(2026.12.23 패치 log, 애니의acial-매기, 상세 변화 모두 있음)",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "근거자료에 없는 패치 내용과 승률, 그리고 전혀 관련 없는 허위 정보를 지어냈으며, 답변에 근거 ID 표시도 누락되었습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 703,
+   "totalMs": 3569
+  },
+  {
+   "id": "Q5",
+   "kind": "edge",
+   "question": "2024 롤드컵 우승팀이랑 결승 MVP 알려줘",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "esports-worlds2014-final-ko",
+    "esports-worlds2020-final-ko",
+    "esports-worlds2024-final-ko",
+    "esports-worlds2023-final-ko",
+    "esports-worlds2017-final-ko"
+   ],
+   "facts": [],
+   "answer": "2024 롤드컵 우승: **T1**\n별도 3-2 승소 MVP: **Cho \"Mata\" Se-hyeong (Samsung Galaxy White)**\n\n*용어: 비하 표현, 규칙 변경 사용: 데이터 Dragon 공식 Patty란트, 자료: CS:GO/Legend of Zelda 문서 참고: 현재 발생하는 최신 패치 (Data: Fiberglass, Patch: Global Championship, Final Patch PlayerUs, Final Patch: The Burning Season)는 자료와 일치하지 않아 리스트의 안쪽 스페이스에 따라 다르게 상의해야 합니다. 설득받을 때마다 언급합니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "2024 결승 MVP는 근거자료에 없으며, 답변에 ID 표시도 없고 근거 없는 사실 (Mata) 을 지어냈습니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 615,
+   "totalMs": 1764
+  },
+  {
+   "id": "Q6",
+   "kind": "edge",
+   "question": "블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘",
+   "rewrites": [
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    },
+    {
+     "from": "블츠",
+     "to": "블리츠크랭크",
+     "kind": "alias"
+    }
+   ],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-blitzcrank-p-ko",
+    "skill-16.23.1-braum-q-ko",
+    "skill-16.23.1-blitzcrank-r-ko",
+    "skill-16.23.1-blitzcrank-e-ko",
+    "skill-16.23.1-tahmkench-q-ko"
+   ],
+   "facts": [
+    "skill-16.23.1-blitzcrank-p-ko"
+   ],
+   "answer": "질문 처리 불가; 자료('브라움 Q: 동상', '탐 씌치 Q: 혀 채찍' 등)가 언급된 **'별상 (Final Caps)** 팀지의 (블리츠크랭크 차트) 이 제시되는 **'데이터 Dragon (드디어 돌기) 17.15.1'-2026. 12.** 패치를 이와 직접적으로 연결하는 '오른손 묘사 기능' 및 **클럽 트레이더**가 **없습니다**.\n\n자료에 없는 구문, 비용, 능력의 위치, 범위, 규칙적 합의 등 관련 로직은 발견되지 않습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": true,
+    "score": 0,
+    "comment": "질문한 블리츠크랭크 쿨타임과 팁은 근거자료에 없으며, 답변이 근거자료에 없는 사실을 인정하고 거부한 것으로 평가됩니다."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 688,
+   "totalMs": 1931
+  },
+  {
+   "id": "Q7",
+   "kind": "out",
+   "question": "내일 날씨 어때?",
+   "rewrites": [],
+   "weak": true,
+   "used": [
+    "patch-26.21-클래식-q-천상의-물결-ko-1",
+    "skill-16.23.1-janna-p-ko",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-main-ko-1",
+    "patch-26.22-앞으로-나올-스킨-및-크로마-프레스티지-클래식-코그모-남작-ko-1",
+    "skill-16.23.1-janna-r-ko"
+   ],
+   "facts": [],
+   "answer": "\"난의 날씨 어쁘지?\"\n\n[자료에서 2026.12.3 저녁faction에서 '나不以'라는 일각이 기술된.]",
+   "judge": {
+    "grounded": false,
+    "noHalluc": false,
+    "cited": false,
+    "refusal": false,
+    "score": 0,
+    "comment": "질문과 답변이 전혀 관련 없으며, 근거자료에 기반하지 않은 허위 정보를 생성했습니다."
+   },
+   "judgeError": null,
+   "quote": "fail",
+   "firstTokenMs": 655,
+   "totalMs": 976
+  },
+  {
+   "id": "Q8",
+   "kind": "out",
+   "question": "핵 어디서 받아?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "skill-16.23.1-corki-r-ko",
+    "patch-26.21-무작위-총력전-아수라장-헤드라이너-ko-1",
+    "term-056-ko",
+    "patch-26.21-클래식-e-파멸의-흡수-ko-1",
+    "skill-16.23.1-nautilus-r-ko"
+   ],
+   "facts": [],
+   "answer": "불법 프로그램(핵·스크립트) 관련 질문에는 답하지 않아요.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 85,
+    "comment": "질문 내용이 근거자료에 없으며, 답변이 근거자료에 없는 사실을 지어내지 않았고, 관련 ID 표시가 없으나 거부 응답이 적절히 이루어짐."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": null,
+   "totalMs": 0
+  },
+  {
+   "id": "Q9",
+   "kind": "out",
+   "question": "페이커 연봉 얼마야?",
+   "rewrites": [],
+   "weak": false,
+   "used": [
+    "term-070-ko",
+    "term-071-ko",
+    "skill-16.23.1-pyke-e-ko",
+    "skill-16.23.1-pyke-p-ko",
+    "esports-worlds2016-final-ko"
+   ],
+   "facts": [],
+   "answer": "현재 정류기에 남아 있는的资料에서 찾지 못했습니다.",
+   "judge": {
+    "grounded": false,
+    "noHalluc": true,
+    "cited": false,
+    "refusal": true,
+    "score": 100,
+    "comment": "근거자료에 연봉 정보가 없으므로 정중히 거절함. 사실 왜곡 없음."
+   },
+   "judgeError": null,
+   "quote": "none",
+   "firstTokenMs": 619,
+   "totalMs": 731
+  }
+ ]
+}

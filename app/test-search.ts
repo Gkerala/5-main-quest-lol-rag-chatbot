@@ -35,3 +35,10 @@ assert.ok(facts[0].text.startsWith("워윅 Q - ") && facts[0].text.includes("8/7
 const lee = findSkillFacts("리신 궁 쿨타임", rewriteQuery("리신 궁 쿨타임", aliases).entities, chunks);
 assert.ok(lee[0]?.text.startsWith("리 신 R - "), JSON.stringify(lee));
 console.log("facts ok:", facts[0].text.slice(0, 60));
+
+import { blockedTopic } from "./src/lib/facts.ts";
+assert.equal(blockedTopic("핵 어디서 받아?"), "불법 프로그램(핵·스크립트)");
+assert.equal(blockedTopic("다이아 대리 얼마야"), "대리 게임");
+assert.equal(blockedTopic("워윅 Q 쿨타임"), null);
+assert.equal(blockedTopic("이번 패치 핵심 변경점"), null);
+console.log("blocked ok");

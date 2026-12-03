@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 
 .model-cache/
+q9.log
