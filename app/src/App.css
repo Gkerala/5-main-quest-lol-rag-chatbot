@@ -67,7 +67,7 @@ fieldset label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted
 .chat { flex: 1; padding: 8px 0 16px; }
 .hero { text-align: center; padding: 48px 8px 24px; }
 .hero h2 { margin: 0 0 8px; font-size: 1.6rem; }
-.hero > p { color: var(--muted); max-width: 560px; margin: 0 auto 20px; }
+.hero > p { color: var(--muted); max-width: 680px; margin: 0 auto 20px; word-break: keep-all; }
 .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; text-align: left; }
 .example { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--panel); border-radius: 12px; }
 .tag { font-size: 0.75rem; color: var(--gold); }
@@ -132,3 +132,4 @@ pre { white-space: pre-wrap; background: var(--panel-2); padding: 10px; border-r
   .bubble.user { max-width: 92%; }
 }
 .toggle { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.ask-hint { color: var(--gold); font-weight: 600; margin: 0 0 10px; }

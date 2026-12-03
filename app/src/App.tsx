@@ -176,7 +176,8 @@ export default function App() {
         {turns.length === 0 && (
           <section className="hero">
             <h2>무엇이 궁금하세요?</h2>
-            <p>패치 변경점 · 챔피언 스킬 수치 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요. 별명(블츠, 똥개)과 오타도 알아들어요.</p>
+            <p>패치 변경점 · 챔피언 스킬 수치 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요.</p>
+            <p className="ask-hint">어떻게 질문해야 할지 모르겠다면?</p>
             <div className="examples">
               {EXAMPLES.map((e) => (
                 <button key={e.q} className="example" onClick={() => ask(e.q)} disabled={!docs}>
