@@ -334,7 +334,7 @@ function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null): string[]
   ];
 }
 
-const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개" };
+const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개", note: "제작자 정리" };
 const STAGES = ["임베딩", "검색", "생성", "판정"];
 
 function Stages({ stage, running }: { stage: string; running: boolean }) {

@@ -140,3 +140,4 @@ pre { white-space: pre-wrap; background: var(--panel-2); padding: 10px; border-r
 .ask-hint { color: var(--gold); font-weight: 600; margin: 0 0 10px; }
 .kind.champion { background: #e0645c33; }
 .kind.overview { background: #93a1bc33; }
+.kind.note { background: #e6b45033; }

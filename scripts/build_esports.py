@@ -66,7 +66,8 @@ def finals_table(text: str) -> list:
 
 def finals_mvp(page: str) -> str:
     try:
-        m = re.search(r"^\s*\|\s*(?:finals_)?mvp\s*=\s*([^\n]+)", wikitext(page), flags=re.I | re.M)
+        # [ \t]*: 값이 빈 줄("| mvp =")일 때 다음 줄을 값으로 잘못 읽지 않게 줄바꿈은 넘지 않는다
+        m = re.search(r"^[ \t]*\|[ \t]*(?:finals_)?mvp[ \t]*=[ \t]*([^\n]+)", wikitext(page), flags=re.I | re.M)
     except Exception:  # 연도 문서를 못 받으면 MVP 없이 진행
         return ""
     return plain(m.group(1)) if m else ""

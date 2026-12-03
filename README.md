@@ -49,14 +49,16 @@ LMS의 vLLM Colab 노트북을 복사해 T4 런타임에서 씁니다.
 | 답변 | OpenAI 호환 `/chat/completions` 스트리밍, 중지(AbortController), `[ID | section] 본문` 형식 근거, KST 시각 규칙, 근거 약하면 코드가 거절(설정에서 끌 수 있음) | `app/src/lib/api.ts` |
 | 판정 | LMS 판정 JSON(`grounded, noHalluc, cited, refusal, score, comment`), 답변과 다른 서버로(기본 4B). 따옴표 인용이 근거에 글자 그대로 있는지 코드로 검사 | `app/src/lib/api.ts` |
 
-### 자료 (청크 2,658개)
+### 자료 (청크 2,648개)
 | 종류 | 출처 | 청크 |
 |---|---|---|
 | 챔피언 스킬 수치 | Riot Data Dragon 16.23.1 (`ko_KR`, `en_US`) | 스킬 + 챔피언 소개 173명 × 한·영 |
 | 패치 변경점 | Riot 공식 패치노트 26.19~26.23 (한·영) | 패치 → 섹션 → 챔피언·아이템 → 스킬 |
 | 게임 소개 | 위키백과 "리그 오브 레전드" 도입부 (CC BY-SA 4.0) | 한·영 10개 |
-| 롤드컵 결승 | 영문 위키백과 (CC BY-SA 4.0) | 2011~2026 우승·준우승·스코어·장소, 결승 MVP는 문서에서 확인된 2014~2023만 |
-| 은어·별명 | 나무위키 "리그 오브 레전드/용어/은어"의 단어 목록을 참고하고 **뜻은 직접 작성** + 제작자 정리 | 은어 73개, 챔피언 별명 520개, 선수 칭호 6개 |
+| 롤드컵 결승 | 영문 위키백과 (CC BY-SA 4.0) | 2011~2026 우승·준우승·스코어·장소, 결승 MVP 14개 대회(위키백과에 MVP가 비어 있는 2012·2013은 비움) |
+| 패치 공개일 | 공식 패치노트 페이지의 공개일(datePublished) | "최근·이번 패치" 질문에서 코드가 최신 패치를 정할 때 사용 |
+| 은어·별명 | 나무위키 "리그 오브 레전드/용어/은어"의 단어 목록을 참고하고 **뜻은 직접 작성** | 은어 76개, 챔피언 별명 520개, 선수 칭호 6개 |
+| 제작자 정리 저장소 | 뜻이 여럿이거나 커뮤니티마다 다른 용어를 여러 출처의 뜻과 근거 링크째 모음([data/maker_notes.md](data/maker_notes.md)). 분류: 사실 / 용례 / 제작자 경험 | 7개(원챔, 장인, 올챔, 워웍, 똥개, 탑신봉자, 역천괴) |
 
 - 별명은 위키에 정리된 자료가 없어 제작자가 검수했습니다([data/aliases_draft.md](data/aliases_draft.md), [data/slang_draft.md](data/slang_draft.md)). 출처가 AI 답변뿐인 별명은 넣지 않았습니다.
 - 실존 인물 별명은 출처가 있는 칭찬형 칭호만 다루고, 비하 은어는 질문을 이해하는 데만 쓰고 답변에서 사람을 부르는 데 쓰지 않습니다.
@@ -116,6 +118,13 @@ LMS의 vLLM Colab 노트북을 복사해 T4 런타임에서 씁니다.
 (직접 작성)
 
 ## 출처와 라이선스
-- League of Legends와 관련 이름·데이터는 Riot Games의 자산입니다. 이 프로젝트는 Riot Games가 보증하거나 후원하지 않습니다.
-- 위키백과 텍스트: CC BY-SA 4.0. 나무위키: 단어 목록만 참고하고 설명은 직접 작성했습니다.
-- 임베딩 모델: Google EmbeddingGemma (Gemma 이용약관). 답변 모델: Qwen3.5 (Apache 2.0).
+비상업 개인 프로젝트입니다. 상업화(광고 등)는 Riot 개발자 포털 등록·승인 뒤에 검토합니다.
+
+| 자료 | 파일 | 권리·라이선스 |
+|---|---|---|
+| 패치노트, Data Dragon(스킬·챔피언 소개) 기반 청크 | `data/chunks/patch.json`, `skill.json`, `champion.json` 및 `app/public/`의 해당 청크 | Riot Games 소유. Riot 팬 콘텐츠 정책에 따라 비상업으로 사용. **이 프로젝트는 Riot Games가 보증하거나 후원하지 않습니다.** |
+| 위키백과 기반 청크(게임 소개, 롤드컵 결승) | `data/chunks/overview.json`, `esports.json` 및 `app/public/`의 해당 청크 | 위키백과 원문 기반, **CC BY-SA 4.0** (출처는 각 청크의 url) |
+| 은어 뜻, 제작자 정리 | `data/slang_draft.md`, `data/maker_notes.md`, `data/chunks/term.json` | 제작자 작성. 나무위키는 단어 목록만 참고했고 문장은 옮기지 않음. 커뮤니티 글은 자동 수집하지 않고 직접 읽고 정리, 근거 링크 표기 |
+| 코드 | `app/`, `scripts/` | 제작자 |
+
+- 임베딩 모델: Google EmbeddingGemma (Gemma 이용약관, 방문자 브라우저가 Hugging Face에서 직접 받음). 답변 모델: Qwen3.5 (Apache 2.0).

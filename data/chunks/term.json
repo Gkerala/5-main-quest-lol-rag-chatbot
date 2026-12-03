@@ -834,5 +834,99 @@
   "text": "인섹, 인섹킥: 인섹 (Insec, 최인석)의 별명 (인물·중립). 리 신 궁극기(용의 분노)로 적을 아군 쪽으로 차 넣는 기술. 이 플레이로 유명한 선수 이름에서 유래 (사용자 확인)",
   "when": "2026-12",
   "entities": []
+ },
+ {
+  "id": "note-원챔-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "https://namu.wiki/w/원챔충",
+  "title": "제작자 정리",
+  "section": "원챔 > 여러 뜻",
+  "text": "원챔 (제작자 정리, 분류: 용례): ① 일상적으로는 챔피언 하나를 주로 하는 사람이나 그런 플레이 방식을 가리킨다. ② 나무위키는 원래 \"원챔충\"(One + Champion + 蟲)이라는 멸칭에서 나온 말로 설명한다. 팀 조합을 무시하고 한두 챔피언만 고집하는 사람을 비꼬는 뜻이다. ③ 영어권에서는 One-Trick Pony(OTP)라고 하고, 단순히 많이 하는 챔피언은 \"(챔피언) Main\"이라고 한다. ④ 같은 챔피언만 계속 하면 상성과 대처법을 깊이 익히기 쉽다는 장점이 거론된다 근거: 나무위키: 원챔충, Red Bull: LoL 용어 사전, Dignitas: Pros and Cons of Being a One-Trick Pony",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://namu.wiki/w/원챔충",
+   "https://www.redbull.com/int-en/league-of-legends-terms-dictionary",
+   "https://dignitas.gg/articles/pros-and-cons-of-being-a-one-trick-pony"
+  ]
+ },
+ {
+  "id": "note-장인-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "https://namu.wiki/w/원챔충",
+  "title": "제작자 정리",
+  "section": "장인 > 여러 뜻",
+  "text": "장인 (제작자 정리, 분류: 용례): 한 챔피언을 정점까지 다뤄서 상성 같은 불리한 조건도 이겨내는 플레이어. 나무위키는 \"부정적인 원챔이 원챔충이라면 이상적인 원챔은 장인\"이라는 식으로 대비한다. 실력뿐 아니라 협력과 매너도 갖춰야 장인으로 불린다. 어렵고 잘 안 쓰이는 챔피언을 극한까지 다루면 \"장인챔\"이라고 한다 근거: 나무위키: 원챔충 5장 장인",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://namu.wiki/w/원챔충"
+  ]
+ },
+ {
+  "id": "note-올챔-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "제작자 정리",
+  "title": "제작자 정리",
+  "section": "올챔 > 여러 뜻",
+  "text": "올챔 (제작자 정리, 분류: 제작자 경험): 여러 챔피언을 고르게 다룰 수 있는 사람을 가리키는 말로 쓰인다. 조합과 밴픽 상황에 맞춰 고를 수 있다는 장점이 있지만, 한 챔피언을 깊게 익히기는 어렵다 근거: 근거 미확인(웹 검색에서 정의 문서를 찾지 못함, 2026-12-03)",
+  "when": "2026-12",
+  "entities": [],
+  "sources": []
+ },
+ {
+  "id": "note-워웍-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "https://namu.wiki/w/워웍",
+  "title": "제작자 정리",
+  "section": "워웍 > 여러 뜻",
+  "text": "워웍 (제작자 정리, 분류: 사실): 워윅을 잘못 부르는 말. 나무위키에서 \"워웍\"을 검색하면 워윅 문서(기타 항목)로 연결된다 근거: 나무위키: 워웍 → 워윅(리그 오브 레전드)",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://namu.wiki/w/워웍"
+  ]
+ },
+ {
+  "id": "note-똥개-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "제작자 정리",
+  "title": "제작자 정리",
+  "section": "똥개 > 여러 뜻",
+  "text": "똥개 (제작자 정리, 분류: 제작자 경험): 워윅을 부르는 별명 근거: 근거 미확인(나무위키 워윅 문서·웹 검색에 없음, 2026-12-03)",
+  "when": "2026-12",
+  "entities": [],
+  "sources": []
+ },
+ {
+  "id": "note-탑신봉자-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "https://namu.wiki/w/탑신병자",
+  "title": "제작자 정리",
+  "section": "탑신봉자 > 여러 뜻",
+  "text": "탑신봉자 (제작자 정리, 분류: 용례): \"탑신병자\"가 비하 표현이라 공식 방송에서 발음이 비슷한 \"탑신봉자\"로 돌려 말한다. 자기 라인 위주 성향을 강조하는 말 근거: 나무위키: 탑신병자",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://namu.wiki/w/탑신병자"
+  ]
+ },
+ {
+  "id": "note-역천괴-ko",
+  "type": "note",
+  "lang": "ko",
+  "url": "제작자 정리",
+  "title": "제작자 정리",
+  "section": "역천괴 > 여러 뜻",
+  "text": "역천괴 (제작자 정리, 분류: 제작자 경험): 케리아(Keria) 선수를 칭찬하는 별명 근거: 근거 미확인(웹 검색에 없음, 2026-12-03)",
+  "when": "2026-12",
+  "entities": [],
+  "sources": []
  }
 ]

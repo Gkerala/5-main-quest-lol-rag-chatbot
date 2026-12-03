@@ -22,7 +22,7 @@ def table_rows(md: str):
         if not line.startswith("|") or set(line) <= set("|-: "):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if cells[0] in ("ID", "포지션", "은어", "별명"):
+        if cells[0] in ("ID", "포지션", "은어", "별명", "항목"):
             continue
         yield cells
 
@@ -96,9 +96,34 @@ def build_slang():
     return chunks, players
 
 
+def build_notes() -> list:
+    """제작자 정리 저장소(data/maker_notes.md): 여러 뜻 + 분류 + 근거 링크. 근거 링크가 있으면 첫 링크를 url로."""
+    chunks = []
+    for cells in table_rows((DATA / "maker_notes.md").read_text(encoding="utf-8")):
+        if len(cells) < 4:
+            continue
+        term, summary, kind, source = cells[:4]
+        links = re.findall(r"\((https?://[^)]+)\)", source)
+        names = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", source)
+        chunks.append({
+            "id": "note-" + re.sub(r"[^0-9a-z가-힣]+", "-", term.lower()).strip("-") + "-ko",
+            "type": "note",
+            "lang": "ko",
+            "url": links[0] if links else MADE_BY_ME,
+            "title": "제작자 정리",
+            "section": f"{term} > 여러 뜻",
+            "text": f"{term} (제작자 정리, 분류: {kind}): {summary} 근거: {names}",
+            "when": "2026-12",
+            "entities": [],
+            "sources": links,
+        })
+    return chunks
+
+
 def main() -> None:
     champions, names = build_aliases()
     chunks, players = build_slang()
+    chunks += build_notes()
     (ROOT / "app" / "public").mkdir(parents=True, exist_ok=True)
     for target in (DATA / "aliases.json", ROOT / "app" / "public" / "aliases.json"):
         target.write_text(
