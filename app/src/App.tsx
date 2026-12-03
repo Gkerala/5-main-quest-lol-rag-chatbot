@@ -17,7 +17,7 @@ type Turn = {
 type Conn = { ok: boolean; message: string };
 
 const EXAMPLES = [
-  { tag: "스킬 수치", q: "똥개 Q 쿨타임?" },
+  { tag: "스킬 수치", q: "아트록스 Q 쿨타임 뭐야?" },
   { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "기본", q: "롤이 뭐야?" },
   { tag: "챔피언", q: "다리우스가 누구야?" },
