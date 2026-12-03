@@ -61,7 +61,8 @@ async function main() {
     const prev = old.get(c.id);
     // 예전 한도(512)에서 잘렸던 청크는 다시 임베딩한다
     const wasCut = tokenizer.encode(DOC_PREFIX + c.text).length > OLD_MAX_TOKENS;
-    if (prev?.text === c.text && !wasCut) reused.set(c.id, { ...c, vector: prev.vector });
+    // embedMax: 그 벡터를 만들 때 쓴 토큰 한도. 이미 1024로 다시 만든 청크는 재사용한다
+    if (prev?.text === c.text && (!wasCut || prev.embedMax === MAX_TOKENS)) reused.set(c.id, { ...c, vector: prev.vector, ...(prev.embedMax && { embedMax: prev.embedMax }) });
   }
   const chunks = all.filter((c) => !reused.has(c.id));
   console.log(`재사용 ${reused.size}개, 새로 임베딩 ${chunks.length}개`);
@@ -79,7 +80,7 @@ async function main() {
     const out = await session.run(feeds);
     const hidden = out.last_hidden_state;
     const vecs = meanPoolL2(hidden.data, enc.attention_mask.data, batch, seq, hidden.dims[2]);
-    part.forEach((c, j) => fresh.set(c.id, { ...c, vector: vecs[j] }));
+    part.forEach((c, j) => fresh.set(c.id, { ...c, vector: vecs[j], embedMax: MAX_TOKENS }));
     if ((i / BATCH) % 10 === 0) console.log(`임베딩 ${Math.min(i + BATCH, chunks.length)}/${chunks.length}`);
   }
   const docs = all.map((c) => reused.get(c.id) ?? fresh.get(c.id));

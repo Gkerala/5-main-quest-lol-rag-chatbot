@@ -46,6 +46,16 @@ def build_aliases():
     return champions, names
 
 
+def term_id(term: str, chunks: list) -> str:
+    """은어 이름으로 ID를 만든다. 줄을 추가·삭제해도 다른 은어의 ID가 바뀌지 않는다."""
+    base = "term-" + (re.sub(r"[^0-9a-z가-힣○]+", "-", term.split("(")[0].lower()).strip("-") or "x") + "-ko"
+    taken = {c["id"] for c in chunks}
+    i, cid = 2, base
+    while cid in taken:
+        cid, i = f"{base}-{i}", i + 1
+    return cid
+
+
 def build_slang():
     md = (DATA / "slang_draft.md").read_text(encoding="utf-8")
     sections = re.split(r"^## ", md, flags=re.M)[1:]
@@ -73,7 +83,7 @@ def build_slang():
             if "사용자" in text and url == SLANG_URL:
                 url = MADE_BY_ME
             chunks.append({
-                "id": f"term-{len(chunks) + 1:03d}-ko",
+                "id": term_id(term, chunks),
                 "type": "concept",
                 "lang": "ko",
                 "url": url,

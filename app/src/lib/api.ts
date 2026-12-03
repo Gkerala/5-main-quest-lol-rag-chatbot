@@ -43,6 +43,7 @@ export async function checkModels(cfg: ApiConfig): Promise<{ ok: boolean; models
 /** 프롬프트 조립: [ID | section] 본문 형식, 근거 약함 문구는 weak일 때만. */
 /** 작은 모델이 헷갈리지 않게 프롬프트에는 질문과 같은 언어의 상위 근거 몇 개만 넣는다(검색은 15개). */
 export const PROMPT_TOP = 5;
+export const ANSWER_TEMPERATURE = 0.3;
 export function selectForPrompt(question: string, hits: Hit[], top = PROMPT_TOP): Hit[] {
   const lang = /[가-힣]/.test(question) ? "ko" : "en";
   return [...hits.filter((h) => h.chunk.lang === lang), ...hits.filter((h) => h.chunk.lang !== lang)].slice(0, top);
@@ -55,10 +56,11 @@ export function buildMessages(question: string, hits: Hit[], weak: boolean, fact
   const system = [
     "너는 리그 오브 레전드(롤) 안내 챗봇 '모두롤'이다. 아래 자료는 Riot 공식 패치노트, Data Dragon(스킬·챔피언 소개), 위키백과(게임 소개·롤드컵), 제작자 정리 은어 사전에서 뽑은 조각이다.",
     "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말한다. 추측하거나 수치를 지어내지 않는다.",
-    "근거가 된 조각의 [ID]를 답 안에 표시한다. 수치·기록에는 패치 번호나 연도를 함께 적는다.",
+    "답의 마지막에 근거가 된 조각의 [ID]를 붙인다(예: ... 뜻합니다. [term-국밥챔-ko]). 수치·기록에는 패치 번호나 연도를 함께 적는다.",
     "실존 인물의 말은 자료에 글자 그대로 있는 문장만 따옴표로 인용한다.",
     "비하 표현은 뜻을 설명할 때만 '비하 표현'이라고 밝히고 쓰며, 사용자를 그렇게 부르지 않는다. 핵·대리·계정 거래 질문에는 답하지 않는다.",
-    "질문과 같은 언어(한국어 또는 영어)로 짧게 답한다.",
+    "질문과 같은 언어(한국어 또는 영어)로 짧게 답한다. 한국어로 답할 때는 자연스러운 한국어 문장만 쓰고 한자·중국어·불필요한 영어 단어를 섞지 않는다.",
+    "자료 문장을 그대로 베끼지 말고 롤을 잘 모르는 사람도 이해하게 쉽게 풀어 쓴다. 게임 용어(한타, CC기, 라인전)는 그대로 써도 된다.",
     weak ? "주의: 검색된 조각의 유사도가 낮다. 짧게 답하고, 근거가 부족하면 없다고 말한다." : "",
     `현재 시각은 ${kst}(KST)이다. '지금', '이번 패치', '올해'는 이 시각과 자료의 최신 패치를 기준으로 해석한다.`,
   ].filter(Boolean).join("\n");
@@ -74,7 +76,8 @@ export async function streamChat(
 ): Promise<"done" | "aborted" | "cut"> {
   const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
     method: "POST", headers: headers(cfg), signal,
-    body: JSON.stringify({ model: cfg.model, messages, stream: true, chat_template_kwargs: { enable_thinking: false } }),
+    // 온도를 낮춰 다른 언어 단어가 튀어나오는 것을 줄인다(작은 모델일수록 심함)
+    body: JSON.stringify({ model: cfg.model, messages, stream: true, temperature: ANSWER_TEMPERATURE, chat_template_kwargs: { enable_thinking: false } }),
   });
   if (!res.ok || !res.body) throw new Error(httpMessage(res.status));
   const reader = res.body.getReader();
