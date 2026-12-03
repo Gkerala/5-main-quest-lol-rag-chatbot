@@ -1,0 +1,27 @@
+// 실행: (app/에서) node test-search.ts   — 별명·오타·BM25 동작 확인(벡터 없이)
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { Bm25, rewriteQuery, type Aliases, type Chunk } from "./src/lib/search.ts";
+
+const aliases: Aliases = JSON.parse(readFileSync("public/aliases.json", "utf-8"));
+const chunks: Chunk[] = JSON.parse(readFileSync("public/chunks.json", "utf-8"));
+
+const cases: [string, string, string][] = [
+  ["똥개 Q 쿨타임?", "워윅", "alias"],
+  ["블츠는 이번 패치에 바뀌었어?", "블리츠크랭크", "alias"],
+  ["총 든 마이 W 뭐야", "그레이브즈", "alias"],
+  ["아트록수 패치", "아트록스", "typo"],
+  ["역천괴가 누구야", "Keria", "player"],
+];
+for (const [q, to, kind] of cases) {
+  const r = rewriteQuery(q, aliases);
+  assert.ok(r.rewrites.some((w) => w.to === to && w.kind === kind), `${q} → ${JSON.stringify(r)}`);
+}
+// 짧은 이름은 오타로 바꾸지 않는다, 솔로랭크의 '솔'은 아우렐리온 솔이 아니다
+assert.equal(rewriteQuery("렐 궁 뭐야", aliases).rewrites.filter((w) => w.kind === "typo").length, 0);
+assert.equal(rewriteQuery("솔로랭크 팁", aliases).rewrites.length, 0);
+
+const bm25 = new Bm25(chunks);
+const top = bm25.search(rewriteQuery("똥개 Q 쿨타임", aliases).query, 5);
+assert.ok(top.some((h) => h.chunk.entities.includes("Warwick")), "워윅 청크가 BM25 상위 5에 없음");
+console.log("ok", top.slice(0, 3).map((h) => h.chunk.id));

@@ -1,0 +1,1226 @@
+{
+ "champions": {
+  "아트록스": "Aatrox",
+  "Aatrox": "Aatrox",
+  "아트": "Aatrox",
+  "Aat": "Aatrox",
+  "아리": "Ahri",
+  "Ahri": "Ahri",
+  "아칼리": "Akali",
+  "Akali": "Akali",
+  "아칼": "Akali",
+  "Kali": "Kalista",
+  "아크샨": "Akshan",
+  "Akshan": "Akshan",
+  "아크": "Akshan",
+  "알리스타": "Alistar",
+  "Alistar": "Alistar",
+  "알리": "Alistar",
+  "Ali": "Alistar",
+  "암베사": "Ambessa",
+  "Ambessa": "Ambessa",
+  "암베": "Ambessa",
+  "아무무": "Amumu",
+  "Amumu": "Amumu",
+  "무무": "Amumu",
+  "암무무": "Amumu",
+  "Mumu": "Amumu",
+  "애니비아": "Anivia",
+  "Anivia": "Anivia",
+  "애니비": "Anivia",
+  "애비": "Anivia",
+  "새": "Anivia",
+  "애니": "Annie",
+  "Annie": "Annie",
+  "티버": "Annie",
+  "아펠리오스": "Aphelios",
+  "Aphelios": "Aphelios",
+  "아펠": "Aphelios",
+  "Aph": "Aphelios",
+  "애쉬": "Ashe",
+  "Ashe": "Ashe",
+  "애시": "Ashe",
+  "아우렐리온 솔": "AurelionSol",
+  "Aurelion Sol": "AurelionSol",
+  "아솔": "AurelionSol",
+  "아우솔": "AurelionSol",
+  "솔": "AurelionSol",
+  "ASol": "AurelionSol",
+  "오로라": "Aurora",
+  "Aurora": "Aurora",
+  "로라": "Aurora",
+  "아지르": "Azir",
+  "Azir": "Azir",
+  "황제": "Azir",
+  "바드": "Bard",
+  "Bard": "Bard",
+  "빠드": "Bard",
+  "벨베스": "Belveth",
+  "Bel'Veth": "Belveth",
+  "벨베": "Belveth",
+  "블리츠크랭크": "Blitzcrank",
+  "Blitzcrank": "Blitzcrank",
+  "블츠": "Blitzcrank",
+  "블크": "Blitzcrank",
+  "블리츠": "Blitzcrank",
+  "Blitz": "Blitzcrank",
+  "브랜드": "Brand",
+  "Brand": "Brand",
+  "브라움": "Braum",
+  "Braum": "Braum",
+  "브라이어": "Briar",
+  "Briar": "Briar",
+  "케이틀린": "Caitlyn",
+  "Caitlyn": "Caitlyn",
+  "케틀": "Caitlyn",
+  "케틀린": "Caitlyn",
+  "Cait": "Caitlyn",
+  "카밀": "Camille",
+  "Camille": "Camille",
+  "Cam": "Camille",
+  "카시오페아": "Cassiopeia",
+  "Cassiopeia": "Cassiopeia",
+  "카시": "Cassiopeia",
+  "카시오": "Cassiopeia",
+  "Cass": "Cassiopeia",
+  "초가스": "Chogath",
+  "Cho'Gath": "Chogath",
+  "초가": "Chogath",
+  "Cho": "Chogath",
+  "코르키": "Corki",
+  "Corki": "Corki",
+  "다리우스": "Darius",
+  "Darius": "Darius",
+  "다리": "Darius",
+  "Dari": "Darius",
+  "다이애나": "Diana",
+  "Diana": "Diana",
+  "다이아나": "Diana",
+  "문도 박사": "DrMundo",
+  "Dr. Mundo": "DrMundo",
+  "문도": "DrMundo",
+  "Mundo": "DrMundo",
+  "드레이븐": "Draven",
+  "Draven": "Draven",
+  "드븐": "Draven",
+  "드레븐": "Draven",
+  "에코": "Ekko",
+  "Ekko": "Ekko",
+  "엘리스": "Elise",
+  "Elise": "Elise",
+  "이블린": "Evelynn",
+  "Evelynn": "Evelynn",
+  "이블": "Evelynn",
+  "Eve": "Evelynn",
+  "이즈리얼": "Ezreal",
+  "Ezreal": "Ezreal",
+  "이즈": "Ezreal",
+  "Ez": "Ezreal",
+  "피들스틱": "Fiddlesticks",
+  "Fiddlesticks": "Fiddlesticks",
+  "피들": "Fiddlesticks",
+  "Fiddle": "Fiddlesticks",
+  "피오라": "Fiora",
+  "Fiora": "Fiora",
+  "피오": "Fiora",
+  "피즈": "Fizz",
+  "Fizz": "Fizz",
+  "갈리오": "Galio",
+  "Galio": "Galio",
+  "갱플랭크": "Gangplank",
+  "Gangplank": "Gangplank",
+  "갱플": "Gangplank",
+  "GP": "Gangplank",
+  "가렌": "Garen",
+  "Garen": "Garen",
+  "나르": "Gnar",
+  "Gnar": "Gnar",
+  "그라가스": "Gragas",
+  "Gragas": "Gragas",
+  "그라": "Gragas",
+  "Grag": "Gragas",
+  "그레이브즈": "Graves",
+  "Graves": "Graves",
+  "그브": "Graves",
+  "총 든 마이": "Graves",
+  "총든마이": "Graves",
+  "그웬": "Gwen",
+  "Gwen": "Gwen",
+  "헤카림": "Hecarim",
+  "Hecarim": "Hecarim",
+  "헤카": "Hecarim",
+  "말": "Hecarim",
+  "Hec": "Hecarim",
+  "하이머딩거": "Heimerdinger",
+  "Heimerdinger": "Heimerdinger",
+  "하이머": "Heimerdinger",
+  "딩거": "Heimerdinger",
+  "Heimer": "Heimerdinger",
+  "Donger": "Heimerdinger",
+  "흐웨이": "Hwei",
+  "Hwei": "Hwei",
+  "일라오이": "Illaoi",
+  "Illaoi": "Illaoi",
+  "일라": "Illaoi",
+  "이렐리아": "Irelia",
+  "Irelia": "Irelia",
+  "이렐": "Irelia",
+  "Ire": "Irelia",
+  "아이번": "Ivern",
+  "Ivern": "Ivern",
+  "잔나": "Janna",
+  "Janna": "Janna",
+  "자르반 4세": "JarvanIV",
+  "Jarvan IV": "JarvanIV",
+  "자르반": "JarvanIV",
+  "잘반": "JarvanIV",
+  "J4": "JarvanIV",
+  "Jarvan": "JarvanIV",
+  "잭스": "Jax",
+  "Jax": "Jax",
+  "제이스": "Jayce",
+  "Jayce": "Jayce",
+  "진": "Jhin",
+  "Jhin": "Jhin",
+  "징크스": "Jinx",
+  "Jinx": "Jinx",
+  "크산테": "KSante",
+  "K'Sante": "KSante",
+  "카이사": "Kaisa",
+  "Kai'Sa": "Kaisa",
+  "칼리스타": "Kalista",
+  "Kalista": "Kalista",
+  "칼리": "Kalista",
+  "카르마": "Karma",
+  "Karma": "Karma",
+  "카서스": "Karthus",
+  "Karthus": "Karthus",
+  "카서": "Karthus",
+  "카사딘": "Kassadin",
+  "Kassadin": "Kassadin",
+  "카사": "Kassadin",
+  "Kass": "Kassadin",
+  "카타리나": "Katarina",
+  "Katarina": "Katarina",
+  "카타": "Katarina",
+  "Kat": "Katarina",
+  "Kata": "Katarina",
+  "케일": "Kayle",
+  "Kayle": "Kayle",
+  "케인": "Kayn",
+  "Kayn": "Kayn",
+  "케넨": "Kennen",
+  "Kennen": "Kennen",
+  "카직스": "Khazix",
+  "Kha'Zix": "Khazix",
+  "카직": "Khazix",
+  "벌레": "Khazix",
+  "Kha": "Khazix",
+  "킨드레드": "Kindred",
+  "Kindred": "Kindred",
+  "킨드": "Kindred",
+  "클레드": "Kled",
+  "Kled": "Kled",
+  "코그모": "KogMaw",
+  "Kog'Maw": "KogMaw",
+  "코그": "KogMaw",
+  "Kog": "KogMaw",
+  "르블랑": "Leblanc",
+  "LeBlanc": "Leblanc",
+  "르블": "Leblanc",
+  "LB": "Leblanc",
+  "리 신": "LeeSin",
+  "Lee Sin": "LeeSin",
+  "Lee": "LeeSin",
+  "레오나": "Leona",
+  "Leona": "Leona",
+  "릴리아": "Lillia",
+  "Lillia": "Lillia",
+  "리산드라": "Lissandra",
+  "Lissandra": "Lissandra",
+  "리산": "Lissandra",
+  "Liss": "Lissandra",
+  "로크": "Locke",
+  "Locke": "Locke",
+  "루시안": "Lucian",
+  "Lucian": "Lucian",
+  "룰루": "Lulu",
+  "Lulu": "Lulu",
+  "럭스": "Lux",
+  "Lux": "Lux",
+  "말파이트": "Malphite",
+  "Malphite": "Malphite",
+  "말파": "Malphite",
+  "Malph": "Malphite",
+  "말자하": "Malzahar",
+  "Malzahar": "Malzahar",
+  "말자": "Malzahar",
+  "Malz": "Malzahar",
+  "마오카이": "Maokai",
+  "Maokai": "Maokai",
+  "마오": "Maokai",
+  "Mao": "Maokai",
+  "마스터 이": "MasterYi",
+  "Master Yi": "MasterYi",
+  "마이": "MasterYi",
+  "Yi": "MasterYi",
+  "멜": "Mel",
+  "Mel": "Mel",
+  "밀리오": "Milio",
+  "Milio": "Milio",
+  "미스 포츈": "MissFortune",
+  "Miss Fortune": "MissFortune",
+  "미포": "MissFortune",
+  "MF": "MissFortune",
+  "오공": "MonkeyKing",
+  "Wukong": "MonkeyKing",
+  "손오공": "MonkeyKing",
+  "MonkeyKing": "MonkeyKing",
+  "모데카이저": "Mordekaiser",
+  "Mordekaiser": "Mordekaiser",
+  "모데": "Mordekaiser",
+  "Mord": "Mordekaiser",
+  "Morde": "Mordekaiser",
+  "모르가나": "Morgana",
+  "Morgana": "Morgana",
+  "모르": "Morgana",
+  "Morg": "Morgana",
+  "나피리": "Naafiri",
+  "Naafiri": "Naafiri",
+  "나미": "Nami",
+  "Nami": "Nami",
+  "나서스": "Nasus",
+  "Nasus": "Nasus",
+  "나서": "Nasus",
+  "노틸러스": "Nautilus",
+  "Nautilus": "Nautilus",
+  "노틸": "Nautilus",
+  "Naut": "Nautilus",
+  "니코": "Neeko",
+  "Neeko": "Neeko",
+  "니달리": "Nidalee",
+  "Nidalee": "Nidalee",
+  "니달": "Nidalee",
+  "Nid": "Nidalee",
+  "닐라": "Nilah",
+  "Nilah": "Nilah",
+  "녹턴": "Nocturne",
+  "Nocturne": "Nocturne",
+  "Noc": "Nocturne",
+  "누누와 윌럼프": "Nunu",
+  "Nunu & Willump": "Nunu",
+  "누누": "Nunu",
+  "Nunu": "Nunu",
+  "올라프": "Olaf",
+  "Olaf": "Olaf",
+  "오리아나": "Orianna",
+  "Orianna": "Orianna",
+  "오리": "Orianna",
+  "Ori": "Orianna",
+  "오른": "Ornn",
+  "Ornn": "Ornn",
+  "판테온": "Pantheon",
+  "Pantheon": "Pantheon",
+  "판테": "Pantheon",
+  "Panth": "Pantheon",
+  "뽀삐": "Poppy",
+  "Poppy": "Poppy",
+  "포피": "Poppy",
+  "파이크": "Pyke",
+  "Pyke": "Pyke",
+  "키아나": "Qiyana",
+  "Qiyana": "Qiyana",
+  "퀸": "Quinn",
+  "Quinn": "Quinn",
+  "라칸": "Rakan",
+  "Rakan": "Rakan",
+  "람머스": "Rammus",
+  "Rammus": "Rammus",
+  "람머": "Rammus",
+  "렉사이": "RekSai",
+  "Rek'Sai": "RekSai",
+  "렉사": "RekSai",
+  "렐": "Rell",
+  "Rell": "Rell",
+  "레나타 글라스크": "Renata",
+  "Renata Glasc": "Renata",
+  "레나타": "Renata",
+  "Renata": "Renata",
+  "레넥톤": "Renekton",
+  "Renekton": "Renekton",
+  "레넥": "Renekton",
+  "Renek": "Renekton",
+  "렝가": "Rengar",
+  "Rengar": "Rengar",
+  "랭가": "Rengar",
+  "렝": "Rengar",
+  "리븐": "Riven",
+  "Riven": "Riven",
+  "럼블": "Rumble",
+  "Rumble": "Rumble",
+  "라이즈": "Ryze",
+  "Ryze": "Ryze",
+  "사미라": "Samira",
+  "Samira": "Samira",
+  "세주아니": "Sejuani",
+  "Sejuani": "Sejuani",
+  "세주": "Sejuani",
+  "Sej": "Sejuani",
+  "세나": "Senna",
+  "Senna": "Senna",
+  "세라핀": "Seraphine",
+  "Seraphine": "Seraphine",
+  "세라": "Seraphine",
+  "Sera": "Seraphine",
+  "세트": "Sett",
+  "Sett": "Sett",
+  "샤코": "Shaco",
+  "Shaco": "Shaco",
+  "쉔": "Shen",
+  "Shen": "Shen",
+  "쉬바나": "Shyvana",
+  "Shyvana": "Shyvana",
+  "쉬바": "Shyvana",
+  "Shyv": "Shyvana",
+  "신지드": "Singed",
+  "Singed": "Singed",
+  "신지": "Singed",
+  "사이온": "Sion",
+  "Sion": "Sion",
+  "시비르": "Sivir",
+  "Sivir": "Sivir",
+  "스카너": "Skarner",
+  "Skarner": "Skarner",
+  "스몰더": "Smolder",
+  "Smolder": "Smolder",
+  "스몰": "Smolder",
+  "소나": "Sona",
+  "Sona": "Sona",
+  "소라카": "Soraka",
+  "Soraka": "Soraka",
+  "Raka": "Soraka",
+  "스웨인": "Swain",
+  "Swain": "Swain",
+  "사일러스": "Sylas",
+  "Sylas": "Sylas",
+  "사일": "Sylas",
+  "신드라": "Syndra",
+  "Syndra": "Syndra",
+  "탐 켄치": "TahmKench",
+  "Tahm Kench": "TahmKench",
+  "탐켄": "TahmKench",
+  "탐": "TahmKench",
+  "메기": "TahmKench",
+  "Tahm": "TahmKench",
+  "탈리야": "Taliyah",
+  "Taliyah": "Taliyah",
+  "탈리": "Taliyah",
+  "탈론": "Talon",
+  "Talon": "Talon",
+  "타릭": "Taric",
+  "Taric": "Taric",
+  "티모": "Teemo",
+  "Teemo": "Teemo",
+  "쓰레쉬": "Thresh",
+  "Thresh": "Thresh",
+  "쓰레시": "Thresh",
+  "쓰랫쉬": "Thresh",
+  "트리스타나": "Tristana",
+  "Tristana": "Tristana",
+  "트리": "Tristana",
+  "Trist": "Tristana",
+  "트런들": "Trundle",
+  "Trundle": "Trundle",
+  "트런": "Trundle",
+  "트린다미어": "Tryndamere",
+  "Tryndamere": "Tryndamere",
+  "트린": "Tryndamere",
+  "Trynd": "Tryndamere",
+  "트위스티드 페이트": "TwistedFate",
+  "Twisted Fate": "TwistedFate",
+  "트페": "TwistedFate",
+  "TF": "TwistedFate",
+  "트위치": "Twitch",
+  "Twitch": "Twitch",
+  "쥐": "Twitch",
+  "우디르": "Udyr",
+  "Udyr": "Udyr",
+  "우르곳": "Urgot",
+  "Urgot": "Urgot",
+  "바루스": "Varus",
+  "Varus": "Varus",
+  "베인": "Vayne",
+  "Vayne": "Vayne",
+  "베이가": "Veigar",
+  "Veigar": "Veigar",
+  "벨코즈": "Velkoz",
+  "Vel'Koz": "Velkoz",
+  "벨코": "Velkoz",
+  "Vel": "Velkoz",
+  "벡스": "Vex",
+  "Vex": "Vex",
+  "바이": "Vi",
+  "Vi": "Vi",
+  "비에고": "Viego",
+  "Viego": "Viego",
+  "빅토르": "Viktor",
+  "Viktor": "Viktor",
+  "블라디미르": "Vladimir",
+  "Vladimir": "Vladimir",
+  "블라디": "Vladimir",
+  "Vlad": "Vladimir",
+  "볼리베어": "Volibear",
+  "Volibear": "Volibear",
+  "볼베": "Volibear",
+  "볼리": "Volibear",
+  "곰": "Volibear",
+  "Voli": "Volibear",
+  "워윅": "Warwick",
+  "Warwick": "Warwick",
+  "워웍": "Warwick",
+  "똥개": "Warwick",
+  "WW": "Warwick",
+  "자야": "Xayah",
+  "Xayah": "Xayah",
+  "제라스": "Xerath",
+  "Xerath": "Xerath",
+  "신 짜오": "XinZhao",
+  "Xin Zhao": "XinZhao",
+  "짜오": "XinZhao",
+  "Xin": "XinZhao",
+  "야스오": "Yasuo",
+  "Yasuo": "Yasuo",
+  "야스": "Yasuo",
+  "야솔": "Yasuo",
+  "Yas": "Yasuo",
+  "요네": "Yone",
+  "Yone": "Yone",
+  "요릭": "Yorick",
+  "Yorick": "Yorick",
+  "유나라": "Yunara",
+  "Yunara": "Yunara",
+  "유미": "Yuumi",
+  "Yuumi": "Yuumi",
+  "자헨": "Zaahen",
+  "Zaahen": "Zaahen",
+  "자크": "Zac",
+  "Zac": "Zac",
+  "제드": "Zed",
+  "Zed": "Zed",
+  "제리": "Zeri",
+  "Zeri": "Zeri",
+  "직스": "Ziggs",
+  "Ziggs": "Ziggs",
+  "질리언": "Zilean",
+  "Zilean": "Zilean",
+  "질리": "Zilean",
+  "질리안": "Zilean",
+  "Zil": "Zilean",
+  "조이": "Zoe",
+  "Zoe": "Zoe",
+  "자이라": "Zyra",
+  "Zyra": "Zyra"
+ },
+ "players": {
+  "역천괴": "Keria",
+  "불사대마왕": "Faker",
+  "대상혁": "Faker",
+  "매라": "MadLife",
+  "인섹": "Insec",
+  "인섹킥": "Insec"
+ },
+ "names": {
+  "Aatrox": {
+   "ko": "아트록스",
+   "en": "Aatrox"
+  },
+  "Ahri": {
+   "ko": "아리",
+   "en": "Ahri"
+  },
+  "Akali": {
+   "ko": "아칼리",
+   "en": "Akali"
+  },
+  "Akshan": {
+   "ko": "아크샨",
+   "en": "Akshan"
+  },
+  "Alistar": {
+   "ko": "알리스타",
+   "en": "Alistar"
+  },
+  "Ambessa": {
+   "ko": "암베사",
+   "en": "Ambessa"
+  },
+  "Amumu": {
+   "ko": "아무무",
+   "en": "Amumu"
+  },
+  "Anivia": {
+   "ko": "애니비아",
+   "en": "Anivia"
+  },
+  "Annie": {
+   "ko": "애니",
+   "en": "Annie"
+  },
+  "Aphelios": {
+   "ko": "아펠리오스",
+   "en": "Aphelios"
+  },
+  "Ashe": {
+   "ko": "애쉬",
+   "en": "Ashe"
+  },
+  "AurelionSol": {
+   "ko": "아우렐리온 솔",
+   "en": "Aurelion Sol"
+  },
+  "Aurora": {
+   "ko": "오로라",
+   "en": "Aurora"
+  },
+  "Azir": {
+   "ko": "아지르",
+   "en": "Azir"
+  },
+  "Bard": {
+   "ko": "바드",
+   "en": "Bard"
+  },
+  "Belveth": {
+   "ko": "벨베스",
+   "en": "Bel'Veth"
+  },
+  "Blitzcrank": {
+   "ko": "블리츠크랭크",
+   "en": "Blitzcrank"
+  },
+  "Brand": {
+   "ko": "브랜드",
+   "en": "Brand"
+  },
+  "Braum": {
+   "ko": "브라움",
+   "en": "Braum"
+  },
+  "Briar": {
+   "ko": "브라이어",
+   "en": "Briar"
+  },
+  "Caitlyn": {
+   "ko": "케이틀린",
+   "en": "Caitlyn"
+  },
+  "Camille": {
+   "ko": "카밀",
+   "en": "Camille"
+  },
+  "Cassiopeia": {
+   "ko": "카시오페아",
+   "en": "Cassiopeia"
+  },
+  "Chogath": {
+   "ko": "초가스",
+   "en": "Cho'Gath"
+  },
+  "Corki": {
+   "ko": "코르키",
+   "en": "Corki"
+  },
+  "Darius": {
+   "ko": "다리우스",
+   "en": "Darius"
+  },
+  "Diana": {
+   "ko": "다이애나",
+   "en": "Diana"
+  },
+  "DrMundo": {
+   "ko": "문도 박사",
+   "en": "Dr. Mundo"
+  },
+  "Draven": {
+   "ko": "드레이븐",
+   "en": "Draven"
+  },
+  "Ekko": {
+   "ko": "에코",
+   "en": "Ekko"
+  },
+  "Elise": {
+   "ko": "엘리스",
+   "en": "Elise"
+  },
+  "Evelynn": {
+   "ko": "이블린",
+   "en": "Evelynn"
+  },
+  "Ezreal": {
+   "ko": "이즈리얼",
+   "en": "Ezreal"
+  },
+  "Fiddlesticks": {
+   "ko": "피들스틱",
+   "en": "Fiddlesticks"
+  },
+  "Fiora": {
+   "ko": "피오라",
+   "en": "Fiora"
+  },
+  "Fizz": {
+   "ko": "피즈",
+   "en": "Fizz"
+  },
+  "Galio": {
+   "ko": "갈리오",
+   "en": "Galio"
+  },
+  "Gangplank": {
+   "ko": "갱플랭크",
+   "en": "Gangplank"
+  },
+  "Garen": {
+   "ko": "가렌",
+   "en": "Garen"
+  },
+  "Gnar": {
+   "ko": "나르",
+   "en": "Gnar"
+  },
+  "Gragas": {
+   "ko": "그라가스",
+   "en": "Gragas"
+  },
+  "Graves": {
+   "ko": "그레이브즈",
+   "en": "Graves"
+  },
+  "Gwen": {
+   "ko": "그웬",
+   "en": "Gwen"
+  },
+  "Hecarim": {
+   "ko": "헤카림",
+   "en": "Hecarim"
+  },
+  "Heimerdinger": {
+   "ko": "하이머딩거",
+   "en": "Heimerdinger"
+  },
+  "Hwei": {
+   "ko": "흐웨이",
+   "en": "Hwei"
+  },
+  "Illaoi": {
+   "ko": "일라오이",
+   "en": "Illaoi"
+  },
+  "Irelia": {
+   "ko": "이렐리아",
+   "en": "Irelia"
+  },
+  "Ivern": {
+   "ko": "아이번",
+   "en": "Ivern"
+  },
+  "Janna": {
+   "ko": "잔나",
+   "en": "Janna"
+  },
+  "JarvanIV": {
+   "ko": "자르반 4세",
+   "en": "Jarvan IV"
+  },
+  "Jax": {
+   "ko": "잭스",
+   "en": "Jax"
+  },
+  "Jayce": {
+   "ko": "제이스",
+   "en": "Jayce"
+  },
+  "Jhin": {
+   "ko": "진",
+   "en": "Jhin"
+  },
+  "Jinx": {
+   "ko": "징크스",
+   "en": "Jinx"
+  },
+  "KSante": {
+   "ko": "크산테",
+   "en": "K'Sante"
+  },
+  "Kaisa": {
+   "ko": "카이사",
+   "en": "Kai'Sa"
+  },
+  "Kalista": {
+   "ko": "칼리스타",
+   "en": "Kalista"
+  },
+  "Karma": {
+   "ko": "카르마",
+   "en": "Karma"
+  },
+  "Karthus": {
+   "ko": "카서스",
+   "en": "Karthus"
+  },
+  "Kassadin": {
+   "ko": "카사딘",
+   "en": "Kassadin"
+  },
+  "Katarina": {
+   "ko": "카타리나",
+   "en": "Katarina"
+  },
+  "Kayle": {
+   "ko": "케일",
+   "en": "Kayle"
+  },
+  "Kayn": {
+   "ko": "케인",
+   "en": "Kayn"
+  },
+  "Kennen": {
+   "ko": "케넨",
+   "en": "Kennen"
+  },
+  "Khazix": {
+   "ko": "카직스",
+   "en": "Kha'Zix"
+  },
+  "Kindred": {
+   "ko": "킨드레드",
+   "en": "Kindred"
+  },
+  "Kled": {
+   "ko": "클레드",
+   "en": "Kled"
+  },
+  "KogMaw": {
+   "ko": "코그모",
+   "en": "Kog'Maw"
+  },
+  "Leblanc": {
+   "ko": "르블랑",
+   "en": "LeBlanc"
+  },
+  "LeeSin": {
+   "ko": "리 신",
+   "en": "Lee Sin"
+  },
+  "Leona": {
+   "ko": "레오나",
+   "en": "Leona"
+  },
+  "Lillia": {
+   "ko": "릴리아",
+   "en": "Lillia"
+  },
+  "Lissandra": {
+   "ko": "리산드라",
+   "en": "Lissandra"
+  },
+  "Locke": {
+   "ko": "로크",
+   "en": "Locke"
+  },
+  "Lucian": {
+   "ko": "루시안",
+   "en": "Lucian"
+  },
+  "Lulu": {
+   "ko": "룰루",
+   "en": "Lulu"
+  },
+  "Lux": {
+   "ko": "럭스",
+   "en": "Lux"
+  },
+  "Malphite": {
+   "ko": "말파이트",
+   "en": "Malphite"
+  },
+  "Malzahar": {
+   "ko": "말자하",
+   "en": "Malzahar"
+  },
+  "Maokai": {
+   "ko": "마오카이",
+   "en": "Maokai"
+  },
+  "MasterYi": {
+   "ko": "마스터 이",
+   "en": "Master Yi"
+  },
+  "Mel": {
+   "ko": "멜",
+   "en": "Mel"
+  },
+  "Milio": {
+   "ko": "밀리오",
+   "en": "Milio"
+  },
+  "MissFortune": {
+   "ko": "미스 포츈",
+   "en": "Miss Fortune"
+  },
+  "MonkeyKing": {
+   "ko": "오공",
+   "en": "Wukong"
+  },
+  "Mordekaiser": {
+   "ko": "모데카이저",
+   "en": "Mordekaiser"
+  },
+  "Morgana": {
+   "ko": "모르가나",
+   "en": "Morgana"
+  },
+  "Naafiri": {
+   "ko": "나피리",
+   "en": "Naafiri"
+  },
+  "Nami": {
+   "ko": "나미",
+   "en": "Nami"
+  },
+  "Nasus": {
+   "ko": "나서스",
+   "en": "Nasus"
+  },
+  "Nautilus": {
+   "ko": "노틸러스",
+   "en": "Nautilus"
+  },
+  "Neeko": {
+   "ko": "니코",
+   "en": "Neeko"
+  },
+  "Nidalee": {
+   "ko": "니달리",
+   "en": "Nidalee"
+  },
+  "Nilah": {
+   "ko": "닐라",
+   "en": "Nilah"
+  },
+  "Nocturne": {
+   "ko": "녹턴",
+   "en": "Nocturne"
+  },
+  "Nunu": {
+   "ko": "누누와 윌럼프",
+   "en": "Nunu & Willump"
+  },
+  "Olaf": {
+   "ko": "올라프",
+   "en": "Olaf"
+  },
+  "Orianna": {
+   "ko": "오리아나",
+   "en": "Orianna"
+  },
+  "Ornn": {
+   "ko": "오른",
+   "en": "Ornn"
+  },
+  "Pantheon": {
+   "ko": "판테온",
+   "en": "Pantheon"
+  },
+  "Poppy": {
+   "ko": "뽀삐",
+   "en": "Poppy"
+  },
+  "Pyke": {
+   "ko": "파이크",
+   "en": "Pyke"
+  },
+  "Qiyana": {
+   "ko": "키아나",
+   "en": "Qiyana"
+  },
+  "Quinn": {
+   "ko": "퀸",
+   "en": "Quinn"
+  },
+  "Rakan": {
+   "ko": "라칸",
+   "en": "Rakan"
+  },
+  "Rammus": {
+   "ko": "람머스",
+   "en": "Rammus"
+  },
+  "RekSai": {
+   "ko": "렉사이",
+   "en": "Rek'Sai"
+  },
+  "Rell": {
+   "ko": "렐",
+   "en": "Rell"
+  },
+  "Renata": {
+   "ko": "레나타 글라스크",
+   "en": "Renata Glasc"
+  },
+  "Renekton": {
+   "ko": "레넥톤",
+   "en": "Renekton"
+  },
+  "Rengar": {
+   "ko": "렝가",
+   "en": "Rengar"
+  },
+  "Riven": {
+   "ko": "리븐",
+   "en": "Riven"
+  },
+  "Rumble": {
+   "ko": "럼블",
+   "en": "Rumble"
+  },
+  "Ryze": {
+   "ko": "라이즈",
+   "en": "Ryze"
+  },
+  "Samira": {
+   "ko": "사미라",
+   "en": "Samira"
+  },
+  "Sejuani": {
+   "ko": "세주아니",
+   "en": "Sejuani"
+  },
+  "Senna": {
+   "ko": "세나",
+   "en": "Senna"
+  },
+  "Seraphine": {
+   "ko": "세라핀",
+   "en": "Seraphine"
+  },
+  "Sett": {
+   "ko": "세트",
+   "en": "Sett"
+  },
+  "Shaco": {
+   "ko": "샤코",
+   "en": "Shaco"
+  },
+  "Shen": {
+   "ko": "쉔",
+   "en": "Shen"
+  },
+  "Shyvana": {
+   "ko": "쉬바나",
+   "en": "Shyvana"
+  },
+  "Singed": {
+   "ko": "신지드",
+   "en": "Singed"
+  },
+  "Sion": {
+   "ko": "사이온",
+   "en": "Sion"
+  },
+  "Sivir": {
+   "ko": "시비르",
+   "en": "Sivir"
+  },
+  "Skarner": {
+   "ko": "스카너",
+   "en": "Skarner"
+  },
+  "Smolder": {
+   "ko": "스몰더",
+   "en": "Smolder"
+  },
+  "Sona": {
+   "ko": "소나",
+   "en": "Sona"
+  },
+  "Soraka": {
+   "ko": "소라카",
+   "en": "Soraka"
+  },
+  "Swain": {
+   "ko": "스웨인",
+   "en": "Swain"
+  },
+  "Sylas": {
+   "ko": "사일러스",
+   "en": "Sylas"
+  },
+  "Syndra": {
+   "ko": "신드라",
+   "en": "Syndra"
+  },
+  "TahmKench": {
+   "ko": "탐 켄치",
+   "en": "Tahm Kench"
+  },
+  "Taliyah": {
+   "ko": "탈리야",
+   "en": "Taliyah"
+  },
+  "Talon": {
+   "ko": "탈론",
+   "en": "Talon"
+  },
+  "Taric": {
+   "ko": "타릭",
+   "en": "Taric"
+  },
+  "Teemo": {
+   "ko": "티모",
+   "en": "Teemo"
+  },
+  "Thresh": {
+   "ko": "쓰레쉬",
+   "en": "Thresh"
+  },
+  "Tristana": {
+   "ko": "트리스타나",
+   "en": "Tristana"
+  },
+  "Trundle": {
+   "ko": "트런들",
+   "en": "Trundle"
+  },
+  "Tryndamere": {
+   "ko": "트린다미어",
+   "en": "Tryndamere"
+  },
+  "TwistedFate": {
+   "ko": "트위스티드 페이트",
+   "en": "Twisted Fate"
+  },
+  "Twitch": {
+   "ko": "트위치",
+   "en": "Twitch"
+  },
+  "Udyr": {
+   "ko": "우디르",
+   "en": "Udyr"
+  },
+  "Urgot": {
+   "ko": "우르곳",
+   "en": "Urgot"
+  },
+  "Varus": {
+   "ko": "바루스",
+   "en": "Varus"
+  },
+  "Vayne": {
+   "ko": "베인",
+   "en": "Vayne"
+  },
+  "Veigar": {
+   "ko": "베이가",
+   "en": "Veigar"
+  },
+  "Velkoz": {
+   "ko": "벨코즈",
+   "en": "Vel'Koz"
+  },
+  "Vex": {
+   "ko": "벡스",
+   "en": "Vex"
+  },
+  "Vi": {
+   "ko": "바이",
+   "en": "Vi"
+  },
+  "Viego": {
+   "ko": "비에고",
+   "en": "Viego"
+  },
+  "Viktor": {
+   "ko": "빅토르",
+   "en": "Viktor"
+  },
+  "Vladimir": {
+   "ko": "블라디미르",
+   "en": "Vladimir"
+  },
+  "Volibear": {
+   "ko": "볼리베어",
+   "en": "Volibear"
+  },
+  "Warwick": {
+   "ko": "워윅",
+   "en": "Warwick"
+  },
+  "Xayah": {
+   "ko": "자야",
+   "en": "Xayah"
+  },
+  "Xerath": {
+   "ko": "제라스",
+   "en": "Xerath"
+  },
+  "XinZhao": {
+   "ko": "신 짜오",
+   "en": "Xin Zhao"
+  },
+  "Yasuo": {
+   "ko": "야스오",
+   "en": "Yasuo"
+  },
+  "Yone": {
+   "ko": "요네",
+   "en": "Yone"
+  },
+  "Yorick": {
+   "ko": "요릭",
+   "en": "Yorick"
+  },
+  "Yunara": {
+   "ko": "유나라",
+   "en": "Yunara"
+  },
+  "Yuumi": {
+   "ko": "유미",
+   "en": "Yuumi"
+  },
+  "Zaahen": {
+   "ko": "자헨",
+   "en": "Zaahen"
+  },
+  "Zac": {
+   "ko": "자크",
+   "en": "Zac"
+  },
+  "Zed": {
+   "ko": "제드",
+   "en": "Zed"
+  },
+  "Zeri": {
+   "ko": "제리",
+   "en": "Zeri"
+  },
+  "Ziggs": {
+   "ko": "직스",
+   "en": "Ziggs"
+  },
+  "Zilean": {
+   "ko": "질리언",
+   "en": "Zilean"
+  },
+  "Zoe": {
+   "ko": "조이",
+   "en": "Zoe"
+  },
+  "Zyra": {
+   "ko": "자이라",
+   "en": "Zyra"
+  }
+ }
+}

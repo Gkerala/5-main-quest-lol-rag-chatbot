@@ -1,0 +1,106 @@
+"""검수한 초안(md 표)에서 별명 사전과 은어 청크를 만든다.
+
+실행: python -I scripts/build_terms.py
+입력: data/aliases_draft.md, data/slang_draft.md (사용자 검수본)
+출력: data/aliases.json  {"champions": {별명: 챔피언ID}, "players": {별명: 선수 닉네임}}
+      data/chunks/term.json  (은어·별명 뜻 청크, 한국어)
+확인 칸에 ✕ 또는 "보류"가 있는 줄은 넣지 않는다.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SLANG_URL = "https://namu.wiki/w/리그%20오브%20레전드/용어/은어"
+MADE_BY_ME = "제작자 정리"
+
+
+def table_rows(md: str):
+    """'| a | b |' 줄을 칸 목록으로. 머리줄과 구분줄은 뺀다."""
+    for line in md.splitlines():
+        if not line.startswith("|") or set(line) <= set("|-: "):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] in ("ID", "포지션", "은어", "별명"):
+            continue
+        yield cells
+
+
+def rejected(check: str) -> bool:
+    return "✕" in check or "보류" in check
+
+
+def split_names(cell: str):
+    return [n.strip() for n in cell.split(",") if n.strip()]
+
+
+def build_aliases():
+    """별명 → 챔피언 ID, 그리고 챔피언 ID → 공식 이름(한·영)."""
+    champions, names = {}, {}
+    for cells in table_rows((DATA / "aliases_draft.md").read_text(encoding="utf-8")):
+        cid, ko, en, ko_alias, en_alias, check = cells[:6]
+        names[cid] = {"ko": ko, "en": en}
+        for name in [ko, en, *split_names(ko_alias), *split_names(en_alias)]:
+            champions[name] = cid
+    return champions, names
+
+
+def build_slang():
+    md = (DATA / "slang_draft.md").read_text(encoding="utf-8")
+    sections = re.split(r"^## ", md, flags=re.M)[1:]
+    chunks, players = [], {}
+    for sec in sections:
+        title = sec.splitlines()[0].split("(")[0].strip()
+        for cells in table_rows(sec):
+            if len(cells) < 4 or rejected(cells[-1]):
+                continue
+            if title.startswith("1."):  # 포지션 | 은어 | 성격 | 뜻 | 확인
+                pos, term, kind, meaning = cells[:4]
+                text, url = f"{term} ({pos}, {kind}): {meaning}", SLANG_URL
+            elif title.startswith("5."):  # 별명 | 선수 | 성격 | 출처 | 확인
+                term, player, kind, source = cells[:4]
+                nick = player.split("(")[1].split(",")[0].strip(" )") if "(" in player else player
+                for alias in split_names(term.split("(")[0]):
+                    players[alias] = nick
+                link = re.search(r"\((https?://[^)]+)\)", source)
+                text = f"{term}: {player}의 별명 ({kind}). {re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', source)}"
+                url = link.group(1) if link else MADE_BY_ME
+            else:  # 은어 | 성격 | 뜻 | 확인
+                term, kind, meaning = cells[:3]
+                text, url = f"{term} ({kind}): {meaning}", SLANG_URL
+            text = text.replace("**", "")
+            if "사용자" in text and url == SLANG_URL:
+                url = MADE_BY_ME
+            chunks.append({
+                "id": f"term-{len(chunks) + 1:03d}-ko",
+                "type": "concept",
+                "lang": "ko",
+                "url": url,
+                "title": "은어·별명",
+                "section": f"{title} > {term}",
+                "text": text,
+                "when": "2026-12",
+                "entities": [],
+            })
+    return chunks, players
+
+
+def main() -> None:
+    champions, names = build_aliases()
+    chunks, players = build_slang()
+    (ROOT / "app" / "public").mkdir(parents=True, exist_ok=True)
+    for target in (DATA / "aliases.json", ROOT / "app" / "public" / "aliases.json"):
+        target.write_text(
+            json.dumps({"champions": champions, "players": players, "names": names}, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+    (DATA / "chunks").mkdir(exist_ok=True)
+    (DATA / "chunks" / "term.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
+    assert champions["똥개"] == "Warwick" and champions["블츠"] == "Blitzcrank"
+    assert "문즈리얼" not in champions, "보류한 별명이 들어갔다"
+    assert players.get("역천괴") == "Keria"
+    print(f"aliases: champions={len(champions)} players={len(players)} / term chunks={len(chunks)}")
+
+
+if __name__ == "__main__":
+    main()

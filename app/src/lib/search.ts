@@ -1,0 +1,204 @@
+// 검색: 별명·오타 처리 → 벡터(코사인) + BM25 하이브리드.
+// 기본은 LMS 방식(벡터 상위 10 + 겹치지 않는 BM25 최대 5, 벡터 1위 < 0.55면 근거 약함). RRF는 비교 실험용.
+// 브라우저와 Node(check-retrieval)에서 같이 쓰도록 DOM에 의존하지 않는다.
+
+export type Chunk = {
+  id: string; type: string; lang: string; url: string; title: string;
+  section: string; text: string; when: string; entities: string[]; vector?: number[];
+};
+export type Aliases = {
+  champions: Record<string, string>;
+  players: Record<string, string>;
+  names: Record<string, { ko: string; en: string }>;
+};
+export type Hit = { chunk: Chunk; score: number; method: "vector" | "bm25" | "rrf" };
+export type Rewrite = { from: string; to: string; kind: "alias" | "typo" | "player" };
+
+export const WEAK_THRESHOLD = 0.55;
+export const VECTOR_TOP = 10;
+export const BM25_EXTRA = 5;
+const RRF_K = 60;
+const MIN_TYPO_SYLLABLES = 3; // 진·멜·렐처럼 짧은 이름은 오타 수정에서 뺀다
+const PARTICLES = ["으로", "에서", "한테", "에게", "이랑", "은", "는", "이", "가", "을", "를", "의", "도", "에", "로", "랑", "와", "과", "만"];
+const STOPWORDS = new Set(["뭐야", "뭐", "알려줘", "알려", "어떻게", "바뀌었어", "됐어", "the", "is", "what", "how", "of", "and", "to", "a", "in"]);
+
+const squash = (s: string) => s.toLowerCase().replace(/[\s'’.]/g, "");
+
+function stripParticle(token: string): string {
+  for (const p of PARTICLES) {
+    if (token.length > p.length + 1 && token.endsWith(p)) return token.slice(0, -p.length);
+  }
+  return token;
+}
+
+// ---------- 별명·오타 ----------
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+const JONG = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
+
+export function toJamo(s: string): string {
+  let out = "";
+  for (const ch of s) {
+    const c = ch.charCodeAt(0) - 0xac00;
+    if (c < 0 || c > 11171) { out += ch; continue; }
+    out += CHO[Math.floor(c / 588)] + JUNG[Math.floor((c % 588) / 28)] + JONG[c % 28].trim();
+  }
+  return out;
+}
+
+export function editDistance(a: string, b: string): number {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+/** 질문 속 별명·선수 별명·오타를 공식 이름으로 바꾼다. 바꾼 내역도 돌려준다. */
+export function rewriteQuery(query: string, aliases: Aliases): { query: string; rewrites: Rewrite[]; entities: string[] } {
+  const isKo = /[가-힣]/.test(query);
+  const alias = new Map(Object.entries(aliases.champions).map(([k, v]) => [squash(k), v]));
+  const players = new Map(Object.entries(aliases.players).map(([k, v]) => [squash(k), v]));
+  const official = Object.entries(aliases.names).flatMap(([id, n]) => [[squash(n.ko), id], [squash(n.en), id]] as const);
+  const rewrites: Rewrite[] = [];
+  const entities = new Set<string>();
+  const nameOf = (id: string) => (isKo ? aliases.names[id].ko : aliases.names[id].en);
+
+  // 띄어쓴 별명("총 든 마이")도 잡도록 두세 단어를 붙여 먼저 본다
+  let text = query;
+  for (const [key, id] of [...alias].sort((a, b) => b[0].length - a[0].length)) {
+    if (key.length < 3) continue;
+    const spaced = [...key].join("\\s*");
+    const re = new RegExp(spaced, "i");
+    const m = text.match(re);
+    if (m && /\s/.test(m[0])) {
+      rewrites.push({ from: m[0], to: nameOf(id), kind: "alias" });
+      entities.add(id);
+      text = text.replace(m[0], nameOf(id));
+    }
+  }
+
+  const tokens = text.split(/(\s+|[?!.,])/);
+  const out = tokens.map((tok) => {
+    if (!tok.trim() || /^[?!.,\s]+$/.test(tok)) return tok;
+    const base = stripParticle(tok);
+    const rest = tok.slice(base.length);
+    const key = squash(base);
+    if (players.has(key)) {
+      rewrites.push({ from: base, to: players.get(key)!, kind: "player" });
+      return `${base}(${players.get(key)})${rest}`;
+    }
+    if (alias.has(key)) {
+      const id = alias.get(key)!;
+      entities.add(id);
+      const to = nameOf(id);
+      if (squash(to) !== key) rewrites.push({ from: base, to, kind: "alias" });
+      return to + rest;
+    }
+    // 오타: 자모 편집 거리. 3음절 이상, 거리 1(5음절 이상은 2)까지만
+    if ([...base].length >= MIN_TYPO_SYLLABLES && /[가-힣a-z]/i.test(base)) {
+      const j = toJamo(key);
+      const limit = [...base].length >= 5 ? 2 : 1;
+      let best: { id: string; d: number } | null = null;
+      for (const [name, id] of official) {
+        if (Math.abs(name.length - key.length) > 2) continue;
+        const d = editDistance(j, toJamo(name));
+        if (d > 0 && d <= limit && (!best || d < best.d)) best = { id, d };
+      }
+      if (best) {
+        entities.add(best.id);
+        rewrites.push({ from: base, to: nameOf(best.id), kind: "typo" });
+        return nameOf(best.id) + rest;
+      }
+    }
+    return tok;
+  });
+  return { query: out.join(""), rewrites, entities: [...entities] };
+}
+
+// ---------- BM25 ----------
+export function tokenize(text: string): string[] {
+  const words = text.toLowerCase().split(/[^0-9a-z가-힣]+/).map(stripParticle)
+    .filter((w) => w.length >= 2 && !STOPWORDS.has(w));
+  const grams: string[] = [];
+  for (const w of words) {
+    grams.push(w);
+    if (/[가-힣]/.test(w) && w.length > 2) for (let i = 0; i < w.length - 1; i++) grams.push(w.slice(i, i + 2));
+  }
+  return grams;
+}
+
+export class Bm25 {
+  private docs: Map<string, number>[] = [];
+  private lens: number[] = [];
+  private df = new Map<string, number>();
+  private avg = 0;
+  private chunks: Chunk[];
+  private k1 = 1.2;
+  private b = 0.75;
+  constructor(chunks: Chunk[]) {
+    this.chunks = chunks;
+    for (const c of chunks) {
+      const tf = new Map<string, number>();
+      const toks = tokenize(`${c.section} ${c.text}`);
+      for (const t of toks) tf.set(t, (tf.get(t) ?? 0) + 1);
+      for (const t of tf.keys()) this.df.set(t, (this.df.get(t) ?? 0) + 1);
+      this.docs.push(tf);
+      this.lens.push(toks.length);
+    }
+    this.avg = this.lens.reduce((a, b) => a + b, 0) / Math.max(1, this.lens.length);
+  }
+  search(query: string, top: number): Hit[] {
+    const q = [...new Set(tokenize(query))];
+    const n = this.docs.length;
+    const scored = this.docs.map((tf, i) => {
+      let s = 0;
+      for (const t of q) {
+        const f = tf.get(t);
+        if (!f) continue;
+        const idf = Math.log(1 + (n - this.df.get(t)! + 0.5) / (this.df.get(t)! + 0.5));
+        s += idf * (f * (this.k1 + 1)) / (f + this.k1 * (1 - this.b + this.b * this.lens[i] / this.avg));
+      }
+      return { chunk: this.chunks[i], score: s, method: "bm25" as const };
+    });
+    return scored.filter((h) => h.score > 0).sort((a, b) => b.score - a.score).slice(0, top);
+  }
+}
+
+// ---------- 벡터 ----------
+export function vectorSearch(chunks: Chunk[], qv: number[], top: number): Hit[] {
+  return chunks
+    .map((c) => ({ chunk: c, score: c.vector ? c.vector.reduce((s, x, i) => s + x * qv[i], 0) : -1, method: "vector" as const }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, top);
+}
+
+/** LMS 방식: 벡터 상위 10 + 겹치지 않는 BM25 최대 5(최고점으로 나눠 0~1). */
+export function hybridLms(chunks: Chunk[], bm25: Bm25, query: string, qv: number[] | null) {
+  const vec = qv ? vectorSearch(chunks, qv, VECTOR_TOP) : [];
+  const seen = new Set(vec.map((h) => h.chunk.id));
+  const extra = bm25.search(query, VECTOR_TOP + BM25_EXTRA).filter((h) => !seen.has(h.chunk.id)).slice(0, qv ? BM25_EXTRA : VECTOR_TOP);
+  const max = extra[0]?.score || 1;
+  const hits: Hit[] = [...vec, ...extra.map((h) => ({ ...h, score: h.score / max }))];
+  const weak = !qv || (vec[0]?.score ?? 0) < WEAK_THRESHOLD;
+  return { hits, weak, topVector: vec[0]?.score ?? null };
+}
+
+/** 비교 실험: Reciprocal Rank Fusion. */
+export function hybridRrf(chunks: Chunk[], bm25: Bm25, query: string, qv: number[] | null, top = 15) {
+  const lists = [qv ? vectorSearch(chunks, qv, 50) : [], bm25.search(query, 50)];
+  const fused = new Map<string, { chunk: Chunk; score: number }>();
+  for (const list of lists) {
+    list.forEach((h, rank) => {
+      const cur = fused.get(h.chunk.id) ?? { chunk: h.chunk, score: 0 };
+      cur.score += 1 / (RRF_K + rank + 1);
+      fused.set(h.chunk.id, cur);
+    });
+  }
+  const hits: Hit[] = [...fused.values()].sort((a, b) => b.score - a.score).slice(0, top).map((h) => ({ ...h, method: "rrf" }));
+  const topVector = lists[0][0]?.score ?? null;
+  return { hits, weak: topVector === null || topVector < WEAK_THRESHOLD, topVector };
+}
