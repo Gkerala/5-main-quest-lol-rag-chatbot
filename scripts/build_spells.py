@@ -1,8 +1,8 @@
-"""소환사 주문·룬·소환사 주문 가속 아이템 청크를 Data Dragon에서 만든다(동료 피드백 F4).
+"""소환사 주문·룬·아이템(소환사의 협곡 전체) 청크를 Data Dragon에서 만든다(동료 피드백 F4).
 
 실행: uv run --no-project --with certifi python -I scripts/build_spells.py
 출력: data/chunks/spell.json  (type: spell / rune / item, ko·en)
-      spell 청크에는 cooldown(초), 가속을 주는 룬·아이템 청크에는 spellHaste와 aliases(은어)를 붙여
+      spell 청크에는 cooldown(초), 가속을 주는 룬·아이템 청크에는 spellHaste·abilityHaste(스킬 가속)와 aliases(은어)를 붙여
       앱이 "우통 들고 쿨감신 가면 점멸 몇 초?" 같은 계산을 코드로 한다(facts.ts findSpellFacts).
 """
 import html
@@ -77,30 +77,88 @@ def runes(lang: str, version: str, loc: str) -> list:
     return out
 
 
-def haste_items(lang: str, version: str, loc: str) -> list:
-    """소환사의 협곡에서 살 수 있고 소환사 주문 가속을 주는 아이템만(나머지 아이템은 YAGNI)."""
+def ability_haste_of(description: str) -> int | None:
+    """<stats> 칸(조건 없이 붙는 능력치)의 스킬 가속만 읽는다. 지속 효과 속 조건부 가속은 세지 않는다."""
+    stats = re.search(r"<stats>(.*?)</stats>", description or "", re.S)
+    if not stats:
+        return None
+    m = re.search(r"스킬 가속\s*<attention>(\d+)</attention>|<attention>(\d+)</attention>\s*Ability Haste", stats.group(1))
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+# 별칭에서 뺄 일반 단어(색·분류 이름 등, Data Dragon colloq에 섞여 있다)
+ALIAS_STOP = {"책", "모자", "창", "포션", "빨간", "노랑", "파랑", "빨강", "토템", "장신구", "와드", "렌즈", "고통", "상처",
+              "고통스러운상처", "물리관통력", "of", "the", "red", "blue", "white", "orange", "gem", "tear"}
+
+
+PROPER_HEADS = {"존야", "라바돈", "루덴", "라일라이", "내셔", "워모그", "란두인", "스테락", "구인수", "요우무", "메자이", "맬모셔스",
+                "리안드리", "루난", "슈렐리아", "콜필드", "지크", "미카엘", "세릴다", "헬리아", "자자크", "아트마", "바미", "쇼진", "스태틱"}
+
+
+def item_aliases(sr: dict, ko: bool) -> dict:
+    """아이템 줄임말: Data Dragon 상점 검색어(colloq)와 "○○의 …" 앞이름.
+    한 아이템만 가리키고, 다른 아이템 이름에 들어 있지 않은 것만 쓴다(도란칼·라위·존야(→팔목 보호대) 같은 혼동 방지)."""
+    norm = lambda s: re.sub(r"\s+", "", s.lower())
+    cand = {}
+    for name, it in sr.items():
+        tokens = [t.strip() for t in it.get("colloq", "").split(";")]
+        tokens = [t for t in tokens if re.search("[가-힣]", t)] if ko else [t for t in tokens if re.fullmatch(r"[a-z]{2,3}", t)]
+        # "○○의 …" 앞이름은 사람·고유 이름일 때만 줄임말로 쓴다. '우주의 추진력'의 '우주'처럼 일반 단어는
+        # 다른 말(우주적 통찰력)에 섞여 가속 계산을 틀리게 하므로 뺀다. 챔피언 이름(베이가)도 뺀다.
+        head = name.split("의 ")[0] if ko and "의 " in name else None
+        head = head if head in PROPER_HEADS else None
+        cand[name] = {norm(t) for t in tokens + ([head] if head else []) if t and norm(t) not in ALIAS_STOP and len(norm(t)) >= 2}
+    # 다른 아이템 이름에 들어 있는 별칭을 먼저 빼고(팔목 보호대의 '존야' → 존야의 모래시계 쪽만 남김), 그다음 겹침을 센다
+    names = {n: norm(n) for n in sr}
+    cand = {n: {a for a in al if a != names[n] and not any(a in other for o, other in names.items() if o != n)} for n, al in cand.items()}
+    count = {}
+    for al in cand.values():
+        for a in al:
+            count[a] = count.get(a, 0) + 1
+    return {n: sorted(a for a in al if count[a] == 1) for n, al in cand.items()}
+
+
+def items(lang: str, version: str, loc: str) -> list:
+    """소환사의 협곡에서 살 수 있는 아이템 전체: 능력치·효과·가격·재료·상위 아이템·줄임말.
+    챔피언 전용(갱플랭크 강화 등)은 빼고, 같은 이름은 하나만 둔다. 가속 값이 있으면 계산용 필드를 붙인다."""
     url = f"{DDRAGON}/cdn/{version}/data/{loc}/item.json"
+    data = get(url)["data"]
+    ko = lang == "ko"
+    sr = {}
+    for iid, it in sorted(data.items(), key=lambda kv: int(kv[0])):
+        if it["maps"].get(SR_MAP) and it.get("gold", {}).get("purchasable") and not it.get("requiredChampion"):
+            sr.setdefault(it["name"], {**it, "_id": iid})
+    aliases = item_aliases(sr, ko)
     out = []
-    for iid, it in get(url)["data"].items():
+    for name, it in sr.items():
+        iid = it["_id"]
         text = clean(it["description"])
-        h = haste_of(text)
-        if h is None or not it["maps"].get(SR_MAP) or not it.get("gold", {}).get("purchasable"):
-            continue
-        out.append(base(lang, version, "item", iid, url, f"{'아이템' if lang == 'ko' else 'Items'} > {it['name']}",
-                        f"{it['name']} ({'아이템' if lang == 'ko' else 'Item'}, {it['gold']['total']} {'골드' if lang == 'ko' else 'gold'}): {text}",
-                        name=it["name"], spellHaste=h, aliases=ALIASES.get(it["name"], [])))
+        h, ah = haste_of(text), ability_haste_of(it["description"])
+        extra = {k: v for k, v in {"spellHaste": h, "abilityHaste": ah}.items() if v is not None}
+        names = lambda ids: ", ".join(dict.fromkeys(data[i]["name"] for i in ids if i in data))
+        tree = (f" 재료: {names(it['from'])}." if it.get("from") else "") + (f" 상위 아이템: {names(it['into'])}." if it.get("into") else "")
+        al = sorted(set(aliases[name]) | set(ALIASES.get(name, [])))
+        nick = (f" 줄임말: {', '.join(al)}." if al else "")
+        if not ko:
+            tree = tree.replace("재료:", "Built from:").replace("상위 아이템:", "Builds into:")
+            nick = nick.replace("줄임말:", "Also called:")
+        out.append(base(lang, version, "item", iid, url, f"{'아이템' if ko else 'Items'} > {name}",
+                        f"{name} ({'아이템' if ko else 'Item'}, {it['gold']['total']} {'골드' if ko else 'gold'}): {text}{tree}{nick}",
+                        name=name, aliases=al, **extra))
     return out
 
 
 def main() -> None:
     version = get(f"{DDRAGON}/api/versions.json")[0]
-    chunks = [c for lang, loc in LANGS.items() for c in spells(lang, version, loc) + runes(lang, version, loc) + haste_items(lang, version, loc)]
+    chunks = [c for lang, loc in LANGS.items() for c in spells(lang, version, loc) + runes(lang, version, loc) + items(lang, version, loc)]
     ids = [c["id"] for c in chunks]
     assert len(ids) == len(set(ids)), "청크 ID가 겹친다"
     by_name = {c["name"]: c for c in chunks}
     assert by_name["점멸"]["cooldown"] == 300, "점멸 재사용 대기시간이 300초가 아니다(패치로 바뀌었으면 확인)"
     assert by_name["우주적 통찰력"].get("spellHaste"), "우주적 통찰력의 소환사 주문 가속을 못 읽었다"
     assert by_name["명석함의 아이오니아 장화"].get("spellHaste"), "아이오니아 장화의 소환사 주문 가속을 못 읽었다"
+    assert by_name["명석함의 아이오니아 장화"].get("abilityHaste"), "아이오니아 장화의 스킬 가속을 못 읽었다"
+    assert by_name["Ionian Boots of Lucidity"].get("abilityHaste") == by_name["명석함의 아이오니아 장화"]["abilityHaste"], "한·영 스킬 가속 값이 다르다"
     (ROOT / "data" / "chunks" / "spell.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"version={version} spell={sum(c['type'] == 'spell' for c in chunks)} rune={sum(c['type'] == 'rune' for c in chunks)} item={sum(c['type'] == 'item' for c in chunks)}")
     for c in chunks:

@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, withAbilityHaste, expandItemAliases, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -29,7 +29,7 @@ const EXAMPLES = [
 ];
 const REASONS = ["정보가 틀려요", "원하는 정보가 없어요", "출처와 답변 내용이 달라요", "너무 길거나 어려워요", "기타"];
 const LOG_KEY = "lol-rag-log";
-const REFUSAL = "자료에서 찾지 못했습니다. 모두롤은 게임·챔피언 소개, 패치 변경점, 챔피언 스킬 수치, 은어·별명, 롤드컵 결승 기록만 답할 수 있어요.";
+const REFUSAL = "자료에서 찾지 못했습니다. 모두롤은 게임·챔피언 소개, 패치 변경점, 챔피언 스킬 수치, 아이템·룬·소환사 주문, 은어·별명, 롤드컵 결승 기록만 답할 수 있어요.";
 const base = import.meta.env.BASE_URL;
 
 function loadCfg(prefix: string, preset: (typeof PRESETS)[number]): ApiConfig {
@@ -85,7 +85,8 @@ export default function App() {
   async function ask(question: string, fromGuide = false) {
     if (!docs || !question.trim()) return;
     const id = Date.now();
-    const rw = rewriteQuery(question, docs.aliases);
+    const rw0 = rewriteQuery(question, docs.aliases);
+    const rw = { ...rw0, query: expandItemAliases(rw0.query, docs.chunks) }; // 아이템 줄임말 → 정식 이름
     // 입문자의 넓은 질문: 챔피언 추천은 설문으로, 운영처럼 넓은 질문은 주제 메뉴로(모델을 부르지 않음)
     const wantsChampion = RECOMMEND.test(question) && /챔|champion/i.test(question);
     if (!fromGuide && !rw.entities.length && (wantsChampion || isBroad(question, slangTerms(docs.chunks)))) {
@@ -94,8 +95,8 @@ export default function App() {
       return;
     }
     const pool = verifiedOnly ? docs.verified : docs;
-    const spellFacts = findSpellFacts(question, pool.chunks);
-    const facts = [...findSkillFacts(question, rw.entities, pool.chunks), ...spellFacts];
+    const facts = [...withAbilityHaste(question, findSkillFacts(question, rw.entities, pool.chunks), pool.chunks), ...findSpellFacts(question, pool.chunks)];
+    const directFacts = facts.filter((f) => f.direct);
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
     let qv: number[] | null = null;
@@ -123,10 +124,10 @@ export default function App() {
       answer = guide;
       update(id, { answer, status: "done", stage: "완료", quote: "none" });
       return;
-    } else if (spellFacts.length) {
-      // 소환사 주문 쿨타임은 코드 계산으로 바로 답한다. 모델에 맡기면 다른 %·초를 지어냈다(동료 피드백 F4, 12-04 배포 확인)
-      // 확정 수치 칸과 본문이 같은 문장으로 두 번 나오지 않게, 주문 수치는 본문에만 패치 기준과 출처 [ID]를 붙여 쓴다
-      answer = spellFacts.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`).join("\n");
+    } else if (directFacts.length) {
+      // 가속을 적용한 쿨타임(소환사 주문·스킬)은 코드 계산으로 바로 답한다. 모델에 맡기면 다른 %·초를 지어냈다(동료 피드백 F4, 12-04 배포 확인)
+      // 확정 수치 칸과 본문이 같은 문장으로 두 번 나오지 않게, 본문에만 패치 기준과 출처 [ID]를 붙여 쓴다
+      answer = directFacts.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`).join("\n");
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
@@ -246,7 +247,7 @@ export default function App() {
         {turns.length === 0 && (
           <section className="hero">
             <h2>무엇이 궁금하세요?</h2>
-            <p>패치 변경점 · 챔피언 스킬 수치 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요.</p>
+            <p>패치 변경점 · 챔피언 스킬 수치 · 아이템·룬·소환사 주문 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요.</p>
             <button className="beginner" onClick={() => openGuide("menu", "처음이에요")} disabled={!docs}>🌱 롤이 처음이에요</button>
             <p className="ask-hint">어떻게 질문해야 할지 모르겠다면?</p>
             <div className="examples">
@@ -276,7 +277,7 @@ export default function App() {
                   모두롤 자료의 가장 최근 패치는 <b>{t.latest.version}</b>입니다 (패치노트 {t.latest.published} 공개).
                 </div>
               )}
-              {t.facts.filter((f) => f.key !== "spell").map((f) => (
+              {t.facts.filter((f) => !f.direct).map((f) => (
                 <div key={f.chunk.id + f.key} className="fact">
                   <div className="fact-head">게임 패치 {gamePatch(f.chunk.when)} 기준 (Data Dragon {f.chunk.when}) · 코드가 확인한 수치</div>
                   {f.text}

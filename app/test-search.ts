@@ -112,3 +112,21 @@ assert.equal(findSpellFacts("점멸 어떻게 써?", chunks).length, 0);
 assert.ok(findSpellFacts("Flash cooldown with Cosmic Insight?", chunks)[0]?.text.includes("≈ 254.24s"));
 assert.ok(findSpellFacts("우통 들면 점멸 쿨 몇 초?", chunks)[0]?.text.includes("약 254.24초")); // 사용자 게임 내 확인 2026-12-04
 console.log("spell facts ok");
+
+// 스킬 가속: 질문의 숫자나 가속 아이템(은어 포함)으로 스킬 쿨타임을 레벨별 계산
+import { withAbilityHaste } from "./src/lib/facts.ts";
+const ah = (q: string) => withAbilityHaste(q, findSkillFacts(q, rewriteQuery(q, aliases).entities, chunks), chunks);
+const [aq] = ah("스킬 가속 30이면 아트록스 Q 쿨타임 몇 초야?");
+assert.ok(aq?.direct && aq.text.includes("10.77/9.23/7.69/6.15/4.62초"), aq?.text);
+assert.ok(ah("쿨감신 신고 아트록스 Q 쿨타임?")[0]?.text.includes("12.73/10.91/9.09/7.27/5.45초"), "쿨감신 = 스킬 가속 10");
+assert.equal(ah("아트록스 Q 쿨타임?")[0]?.direct, undefined); // 가속이 없으면 기존대로 모델이 답한다
+assert.ok(ah("Aatrox Q cooldown with 20 ability haste")[0]?.text.includes("11.67/10/8.33/6.67/5s"));
+console.log("ability haste ok");
+
+// 아이템 줄임말: 낱말로 쓸 때만 정식 이름으로 풀고, 다른 낱말 속에 든 경우(고속도로)는 무시
+import { expandItemAliases, saysAlias } from "./src/lib/facts.ts";
+assert.ok(expandItemAliases("팬댄 효과 뭐야?", chunks).includes("유령 무희"));
+assert.ok(expandItemAliases("블클은 몇 골드?", chunks).includes("칠흑의 양날 도끼"));
+assert.ok(!expandItemAliases("고속도로가 뭐야?", chunks).includes("고속 연사포"));
+assert.ok(saysAlias("존야를 언제 사?", "존야") && !saysAlias("우주적 통찰력", "우주"));
+console.log("item alias ok");

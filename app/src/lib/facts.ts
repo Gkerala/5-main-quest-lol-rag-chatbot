@@ -2,7 +2,8 @@
 // "워윅 Q 쿨타임?"처럼 챔피언 + 스킬 키가 있으면 Data Dragon 스킬 청크를 그대로 꺼내 화면과 프롬프트에 넣는다.
 import type { Chunk } from "./search";
 
-export type SkillFact = { chunk: Chunk; key: string; text: string };
+// direct: 모델을 거치지 않고 이 문장으로 바로 답한다(가속 계산처럼 모델이 숫자를 지어내기 쉬운 경우)
+export type SkillFact = { chunk: Chunk; key: string; text: string; direct?: boolean };
 
 /** 합쳐진 청크에서 해당 스킬 부분만 잘라 낸다("워윅 Q - …" ~ 다음 "워윅 X - " 앞). */
 function segment(text: string, name: string, mark: string): string {
@@ -48,7 +49,7 @@ export function findSpellFacts(question: string, chunks: Chunk[]): SkillFact[] {
   if (!SPELL_NUMERIC.test(question)) return [];
   const ko = /[가-힣]/.test(question);
   const q = question.toLowerCase();
-  const named = (c: Chunk) => [c.name, ...(c.aliases ?? [])].some((n) => n && q.includes(n.toLowerCase()));
+  const named = (c: Chunk) => (!!c.name && q.includes(c.name.toLowerCase())) || (c.aliases ?? []).some((a) => saysAlias(question, a));
   const mine = chunks.filter((c) => c.lang === (ko ? "ko" : "en"));
   const sources = mine.filter((c) => c.spellHaste && named(c));
   const haste = sources.reduce((s, c) => s + c.spellHaste!, 0);
@@ -59,8 +60,52 @@ export function findSpellFacts(question: string, chunks: Chunk[]): SkillFact[] {
     const text = ko
       ? `${chunk.name} 기본 재사용 대기시간 ${base}초.` + (haste ? ` 소환사 주문 가속 ${haste}(${parts})를 적용하면 ${base} × 100 ÷ (100 + ${haste}) = 약 ${real}초.` : "")
       : `${chunk.name} base cooldown ${base}s.` + (haste ? ` With ${haste} Summoner Spell Haste (${parts}): ${base} × 100 / (100 + ${haste}) ≈ ${real}s.` : "");
-    return { chunk, key: "spell", text };
+    return { chunk, key: "spell", text, direct: true };
   });
+}
+
+// 스킬 가속: "스킬 가속 30이면 아트록스 Q 쿨타임?", "쿨감신 신고 아트록스 Q 쿨?"처럼 가속 값이나 가속 아이템(은어 포함)이
+// 질문에 있으면 스킬 쿨타임을 레벨별로 코드가 계산한다. 공식은 소환사 주문과 같다(기본 × 100 ÷ (100 + 가속 합)).
+// ponytail: 아이템 <stats>의 고정 스킬 가속과 질문에 적은 숫자만 센다. 궁극기 가속·룬(깨달음 등)의 조건부 가속은 빠진다.
+const HASTE_NUMBER = /(?:스킬\s*)?가속\s*(\d+)|(\d+)\s*(?:스킬\s*)?가속|(?:ability\s*)?haste\s*(\d+)|(\d+)\s*(?:ability\s*)?haste/i;
+const SPELL_TALK = /소환사|주문|스펠|summoner/i;
+const COOLDOWNS = /(?:재사용 대기시간|Cooldown):\s*([\d.]+(?:\/[\d.]+)*)\s*(?:초|s)/;
+const round2 = (x: number) => Math.round(x * 100) / 100;
+export function withAbilityHaste(question: string, facts: SkillFact[], chunks: Chunk[]): SkillFact[] {
+  const ko = /[가-힣]/.test(question);
+  const q = question.toLowerCase();
+  const named = (c: Chunk) => (!!c.name && q.includes(c.name.toLowerCase())) || (c.aliases ?? []).some((a) => saysAlias(question, a));
+  const items = chunks.filter((c) => c.lang === (ko ? "ko" : "en") && c.abilityHaste && named(c));
+  const m = SPELL_TALK.test(question) ? null : question.match(HASTE_NUMBER);
+  const typed = m ? Number(m.slice(1).find(Boolean)) : 0;
+  const haste = typed + items.reduce((s, c) => s + c.abilityHaste!, 0);
+  if (!haste) return facts;
+  const parts = [...(typed ? [`${ko ? "직접 입력" : "given"} ${typed}`] : []), ...items.map((c) => `${c.name} ${c.abilityHaste}`)].join(" + ");
+  return facts.map((f) => {
+    const cds = f.text.match(COOLDOWNS)?.[1].split("/").map(Number);
+    if (!cds) return f;
+    const real = cds.map((cd) => round2((cd * 100) / (100 + haste))).join("/");
+    const title = f.text.split(".")[0];
+    const text = ko
+      ? `${title} 재사용 대기시간 ${cds.join("/")}초. 스킬 가속 ${haste}(${parts})를 적용하면 ${real}초 (기본 × 100 ÷ (100 + ${haste})).`
+      : `${title} cooldown ${cds.join("/")}s. With ${haste} Ability Haste (${parts}): ${real}s (base × 100 / (100 + ${haste})).`;
+    return { ...f, text, direct: true };
+  });
+}
+
+// 줄임말이 질문에 "단어로" 있는지: 띄어쓰기로 나눈 낱말이 줄임말 그대로이거나 뒤에 조사만 붙은 경우.
+// '고속도로'의 '고속'(고속 연사포)처럼 다른 낱말 속에 든 경우는 줄임말로 보지 않는다.
+const PARTICLE = /^(은|는|이|가|을|를|의|도|만|랑|이랑|과|와|로|으로|에|에서|하고|면|이면|이랑|까지|부터)?$/;
+export function saysAlias(question: string, alias: string): boolean {
+  const a = alias.toLowerCase();
+  return question.toLowerCase().split(/[\s,.?!·/()]+/).some((w) => w.startsWith(a) && PARTICLE.test(w.slice(a.length)));
+}
+
+/** 질문 속 아이템 줄임말(팬댄, 블클 …)을 정식 이름으로 풀어 검색어에 붙인다. 임베딩은 줄임말의 뜻을 모르기 때문. */
+export function expandItemAliases(question: string, chunks: Chunk[]): string {
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  const names = chunks.filter((c) => c.type === "item" && c.lang === lang && c.aliases?.some((a) => saysAlias(question, a))).map((c) => c.name!);
+  return names.length ? `${question} (${[...new Set(names)].join(", ")})` : question;
 }
 
 // 답하지 않는 주제(PRD 약한 근거 규칙 4): 검색 점수와 상관없이 코드가 거절한다.
