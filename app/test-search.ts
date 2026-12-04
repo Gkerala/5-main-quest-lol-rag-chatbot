@@ -143,3 +143,11 @@ console.log("server url ok");
 assert.equal(rewriteQuery("디나이가 뭐야?", aliases, slangTerms(chunks)).rewrites.length, 0);
 assert.ok(rewriteQuery("아트록수 패치", aliases, slangTerms(chunks)).rewrites.some((w) => w.kind === "typo")); // 진짜 오타는 그대로 고친다
 console.log("known words ok");
+
+// 별명 주장 확인: 사전에 있는 주장(황족)은 확인, 없는 주장(국밥)은 확인 안 됨
+import { checkClaim } from "./src/lib/facts.ts";
+assert.ok(checkClaim("미드를 롤 유저들이 황족이라 부른데. 그래서 미드의 별명이 황족인거 아니야?", chunks)?.chunk?.id.includes("황족"));
+const gukbap = checkClaim("미드를 롤 유저들이 국밥이라 부른데. 그래서 미드의 별명이 국밥인거 아니야?", chunks);
+assert.equal(gukbap?.name, "국밥"); assert.equal(gukbap?.chunk, null);
+assert.equal(checkClaim("미드의 별명이 뭐야?", chunks), null); // 주장이 아니라 질문
+console.log("claim ok");

@@ -68,7 +68,9 @@ def build_slang():
                 continue
             if title.startswith("1."):  # 포지션 | 은어 | 성격 | 뜻 | 확인
                 pos, term, kind, meaning = cells[:4]
-                text, url = f"{term} ({pos}, {kind}): {meaning}", SLANG_URL
+                # "별명이 맞아?"를 근거로 확인할 수 있게 포지션을 부르는 말임을 적는다(황족 = 미드의 별명)
+                who = "여러 포지션" if pos == "범용" else f"{pos} 포지션"
+                text, url = f"{term} ({who}을 부르는 별명·은어, {kind}): {meaning}", SLANG_URL
             elif title.startswith("5."):  # 별명 | 선수 | 성격 | 출처 | 확인
                 term, player, kind, source = cells[:4]
                 nick = player.split("(")[1].split(",")[0].strip(" )") if "(" in player else player

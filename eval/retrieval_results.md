@@ -7,11 +7,11 @@
 | BM25만 | 켬 | 0.50 | 0.79 | 0.92 | 1.00 | 0.672 |
 | BM25만 | 끔 | 0.38 | 0.63 | 0.75 | 0.75 | 0.513 |
 | 임베딩만 | 켬 | 0.83 | 0.92 | 1.00 | 1.00 | 0.894 |
-| 임베딩만 | 끔 | 0.71 | 0.83 | 0.88 | 0.88 | 0.781 |
+| 임베딩만 | 끔 | 0.75 | 0.83 | 0.88 | 0.88 | 0.802 |
 | LMS 하이브리드 | 켬 | 0.83 | 0.92 | 1.00 | 1.00 | 0.894 |
-| LMS 하이브리드 | 끔 | 0.71 | 0.83 | 0.88 | 0.88 | 0.785 |
-| RRF | 켬 | 0.75 | 0.96 | 1.00 | 1.00 | 0.842 |
-| RRF | 끔 | 0.58 | 0.83 | 0.88 | 0.92 | 0.703 |
+| LMS 하이브리드 | 끔 | 0.75 | 0.83 | 0.88 | 0.88 | 0.806 |
+| RRF | 켬 | 0.75 | 0.96 | 1.00 | 1.00 | 0.835 |
+| RRF | 끔 | 0.63 | 0.83 | 0.88 | 0.92 | 0.717 |
 
 ## 질문 종류별 (LMS 하이브리드)
 
@@ -45,7 +45,7 @@
 | Who is Ahri? | 챔피언 소개(영어) | 1 | champion-16.23.1-ahri-en, guide-official-ahri-en, skill-16.23.1-ahri-p-en |
 | Blitzcrank Q cooldown? | 스킬(영어) | 1 | skill-16.23.1-blitzcrank-p-en, skill-16.23.1-blitzcrank-w-en, skill-16.23.1-blitzcrank-r-en |
 | 국밥챔이 뭐야? | 은어 | 1 | term-국밥챔-ko, term-칼챔-ko, term-날먹챔-딸깍챔-ko |
-| 탑신병자 뜻 알려줘 | 은어 | 1 | term-탑신병자-ko, guide-official-top-lane-en, term-망나니-ko |
+| 탑신병자 뜻 알려줘 | 은어 | 1 | term-탑신병자-ko, term-망나니-ko, guide-official-top-lane-en |
 | 억까가 무슨 뜻이야? | 은어 | 1 | term-억까-ko, term-○○싸개-ko, term-벽꿍-ko |
 | 인섹킥이 뭐야? | 은어 | 1 | term-인섹-인섹킥-ko, term-배달-ko, term-벽꿍-ko |
 | 2023 롤드컵 우승팀은? | 롤드컵 | 1 | esports-worlds2023-final-ko, esports-worlds2013-final-ko, esports-worlds2025-final-ko |
@@ -56,4 +56,4 @@
 | 와드는 왜 설치해? | 기초 | 1 | guide-basic-시야와-와드-ko, item-2055-ko, rune-deepward-ko |
 | 포탑은 무슨 역할이야? | 기초(공식) | 1 | guide-official-포탑-ko, patch-26.23-무작위-총력전-아수라장-체계-ko-1, term-통행료-ko |
 | 롤이 뭐야? | 게임 소개 | 2 | guide-official-리그-오브-레전드란-ko, overview-lol-ko-1, overview-lol-ko-3 |
-| 정글러는 뭘 해? | 기초(공식) | 1 | guide-official-정글-ko, term-땅굴-ko, guide-official-jungle-en |
+| 정글러는 뭘 해? | 기초(공식) | 1 | guide-official-정글-ko, term-땅굴-ko, term-rpg-ko |

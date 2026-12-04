@@ -108,6 +108,26 @@ export function expandItemAliases(question: string, chunks: Chunk[]): string {
   return names.length ? `${question} (${[...new Set(names)].join(", ")})` : question;
 }
 
+// 별명 주장 확인: "미드를 황족이라 부른대", "미드의 별명이 황족인 거 아니야?" 같은 주장은 모델이 맞장구치기 쉬워서
+// 코드가 은어 사전과 맞춰 본다. 이름이 정확히 Y인 은어 항목이 있고 그 글에 X가 나오면 확인된 것으로 본다.
+// ponytail: 한국어 두 가지 말투만 잡는다. 다른 말투의 주장은 프롬프트 규칙에 맡긴다.
+const CLAIMS = [
+  /([가-힣A-Za-z]+?)(?:을|를)\s.*?([가-힣A-Za-z]+?)(?:이)?라(?:고)?\s*(?:부른|불러|해)/,
+  /([가-힣A-Za-z]+?)의\s*(?:별명|은어)(?:은|는|이|가)?\s*([가-힣A-Za-z]+?)(?:인|이|라)/,
+];
+export type Claim = { subject: string; name: string; chunk: Chunk | null };
+export function checkClaim(question: string, chunks: Chunk[]): Claim | null {
+  for (const re of CLAIMS) {
+    const m = question.match(re);
+    if (!m) continue;
+    const [, subject, name] = m;
+    const chunk = chunks.find((c) => c.type === "concept" && c.text.split(/\s\(|:/)[0].split(/\s*[/,]\s*/).some((t) => t.trim() === name)
+      && c.text.includes(subject)) ?? null;
+    return { subject, name, chunk };
+  }
+  return null;
+}
+
 // 답하지 않는 주제(PRD 약한 근거 규칙 4): 검색 점수와 상관없이 코드가 거절한다.
 const BLOCKED: [RegExp, string][] = [
   [/핵(?!심)|치트|cheat|hack|매크로|스크립트|script/i, "불법 프로그램(핵·스크립트)"],

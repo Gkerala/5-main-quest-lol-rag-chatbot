@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, withAbilityHaste, expandItemAliases, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -20,7 +20,7 @@ type Turn = {
 type Conn = { ok: boolean; message: string };
 
 const EXAMPLES = [
-  { tag: "기본", q: "🌱 롤이 처음이에요", guide: true }, // 누르면 입문 주제 메뉴
+  { tag: "기본", q: "롤이 처음이에요", guide: true }, // 누르면 입문 주제 메뉴
   { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "챔피언", q: "다리우스가 누구야?" },
   { tag: "스킬 수치", q: "아트록스 Q 쿨타임 뭐야?" },
@@ -119,12 +119,17 @@ export default function App() {
     // 용어 질문("디나이가 뭐야?")은 그 용어가 들어 있는 근거만 넘긴다. 글자가 비슷한 다른 청크(다이애나 소개)가 섞이지 않게
     const picked = selectForPrompt(question, hits, undefined, rw.entities);
     const onTerm = term ? picked.filter((h) => mentions(h.chunk, term)) : [];
-    const used = onTerm.length ? onTerm : picked;
+    // 별명 주장("미드를 황족이라 부른대")은 코드가 은어 사전과 맞춰 본다. 확인되면 그 근거만, 아니면 아래에서 코드가 답한다
+    const claim = checkClaim(question, pool.chunks);
+    const used = claim?.chunk ? [{ chunk: claim.chunk, score: 1, method: "bm25" as const }] : onTerm.length ? onTerm : picked;
     const changes = latest ? latestPatchChanges(pool.chunks, latest.version, /[가-힣]/.test(question) ? "ko" : "en") : null;
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
-    const missingTerm = term && !rw.entities.length && !rw.rewrites.length && !pool.chunks.some((c) => mentions(c, term)) ? term : null;
+    // 구절("미드의 별명")은 구절 그대로 없어도 낱말(미드, 별명)이 모두 자료에 있으면 없는 용어로 보지 않는다
+    const known = (t: string) => pool.chunks.some((c) => mentions(c, t))
+      || (/\s/.test(t) && t.split(/\s+/).map((w) => w.replace(/(의|은|는|이|가|을|를|도|와|과)$/, "")).every((w) => !w || pool.chunks.some((c) => mentions(c, w))));
+    const missingTerm = term && !rw.entities.length && !rw.rewrites.length && !known(term) ? term : null;
     const guide = roleplayGuide(question, rw.entities[0] ? docs.aliases.names[rw.entities[0]][/[가-힣]/.test(question) ? "ko" : "en"] : null);
     if (guide) {
       answer = guide;
@@ -137,6 +142,9 @@ export default function App() {
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
+      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+    } else if (claim && !claim.chunk) {
+      answer = `'${claim.name}'이(가) ${claim.subject}의 별명이라는 내용은 모두롤 자료에서 확인되지 않아요. 모두롤 은어 사전에 있는 말만 확인해 드릴 수 있어요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (missingTerm) {
       // 용어 질문인데 그 용어가 자료에 없으면 다른 용어 뜻을 빌려 쓰지 않게 코드가 답한다
