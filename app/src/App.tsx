@@ -52,7 +52,7 @@ export default function App() {
   // 근거가 약하면 모델을 부르지 않고 코드가 거절한다(작은 모델이 지어내는 것을 막는다). 실험 때 끌 수 있다.
   const [strict, setStrict] = useState(() => localStorage.getItem("strict") !== "off");
   // 켜짐: 출처 링크가 있는 자료(공식·위키)로만 답한다. 꺼짐: 제작자 정리(근거 미확인 용례 등)도 함께 쓴다.
-  const [verifiedOnly, setVerifiedOnly] = useState(() => localStorage.getItem("verifiedOnly") !== "off");
+  const [verifiedOnly, setVerifiedOnly] = useState(() => localStorage.getItem("verifiedOnly") === "on"); // 기본은 제작자 정리 포함(권장, 사용자 결정 2026-12-04)
   const [docs, setDocs] = useState<{ chunks: Chunk[]; bm25: Bm25; verified: { chunks: Chunk[]; bm25: Bm25 }; aliases: Aliases; profiles: Profile[]; changed: string[] } | null>(null);
   const [loadError, setLoadError] = useState("");
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -259,7 +259,7 @@ export default function App() {
           <label className="toggle" title="켜면 공식 자료·위키처럼 출처 링크가 있는 자료로만 답해요. 끄면 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요.">
             <input type="checkbox" checked={verifiedOnly}
               onChange={(e) => { setVerifiedOnly(e.target.checked); localStorage.setItem("verifiedOnly", e.target.checked ? "on" : "off"); }} />
-            출처와 근거가 확실한 자료만 답하기
+            출처와 근거가 확실한 자료만 답하기 (끄기 권장: 디나이·스펠 같은 은어 설명은 제작자 정리에 있어요)
             <span className="hint">({verifiedOnly
               ? <>제작자 정리는 <b className="state-off">빼고</b> 답해요</>
               : <>제작자 정리도 <b className="state-on">함께</b> 답해요</>})</span>
