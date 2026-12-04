@@ -163,7 +163,31 @@ export function gamePatch(ddVersion: string): string {
   const [major, minor] = ddVersion.split(".");
   return `${Number(major) + 10}.${minor}`;
 }
-export const factLine = (f: SkillFact) => `[${f.chunk.id}] (게임 패치 ${gamePatch(f.chunk.when)} 기준) ${f.text}`;
+export const factLine = (f: SkillFact) => f.key === "patch"
+  ? `[${f.chunk.id}] ${f.text}` // 패치 줄은 이미 [26.23] 같은 패치 번호로 시작한다
+  : `[${f.chunk.id}] (게임 패치 ${gamePatch(f.chunk.when)} 기준) ${f.text}`;
+
+// 패치 변경 수치(Q4): "이번 패치에서 애니 뭐 바뀌었어?"에 모델이 수치를 다시 풀어 쓰다 틀렸다(주문력 계수가 바뀌었다고 지어냄).
+// 챔피언 + 패치 질문이면 그 패치의 "전 ⇒ 후" 원문 줄을 코드가 꺼내 확정 정보로 넣는다.
+const PATCH_ASK = /패치|바뀌|변경|상향|하향|버프|너프|patch|chang|buff|nerf/i;
+export function findPatchFacts(question: string, entities: string[], chunks: Chunk[], latestVersion?: string): SkillFact[] {
+  if (!entities.length || !PATCH_ASK.test(question)) return [];
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  const version = question.match(/\b(\d{2}\.\d{1,2})\b/)?.[1] ?? latestVersion;
+  if (!version) return [];
+  const seen = new Set<string>();
+  const facts: SkillFact[] = [];
+  for (const chunk of chunks) {
+    if (chunk.type !== "patch" || chunk.lang !== lang || chunk.when !== version || !chunk.entities.some((e) => entities.includes(e))) continue;
+    for (const seg of chunk.text.split(/(?=\[\d+\.\d+\]\s)/)) {
+      const text = seg.trim();
+      if (!text.includes("⇒") || seen.has(text)) continue;
+      seen.add(text);
+      facts.push({ chunk, key: "patch", text });
+    }
+  }
+  return facts;
+}
 
 // "○○이 뭐야?", "○○ 뜻" 같은 용어 질문에서 용어를 뽑는다. 자료에 그 용어가 없으면 다른 용어의 뜻을 빌려 쓰지 않도록 코드가 막는다.
 const DEFINE = /^\s*['"]?(.{1,15}?)['"]?\s*(?:이|가|은|는|란|이란)?\s*(?:뭐야|뭐예요|뭐에요|뭔가요|뭐임|무슨\s*뜻|뜻이?\s*뭐|뜻\s*알려|무엇인가요|what\s+is|what's)/i;

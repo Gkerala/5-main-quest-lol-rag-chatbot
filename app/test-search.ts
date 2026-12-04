@@ -158,3 +158,11 @@ assert.deepEqual(q9.players, ["Faker"]); assert.equal(q9.entities.length, 0);
 assert.ok(chunks.find((c) => c.id === "champion-16.23.1-pyke-ko")!.entities.length > 0, "파이크 소개는 챔피언 자료");
 assert.deepEqual(rewriteQuery("Faker 우승 몇 번?", aliases).players, ["Faker"]);
 console.log("player ok");
+
+// Q4: 챔피언 패치 질문이면 "전 ⇒ 후" 원문 줄을 확정 정보로 꺼낸다
+import { findPatchFacts } from "./src/lib/facts.ts";
+const annie = findPatchFacts("이번 패치에서 애니 뭐 바뀌었어?", ["Annie"], chunks, "26.23");
+assert.ok(annie.length && annie.every((f) => f.text.includes("⇒")), JSON.stringify(annie.map((f) => f.text.slice(0, 40))));
+assert.ok(annie.some((f) => f.text.includes("1,150~3,500") && f.text.includes("1,275~4,000")));
+assert.equal(findPatchFacts("애니 Q 쿨타임?", ["Annie"], chunks, "26.23").length, 0); // 패치 질문이 아니면 없음
+console.log("patch facts ok", annie.length);

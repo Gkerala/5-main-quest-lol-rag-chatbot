@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, findPatchFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -98,7 +98,8 @@ export default function App() {
       return;
     }
     const pool = verifiedOnly ? docs.verified : docs;
-    const facts = [...withAbilityHaste(question, findSkillFacts(question, rw.entities, pool.chunks), pool.chunks), ...findSpellFacts(question, pool.chunks)];
+    const facts = [...withAbilityHaste(question, findSkillFacts(question, rw.entities, pool.chunks), pool.chunks), ...findSpellFacts(question, pool.chunks),
+      ...findPatchFacts(question, rw.entities, pool.chunks, latestPatch(pool.chunks)?.version)];
     const directFacts = facts.filter((f) => f.direct);
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
@@ -123,7 +124,10 @@ export default function App() {
     const onTerm = term ? picked.filter((h) => mentions(h.chunk, term)) : [];
     // 별명 주장("미드를 황족이라 부른대")은 코드가 은어 사전과 맞춰 본다. 확인되면 그 근거만, 아니면 아래에서 코드가 답한다
     const claim = checkClaim(question, pool.chunks);
-    const used = claim?.chunk ? [{ chunk: claim.chunk, score: 1, method: "bm25" as const }] : onTerm.length ? onTerm : picked;
+    // 패치 변경 질문(확정 정보에 패치 "전 ⇒ 후" 줄이 있음)은 패치 자료만 근거로 쓴다. 스킬 설명이 섞이면 원래 있던 스킬을 "새로 생겼다"고 하거나 출처를 잘못 붙였다(Q4)
+    const patchAsked = facts.some((f) => f.key === "patch");
+    const base = claim?.chunk ? [{ chunk: claim.chunk, score: 1, method: "bm25" as const }] : onTerm.length ? onTerm : picked;
+    const used = patchAsked ? base.filter((h) => h.chunk.type === "patch") : base;
     const changes = latest ? latestPatchChanges(pool.chunks, latest.version, /[가-힣]/.test(question) ? "ko" : "en") : null;
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
@@ -292,7 +296,7 @@ export default function App() {
               )}
               {t.facts.filter((f) => !f.direct).map((f) => (
                 <div key={f.chunk.id + f.key} className="fact">
-                  <div className="fact-head">게임 패치 {gamePatch(f.chunk.when)} 기준 (Data Dragon {f.chunk.when}) · 코드가 확인한 수치</div>
+                  <div className="fact-head">{f.key === "patch" ? `${f.chunk.when} 패치노트 원문 · 코드가 옮긴 변경 수치` : `게임 패치 ${gamePatch(f.chunk.when)} 기준 (Data Dragon ${f.chunk.when}) · 코드가 확인한 수치`}</div>
                   {f.text}
                 </div>
               ))}
