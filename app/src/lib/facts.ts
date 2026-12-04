@@ -169,10 +169,19 @@ export function blockedTopic(question: string): string | null {
 // 질문에 그 단어가 있으면(뜻을 묻는 경우) 그대로 두고, 아니면 "(비하 표현)"으로 바꾼다. 순화어(탑신봉자)도 쓰지 않는다(사용자 결정 2026-12-04).
 // "도구"는 그웬 소개·패치 문장에서 일반어로도 쓰여, 비하 뜻 청크(term-도구-ko)가 프롬프트에 들어간 답변에서만 바꾼다.
 // 망나니는 챔피언 소개에도 나와서, 오픈·꼴픽 같은 행동 은어는 일상어와 겹쳐서 뺐다.
-const SLURS = /탑신병자|탑신봉자|개?백정|[가-힣]*싸개|혹덩어리|[가-힣]*충챔/g;
+// 조지다(조지는·조지러·조졌다)는 사용자 결정으로 비하 표현에 넣는다(12-04)
+const SLURS = /탑신병자|탑신봉자|개?백정|[가-힣]*싸개|혹덩어리|[가-힣]*충챔|조지(?:다|는|러|자|고|기)|조졌/g;
+// 맞는지 묻지 않은 질문에 붙은 "네, 맞아요."는 지운다. 주장 확인 규칙이 아무 질문에나 새어 나왔다(12-04 배포 점검 "서폿 조지는 애")
+const YES_ASKED = /맞아|맞지|맞나|아니야|아냐|아닌가|이라던데|라던데|래\?|대\?|사실이야|진짜야|정말이야|right\?|true\?/i;
+export function dropFalseYes(answer: string, question: string): string {
+  return YES_ASKED.test(question) ? answer : answer.replace(/^네,?\s*맞아요\.?\s*/, "");
+}
+
 export function maskSlurs(answer: string, question: string, promptIds: string[] = []): string {
-  const re = promptIds.includes("term-도구-ko") ? new RegExp(`${SLURS.source}|도구`, "g") : SLURS;
-  return answer.replace(re, (w) => (question.includes(w) ? w : "(비하 표현)"));
+  // 출처 ID(term-탑신병자-ko 등)는 먼저 맞춰 그대로 둔다. 가리면 출처 칩이 깨진다(12-04 배포 점검)
+  const words = promptIds.includes("term-도구-ko") ? `${SLURS.source}|도구` : SLURS.source;
+  const re = new RegExp(`[a-z]+-[^\\s\\][,]*-(?:ko|en)(?:-\\d+)?|${words}`, "g");
+  return answer.replace(re, (w) => (/^[a-z]+-/.test(w) || question.includes(w) ? w : "(비하 표현)"));
 }
 
 // 역할극·말투 흉내 요청: 근거로 답할 사실이 없어 정중히 안내한다(사용자 결정 2026-12-03, 선택지 a).
@@ -196,6 +205,19 @@ export const factLine = (f: SkillFact) => f.key === "patch"
 // 패치 변경 수치(Q4): "이번 패치에서 애니 뭐 바뀌었어?"에 모델이 수치를 다시 풀어 쓰다 틀렸다(주문력 계수가 바뀌었다고 지어냄).
 // 챔피언 + 패치 질문이면 그 패치의 "전 ⇒ 후" 원문 줄을 코드가 꺼내 확정 정보로 넣는다.
 const PATCH_ASK = /패치|바뀌|변경|상향|하향|버프|너프|patch|chang|buff|nerf/i;
+/** 질문한 패치(26.23)에 그 챔피언 변경이 없으면, 코드가 "없음 + 가장 가까운 변경 패치"로 답한다.
+ *  모델은 다른 패치(26.22) 변경을 26.23 일로 옮겨 말했다(12-04 배포 점검 "26.23 패치에서 야스오 상향됐어?"). */
+export function patchMiss(question: string, entities: string[], chunks: Chunk[]): { version: string; nearest: Chunk | null } | null {
+  const version = question.match(/\b(\d{2}\.\d{1,2})\b/)?.[1];
+  if (!version || entities.length !== 1 || !PATCH_ASK.test(question)) return null;
+  const lang = /[가-힣]/.test(question) ? "ko" : "en";
+  const mine = chunks.filter((c) => c.type === "patch" && c.lang === lang && c.entities.includes(entities[0]));
+  if (mine.some((c) => c.when === version)) return null;
+  const n = (v: string) => Number(v.split(".")[1]);
+  const nearest = mine.filter((c) => n(c.when) < n(version)).sort((a, b) => n(b.when) - n(a.when))[0] ?? null;
+  return { version, nearest };
+}
+
 export function findPatchFacts(question: string, entities: string[], chunks: Chunk[], latestVersion?: string): SkillFact[] {
   if (!entities.length || !PATCH_ASK.test(question)) return [];
   const lang = /[가-힣]/.test(question) ? "ko" : "en";

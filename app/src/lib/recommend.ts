@@ -58,6 +58,12 @@ export function slangTerms(chunks: { type: string; text: string }[]): string[] {
     .map((t) => t.trim()).filter((t) => t.length >= 2 && !t.includes("○"));
 }
 
+/** 은어 항목 머리말의 줄기: "○○ 조지다 (조지는…) (중립): …" → "조지". 두 글자 미만이면 null(매칭하지 않음). */
+export function slangStem(text: string): string | null {
+  const stem = text.split(/\s\(|:/)[0].replace(/○/g, "").trim().replace(/다$/, "");
+  return stem.length >= 2 ? stem : null;
+}
+
 export const TOPICS = [
   { label: "운영의 기본 흐름", q: "운영의 기본 흐름 알려줘" },
   { label: "CS·라인전", q: "CS(미니언 막타)가 뭐야?" },

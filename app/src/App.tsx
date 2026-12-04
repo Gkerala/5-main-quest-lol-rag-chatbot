@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { MenuCard, SurveyCard } from "./Beginner";
-import { isBroad, slangTerms, type Profile } from "./lib/recommend";
+import { isBroad, slangStem, slangTerms, type Profile } from "./lib/recommend";
 import {
   PRESETS, buildMessages, normalizeBaseUrl, checkModels, checkQuotes, judgeAnswer, selectForPrompt, streamChat,
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { askParts, askTopic, isNumericAsk, blockedTopic, otherGame, definitionTerm, factLine, findSkillFacts, findSpellFacts, findPatchFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { askParts, askTopic, isNumericAsk, blockedTopic, otherGame, definitionTerm, factLine, findSkillFacts, findSpellFacts, findPatchFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, dropFalseYes, patchMiss, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -126,7 +126,10 @@ export default function App() {
     // 용어 질문("디나이가 뭐야?")은 그 용어가 들어 있는 근거만 넘긴다. 글자가 비슷한 다른 청크(다이애나 소개)가 섞이지 않게
     // 선수 질문("페이커 연봉")에 챔피언 이름이 없으면 챔피언 전용 자료(소개·스킬·패치)는 뺀다. 페이커 ↔ 파이크 같은 글자 혼동 방지(Q9)
     const playerOnly = rw.players.length && !rw.entities.length;
-    const picked = selectForPrompt(question, playerOnly ? hits.filter((h) => !h.chunk.entities.length) : hits, undefined, rw.entities);
+    const picked0 = selectForPrompt(question, playerOnly ? hits.filter((h) => !h.chunk.entities.length) : hits, undefined, rw.entities);
+    // 질문에 은어 줄기("조지는"의 '조지')가 있으면 그 은어 항목을 상위 근거에 넣는다. 6위로 밀려 빠졌다(12-04 배포 점검 "서폿 조지는 애")
+    const slang = hits.find((h) => h.chunk.type === "concept" && !picked0.includes(h) && question.includes(slangStem(h.chunk.text) ?? "\u0000"));
+    const picked = slang ? [slang, ...picked0.slice(0, -1)] : picked0;
     const onTerm = term ? picked.filter((h) => mentions(h.chunk, term)) : [];
     // 별명 주장("미드를 황족이라 부른대")은 코드가 은어 사전과 맞춰 본다. 확인되면 그 근거만, 아니면 아래에서 코드가 답한다
     const claim = checkClaim(question, pool.chunks);
@@ -139,6 +142,7 @@ export default function App() {
     let answer = "";
     const blocked = blockedTopic(question);
     const other = otherGame(question);
+    const miss = patchMiss(question, rw.entities, docs.chunks);
     // 구절("미드의 별명")은 구절 그대로 없어도 낱말(미드, 별명)이 모두 자료에 있으면 없는 용어로 보지 않는다
     const known = (t: string) => pool.chunks.some((c) => mentions(c, t))
       || (/\s/.test(t) && t.split(/\s+/).map((w) => w.replace(/(의|은|는|이|가|을|를|도|와|과)$/, "")).every((w) => !w || pool.chunks.some((c) => mentions(c, w))));
@@ -158,6 +162,10 @@ export default function App() {
       answer = [...skill.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`),
         ...missingParts.map((t) => `'${t}'은(는) 모두롤 자료에 없어요.`)].join("\n");
       update(id, { answer, facts: facts.map((f) => (skill.includes(f) ? { ...f, direct: true } : f)), status: "done", stage: "판정", quote: "none" });
+    } else if (miss) {
+      const name = docs.aliases.names[rw.entities[0]]?.[/[가-힣]/.test(question) ? "ko" : "en"] ?? rw.entities[0];
+      answer = `${miss.version} 패치노트에는 ${name} 변경이 없어요.` + (miss.nearest ? ` 그 전 가장 가까운 변경은 ${miss.nearest.when} 패치예요 [${miss.nearest.id}].` : "");
+      update(id, { answer, used: miss.nearest ? [{ chunk: miss.nearest, score: 1, method: "bm25" as const }] : [], latest: null, facts: [], status: "done", stage: "판정", quote: "none" });
     } else if (other) {
       answer = `${other}은(는) 모두롤 범위 밖이에요. 모두롤은 리그 오브 레전드(소환사의 협곡) 정보만 답해요.`;
       update(id, { answer, used: [], latest: null, facts: [], status: "done", stage: "판정", quote: "none" });
@@ -176,7 +184,8 @@ export default function App() {
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (strict && weak && !facts.length) {
       answer = REFUSAL;
-      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+      // 근거가 약해 거절할 때는 상관없는 출처·경고를 붙이지 않는다(12-04 배포 점검: "내일 날씨"에 잔나 스킬 출처)
+      update(id, { answer, used: [], latest: null, weak: false, status: "done", stage: "판정", quote: "none" });
     } else {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -187,7 +196,7 @@ export default function App() {
         ambiguous: rw.rewrites.some((r) => r.kind === "ambiguous"),
       }, factLinesFor(facts, latest, changes));
       let raw = "";
-      const status = await streamChat(cfg, messages, ctrl.signal, (t) => { raw += t; answer = maskSlurs(raw, question, used.map((h) => h.chunk.id)); update(id, { answer }); });
+      const status = await streamChat(cfg, messages, ctrl.signal, (t) => { raw += t; answer = dropFalseYes(maskSlurs(raw, question, used.map((h) => h.chunk.id)), question); update(id, { answer }); });
       update(id, { status, stage: status === "cut" ? "응답이 중단됨" : "판정", quote: checkQuotes(answer, used) });
     } catch (e) {
       const message = String(e instanceof Error ? e.message : e);

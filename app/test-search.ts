@@ -97,6 +97,7 @@ console.log("recommend ok", easyTank.map((p) => `${p.profile.ko}(${p.profile.inf
 import { maskSlurs } from "./src/lib/facts.ts";
 assert.equal(maskSlurs("탑신병자 성향이면 탑이 맞아요", "탑 조지는 애 포지션 추천"), "(비하 표현) 성향이면 탑이 맞아요");
 assert.equal(maskSlurs("서포터는 도구가 아니에요", "서폿 뭐해", ["term-도구-ko"]), "서포터는 (비하 표현)가 아니에요");
+assert.equal(maskSlurs("뜻이에요 [term-탑신병자-ko] note-탑신봉자-ko", "뜻 알려줘"), "뜻이에요 [term-탑신병자-ko] note-탑신봉자-ko");
 assert.equal(maskSlurs("만들었던 도구를 휘둘러요", "그웬 누구야", ["champion-16.23.1-gwen-ko"]), "만들었던 도구를 휘둘러요");
 assert.equal(maskSlurs("우리 팀 개백정, 와드싸개", "정글 뭐해"), "우리 팀 (비하 표현), (비하 표현)");
 assert.equal(maskSlurs("탑신병자는 비하 표현이에요", "탑신병자가 무슨 뜻이야?"), "탑신병자는 비하 표현이에요");
@@ -176,3 +177,23 @@ assert.deepEqual(parts6, ["블츠 Q 쿨타임", "블츠 장인 팁 알려줘"]);
 const names = new Set(Object.keys(aliases.champions));
 assert.deepEqual(parts6.filter((p) => !isNumericAsk(p)).map((p) => askTopic(p, names)), ["장인 팁"]);
 console.log("exp4 fixes ok");
+import { slangStem } from "./src/lib/recommend.ts";
+assert.equal(slangStem("○○ 조지다 (조지는, 조지러 가자) (중립): 뜻"), "조지");
+assert.equal(slangStem("갱 (중립): 뜻"), null);
+console.log("slang stem ok");
+import { dropFalseYes } from "./src/lib/facts.ts";
+assert.equal(dropFalseYes("네, 맞아요. 서포터를 시켜요.", "서폿 조지는 애한테 어떤 포지션 시켜?"), "서포터를 시켜요.");
+assert.equal(dropFalseYes("네, 맞아요. 황족이에요.", "미드 별명이 황족 맞아?"), "네, 맞아요. 황족이에요.");
+console.log("false yes ok");
+import { patchMiss } from "./src/lib/facts.ts";
+{
+  const chunks = JSON.parse(readFileSync("public/chunks.json", "utf-8"));
+  const m = patchMiss("26.23 패치에서 야스오 상향됐어?", ["Yasuo"], chunks);
+  assert.equal(m?.version, "26.23"); assert.equal(m?.nearest?.when, "26.22");
+  assert.equal(patchMiss("26.22 패치에서 야스오 뭐 바뀌었어?", ["Yasuo"], chunks), null);
+  assert.equal(patchMiss("야스오 상향됐어?", ["Yasuo"], chunks), null);
+  console.log("patch miss ok");
+}
+assert.equal(maskSlurs("탑을 조지는 사람이에요", "탑 잘하는 애 포지션?"), "탑을 (비하 표현) 사람이에요");
+assert.equal(maskSlurs("탑 조지는 애는 탑을 잘해요", "탑 조지는 애 포지션?"), "탑 조지는 애는 탑을 잘해요");
+console.log("조지다 mask ok");
