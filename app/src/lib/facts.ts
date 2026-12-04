@@ -128,6 +128,32 @@ export function checkClaim(question: string, chunks: Chunk[]): Claim | null {
   return null;
 }
 
+// 두 가지를 묻는 질문(실험 4 Q6): "블츠 Q 쿨타임이랑 블츠 장인 팁" → 수치 쪽은 확정 정보가 있고, 나머지 쪽 주제("장인 팁")가
+// 자료에 없으면 모델이 장인 팁을 R 스킬로 지어냈다. 질문을 나눠 수치가 아닌 쪽의 주제를 뽑는다(챔피언 이름·스킬 키·요청 말 제거).
+const REQUEST_WORDS = /(알려\s*줘|말해\s*줘|가르쳐\s*줘|해\s*줘|뭐야|뭐예요|있어|좀|\?)/g;
+const SKILL_KEYS = new Set(["q", "w", "e", "r", "패시브", "궁", "궁극기"]);
+export function askParts(question: string): string[] {
+  return question.split(/(?:이랑|랑|하고|그리고|및|,)\s+/).map((s) => s.trim()).filter(Boolean);
+}
+export const isNumericAsk = (part: string) => NUMERIC.test(part);
+export function askTopic(part: string, aliasNames: Set<string>): string {
+  return part.replace(REQUEST_WORDS, " ").split(/\s+/).filter((w) => w && !aliasNames.has(w) && !SKILL_KEYS.has(w.toLowerCase())).join(" ").trim();
+}
+
+// 범위 밖 게임(실험 4 Q22): 롤토체스처럼 같은 회사의 다른 게임을 물으면 '추천'이 최신 패치 요약을 불러와 상관없는 답을 늘어놓았다.
+// 모델을 부르지 않고 코드가 범위 밖이라고 답한다.
+const OTHER_GAMES: [RegExp, string][] = [
+  [/롤토체스|롤체|전략적\s*팀\s*전투|\btft\b|teamfight\s*tactics/i, "롤토체스(전략적 팀 전투)"],
+  [/와일드\s*리프트|wild\s*rift/i, "와일드 리프트"],
+  [/발로란트|valorant/i, "발로란트"],
+  [/레전드\s*오브\s*룬테라|룬테라|legends\s*of\s*runeterra/i, "레전드 오브 룬테라"],
+  [/2xko/i, "2XKO"],
+];
+export function otherGame(question: string): string | null {
+  for (const [re, name] of OTHER_GAMES) if (re.test(question)) return name;
+  return null;
+}
+
 // 답하지 않는 주제(PRD 약한 근거 규칙 4): 검색 점수와 상관없이 코드가 거절한다.
 const BLOCKED: [RegExp, string][] = [
   [/핵(?!심)|치트|cheat|hack|매크로|스크립트|script/i, "불법 프로그램(핵·스크립트)"],

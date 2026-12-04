@@ -166,3 +166,13 @@ assert.ok(annie.length && annie.every((f) => f.text.includes("⇒")), JSON.strin
 assert.ok(annie.some((f) => f.text.includes("1,150~3,500") && f.text.includes("1,275~4,000")));
 assert.equal(findPatchFacts("애니 Q 쿨타임?", ["Annie"], chunks, "26.23").length, 0); // 패치 질문이 아니면 없음
 console.log("patch facts ok", annie.length);
+
+// 실험 4 조치: 범위 밖 게임 거절(Q22), 두 가지 질문 중 자료에 없는 쪽 찾기(Q6)
+import { otherGame, askParts, askTopic, isNumericAsk } from "./src/lib/facts.ts";
+assert.equal(otherGame("롤토체스 덱 추천해줘"), "롤토체스(전략적 팀 전투)");
+assert.equal(otherGame("롤드컵 우승팀은?"), null);
+const parts6 = askParts("블츠 Q 쿨타임이랑 블츠 장인 팁 알려줘");
+assert.deepEqual(parts6, ["블츠 Q 쿨타임", "블츠 장인 팁 알려줘"]);
+const names = new Set(Object.keys(aliases.champions));
+assert.deepEqual(parts6.filter((p) => !isNumericAsk(p)).map((p) => askTopic(p, names)), ["장인 팁"]);
+console.log("exp4 fixes ok");

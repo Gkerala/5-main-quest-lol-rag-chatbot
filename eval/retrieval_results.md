@@ -1,4 +1,4 @@
-# 검색 평가 (질문 24개, 자료: 출처 확실 자료 3333개)
+# 검색 평가 (질문 24개, 자료: 출처 확실 자료 3334개)
 
 정답 청크가 검색 결과 K위 안에 있으면 Recall@K = 1. MRR은 정답의 첫 순위의 역수 평균(15위 밖이면 0). LLM을 쓰지 않아 매번 같은 결과가 나온다.
 
@@ -45,7 +45,7 @@
 | Who is Ahri? | 챔피언 소개(영어) | 1 | champion-16.23.1-ahri-en, guide-official-ahri-en, skill-16.23.1-ahri-p-en |
 | Blitzcrank Q cooldown? | 스킬(영어) | 1 | skill-16.23.1-blitzcrank-p-en, skill-16.23.1-blitzcrank-w-en, skill-16.23.1-blitzcrank-r-en |
 | 국밥챔이 뭐야? | 은어 | 1 | term-국밥챔-ko, term-칼챔-ko, term-날먹챔-딸깍챔-ko |
-| 탑신병자 뜻 알려줘 | 은어 | 1 | term-탑신병자-ko, term-망나니-ko, guide-official-top-lane-en |
+| 탑신병자 뜻 알려줘 | 은어 | 1 | term-탑신병자-ko, term-○○-조지다-ko, term-망나니-ko |
 | 억까가 무슨 뜻이야? | 은어 | 1 | term-억까-ko, term-○○싸개-ko, term-벽꿍-ko |
 | 인섹킥이 뭐야? | 은어 | 1 | term-인섹-인섹킥-ko, term-배달-ko, term-벽꿍-ko |
 | 2023 롤드컵 우승팀은? | 롤드컵 | 1 | esports-worlds2023-final-ko, esports-worlds2013-final-ko, esports-worlds2025-final-ko |

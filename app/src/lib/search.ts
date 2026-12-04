@@ -242,7 +242,8 @@ export function latestPatch(chunks: Chunk[]): LatestPatch | null {
 
 /** "최근/이번 패치" 질문이면 최신 패치 청크를 앞으로, 옛 패치 청크는 뺀다. 최신 청크가 없으면 하이라이트를 넣는다. */
 export function preferLatestPatch(question: string, hits: Hit[], chunks: Chunk[], entities: string[] = []): { hits: Hit[]; latest: LatestPatch | null } {
-  const recommend = RECOMMEND.test(question);
+  // 포지션 추천("탑 조지는 애 포지션 추천")은 최신 패치 상향 챔피언과 상관없다. 패치 요약이 근거를 차지하면 엉뚱한 챔피언을 늘어놓았다(실험 4 Q20)
+  const recommend = RECOMMEND.test(question) && !/포지션|position|role/i.test(question);
   if (!recommend && (!RECENT.test(question) || !ABOUT_PATCH.test(question))) return { hits, latest: null };
   const latest = latestPatch(chunks);
   if (!latest) return { hits, latest: null };

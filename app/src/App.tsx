@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, findPatchFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { askParts, askTopic, isNumericAsk, blockedTopic, otherGame, definitionTerm, factLine, findSkillFacts, findSpellFacts, findPatchFacts, gamePatch, withAbilityHaste, expandItemAliases, checkClaim, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -101,6 +101,12 @@ export default function App() {
     const facts = [...withAbilityHaste(question, findSkillFacts(question, rw.entities, pool.chunks), pool.chunks), ...findSpellFacts(question, pool.chunks),
       ...findPatchFacts(question, rw.entities, pool.chunks, latestPatch(pool.chunks)?.version)];
     const directFacts = facts.filter((f) => f.direct);
+    // 두 가지를 묻는 질문(Q6): 수치 쪽은 확정 정보, 나머지 쪽 주제가 자료에 전혀 없으면 코드가 "자료에 없어요"를 붙여 바로 답한다
+    const aliasNames = new Set(Object.keys(docs.aliases.champions));
+    const missingParts = facts.some((f) => f.key !== "patch" && !f.direct) && askParts(question).length > 1
+      ? askParts(question).filter((p) => !isNumericAsk(p)).map((p) => askTopic(p, aliasNames))
+        .filter((t) => t.length >= 2 && !docs.chunks.some((c) => mentions(c, t)))
+      : [];
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
     let qv: number[] | null = null;
@@ -132,6 +138,7 @@ export default function App() {
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
+    const other = otherGame(question);
     // 구절("미드의 별명")은 구절 그대로 없어도 낱말(미드, 별명)이 모두 자료에 있으면 없는 용어로 보지 않는다
     const known = (t: string) => pool.chunks.some((c) => mentions(c, t))
       || (/\s/.test(t) && t.split(/\s+/).map((w) => w.replace(/(의|은|는|이|가|을|를|도|와|과)$/, "")).every((w) => !w || pool.chunks.some((c) => mentions(c, w))));
@@ -145,6 +152,14 @@ export default function App() {
       // 가속을 적용한 쿨타임(소환사 주문·스킬)은 코드 계산으로 바로 답한다. 모델에 맡기면 다른 %·초를 지어냈다(동료 피드백 F4, 12-04 배포 확인)
       // 확정 수치 칸과 본문이 같은 문장으로 두 번 나오지 않게, 본문에만 패치 기준과 출처 [ID]를 붙여 쓴다
       answer = directFacts.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`).join("\n");
+      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+    } else if (missingParts.length) {
+      const skill = facts.filter((f) => f.key !== "patch" && !f.direct);
+      answer = [...skill.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`),
+        ...missingParts.map((t) => `'${t}'은(는) 모두롤 자료에 없어요.`)].join("\n");
+      update(id, { answer, facts: facts.map((f) => (skill.includes(f) ? { ...f, direct: true } : f)), status: "done", stage: "판정", quote: "none" });
+    } else if (other) {
+      answer = `${other}은(는) 모두롤 범위 밖이에요. 모두롤은 리그 오브 레전드(소환사의 협곡) 정보만 답해요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
