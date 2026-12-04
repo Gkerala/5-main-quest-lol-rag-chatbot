@@ -23,9 +23,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button { font: inherit; color: inherit; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-button:hover:not(:disabled) { border-color: var(--gold); }
+/* 상태 구분(사용자 요청 2026-12-04): 올리면 살짝 밝아짐 / 포커스는 흰 테두리 + 파란 빛 / 선택됨(.active)만 빨강 */
+button:hover:not(:disabled) { border-color: #ffffff55; filter: brightness(1.2); }
 button:disabled { opacity: 0.5; cursor: default; }
-button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; box-shadow: 0 0 0 6px #2d7ff966; }
+input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #2d7ff955; }
 input, select { font: inherit; color: inherit; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 
 .shell { max-width: 880px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 0 16px; }
@@ -179,3 +181,7 @@ button, input, select { border-radius: 0; }
 .composer input { border-radius: 0; }
 .beginner { border-radius: 0; transform: skewX(-8deg); background: var(--blue); border: none; color: #fff; }
 .chip, .pill, .mode, .kind, .card, .guide-card, .pick { border-radius: 0; }
+/* 예시 카드: 올리면 바탕만 밝아지고 살짝 떠오름(팀 색 선은 유지) */
+.example:hover:not(:disabled) { border-color: transparent; border-left-color: var(--blue); filter: none; background: #1b2030; transform: translateY(-2px); }
+.example:nth-child(even):hover:not(:disabled) { border-left-color: var(--poor); }
+.example { transition: transform 0.12s, background 0.12s; }
