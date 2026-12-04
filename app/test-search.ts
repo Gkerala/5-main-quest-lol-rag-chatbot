@@ -130,3 +130,11 @@ assert.ok(expandItemAliases("블클은 몇 골드?", chunks).includes("칠흑의
 assert.ok(!expandItemAliases("고속도로가 뭐야?", chunks).includes("고속 연사포"));
 assert.ok(saysAlias("존야를 언제 사?", "존야") && !saysAlias("우주적 통찰력", "우주"));
 console.log("item alias ok");
+
+// 내 서버 추가: 주소 정리(끝 슬래시·/v1)와 잘못된 주소 거절
+import { normalizeBaseUrl } from "./src/lib/api.ts";
+assert.equal(normalizeBaseUrl(" https://abc.ngrok-free.dev/ "), "https://abc.ngrok-free.dev/v1");
+assert.equal(normalizeBaseUrl("https://abc.ngrok-free.dev/v1/"), "https://abc.ngrok-free.dev/v1");
+assert.equal(normalizeBaseUrl("abc.ngrok-free.dev"), null);
+assert.equal(normalizeBaseUrl("javascript:alert(1)"), null);
+console.log("server url ok");

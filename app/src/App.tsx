@@ -3,7 +3,7 @@ import "./App.css";
 import { MenuCard, SurveyCard } from "./Beginner";
 import { isBroad, slangTerms, type Profile } from "./lib/recommend";
 import {
-  PRESETS, buildMessages, checkModels, checkQuotes, judgeAnswer, selectForPrompt, streamChat,
+  PRESETS, buildMessages, normalizeBaseUrl, checkModels, checkQuotes, judgeAnswer, selectForPrompt, streamChat,
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
@@ -43,6 +43,9 @@ function loadCfg(prefix: string, preset: (typeof PRESETS)[number]): ApiConfig {
 export default function App() {
   const [cfg, setCfg] = useState<ApiConfig>(() => loadCfg("", PRESETS[1])); // 기본: 공용 4B (Q1~Q9 실험에서 품질이 가장 좋음)
   const [judgeCfg, setJudgeCfg] = useState<ApiConfig>(() => loadCfg("judge.", PRESETS[1]));
+  // 사용자가 + 로 추가한 서버(colab 등): 이 브라우저에만 저장
+  const [servers, setServers] = useState<Server[]>(loadServers);
+  const saveServers = (next: Server[]) => { setServers(next); localStorage.setItem(SERVERS_KEY, JSON.stringify(next)); };
   const [conn, setConn] = useState<Conn>({ ok: false, message: "확인 중" });
   const [judgeConn, setJudgeConn] = useState<Conn>({ ok: false, message: "확인 중" });
   const [showSettings, setShowSettings] = useState(false);
@@ -208,25 +211,23 @@ export default function App() {
 
       {showSettings && (
         <section className="settings card">
-          <ServerForm title="답변 서버" cfg={cfg} conn={conn}
+          <ServerForm title="답변 서버" cfg={cfg} conn={conn} servers={servers} onServers={saveServers}
             onChange={(c) => save("", c, setCfg)} onCheck={(c) => checkModels(c).then(setConn)} />
-          <ServerForm title="판정 서버 (답변과 다른 모델 권장)" cfg={judgeCfg} conn={judgeConn}
+          <ServerForm title="판정 서버 (답변과 다른 모델 권장)" cfg={judgeCfg} conn={judgeConn} servers={servers} onServers={saveServers}
             onChange={(c) => save("judge.", c, setJudgeCfg)} onCheck={(c) => checkModels(c).then(setJudgeConn)} />
-          <div className="toggle">
-            <button type="button" className={`switch ${verifiedOnly ? "on" : ""}`} aria-pressed={verifiedOnly}
-              title={verifiedOnly
-                ? "켜짐: 공식 자료·위키처럼 출처 링크가 있는 자료로만 답해요. 끄면 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요."
-                : "꺼짐: 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요. 켜면 출처 링크가 있는 자료로만 답해요."}
-              onClick={() => { const v = !verifiedOnly; setVerifiedOnly(v); localStorage.setItem("verifiedOnly", v ? "on" : "off"); }}>
-              {verifiedOnly ? "✔ 출처와 근거가 확실한 자료만 답하기" : "출처와 근거가 확실한 자료만 답하기 (꺼짐)"}
-            </button>
-            <span className="hint">{verifiedOnly ? "제작자 정리는 빼고 답해요" : "제작자 정리도 함께 답해요"}</span>
-          </div>
+          <label className="toggle" title="켜면 공식 자료·위키처럼 출처 링크가 있는 자료로만 답해요. 끄면 제작자가 정리한 내용(근거 미확인 별명·용례 등)도 함께 답에 나와요.">
+            <input type="checkbox" checked={verifiedOnly}
+              onChange={(e) => { setVerifiedOnly(e.target.checked); localStorage.setItem("verifiedOnly", e.target.checked ? "on" : "off"); }} />
+            출처와 근거가 확실한 자료만 답하기
+            <span className="hint">({verifiedOnly
+              ? <>제작자 정리는 <b className="state-off">빼고</b> 답해요</>
+              : <>제작자 정리도 <b className="state-on">함께</b> 답해요</>})</span>
+          </label>
           <label className="toggle">
             <input type="checkbox" checked={strict} onChange={(e) => { setStrict(e.target.checked); localStorage.setItem("strict", e.target.checked ? "on" : "off"); }} />
             근거가 약하면(벡터 1위 유사도 0.55 미만) 모델을 부르지 않고 "자료에서 찾지 못했습니다"로 답하기 (권장)
           </label>
-          <p className="hint">colab 서버는 키를 검사하지 않아 아무 값이나 넣어도 됩니다. 주소·모델명만 이 브라우저에 저장하고 키는 저장하지 않습니다.</p>
+          <p className="hint">colab 서버는 키를 검사하지 않아 키 칸이 없습니다(요청에는 의미 없는 값 "local"을 보냅니다). 주소·모델명만 이 브라우저에 저장합니다.</p>
         </section>
       )}
       {!conn.ok && conn.message !== "확인 중" && (
@@ -418,22 +419,70 @@ function Stages({ stage, running }: { stage: string; running: boolean }) {
   );
 }
 
-function ServerForm({ title, cfg, conn, onChange, onCheck }: {
-  title: string; cfg: ApiConfig; conn: Conn; onChange: (c: ApiConfig) => void; onCheck: (c: ApiConfig) => void;
+type Server = { label: string; baseUrl: string; model: string };
+const SERVERS_KEY = "customServers";
+function loadServers(): Server[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(SERVERS_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((s) => typeof s?.baseUrl === "string" && typeof s?.model === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function ServerForm({ title, cfg, conn, servers, onServers, onChange, onCheck }: {
+  title: string; cfg: ApiConfig; conn: Conn; servers: Server[]; onServers: (s: Server[]) => void;
+  onChange: (c: ApiConfig) => void; onCheck: (c: ApiConfig) => void;
 }) {
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState({ label: "", baseUrl: "", model: "" });
+  const [error, setError] = useState("");
+  const pick = (s: Server) => { const n = { ...cfg, baseUrl: s.baseUrl, model: s.model }; onChange(n); onCheck(n); };
+  const add = () => {
+    const baseUrl = normalizeBaseUrl(draft.baseUrl);
+    const model = draft.model.trim();
+    if (!baseUrl) return setError("주소는 http:// 또는 https:// 로 시작해야 해요(예: https://….ngrok-free.dev/v1)");
+    if (!model) return setError("모델명을 넣어 주세요(예: Qwen/Qwen3.5-0.8B)");
+    const s = { label: draft.label.trim() || `내 서버 ${servers.length + 1}`, baseUrl, model };
+    onServers([...servers.filter((x) => x.baseUrl !== baseUrl || x.model !== model), s]);
+    pick(s);
+    setDraft({ label: "", baseUrl: "", model: "" });
+    setError("");
+    setAdding(false);
+  };
+  const isActive = (s: Server) => cfg.baseUrl === s.baseUrl && cfg.model === s.model;
   return (
     <fieldset>
       <legend>{title}</legend>
       <div className="presets">
         {PRESETS.map((p) => (
-          <button key={p.label} type="button" className={cfg.baseUrl === p.baseUrl ? "active" : ""}
-            onClick={() => { const n = { ...cfg, baseUrl: p.baseUrl, model: p.model }; onChange(n); onCheck(n); }}>
+          <button key={p.label} type="button" className={isActive(p) ? "active" : ""} onClick={() => pick(p)}>
             {p.label}
           </button>
         ))}
+        {servers.map((s) => (
+          <span key={s.baseUrl + s.model} className="custom-server">
+            <button type="button" className={isActive(s) ? "active" : ""} onClick={() => pick(s)} title={`${s.baseUrl} · ${s.model}`}>{s.label}</button>
+            <button type="button" className="remove" aria-label={`${s.label} 삭제`} title="목록에서 삭제"
+              onClick={() => onServers(servers.filter((x) => x !== s))}>×</button>
+          </span>
+        ))}
+        <button type="button" className="add-server" aria-expanded={adding} title="내 colab 서버 추가" onClick={() => setAdding(!adding)}>＋</button>
       </div>
+      {adding && (
+        <div className="add-form">
+          <label>이름 (선택)<input value={draft.label} placeholder="예: 내 colab 4B" onChange={(e) => setDraft({ ...draft, label: e.target.value })} /></label>
+          <label>주소<input value={draft.baseUrl} placeholder="https://….ngrok-free.dev/v1" onChange={(e) => setDraft({ ...draft, baseUrl: e.target.value })} /></label>
+          <label>모델명<input value={draft.model} placeholder="예: Qwen/Qwen3.5-0.8B" onChange={(e) => setDraft({ ...draft, model: e.target.value })} /></label>
+          {error && <span className="bad">{error}</span>}
+          <div className="row">
+            <button type="button" className="primary" onClick={add}>추가하고 연결 확인</button>
+            <button type="button" onClick={() => { setAdding(false); setError(""); }}>취소</button>
+          </div>
+          <span className="hint">이 브라우저에만 저장돼요. colab 서버는 vLLM을 <code>--allowed-origins '["*"]'</code>로 켜야 브라우저에서 연결돼요.</span>
+        </div>
+      )}
       <label>주소 (/v1까지)<input value={cfg.baseUrl} onChange={(e) => onChange({ ...cfg, baseUrl: e.target.value })} /></label>
-      <label>키<input type="password" value={cfg.apiKey} onChange={(e) => onChange({ ...cfg, apiKey: e.target.value })} /></label>
       <label>모델명<input value={cfg.model} onChange={(e) => onChange({ ...cfg, model: e.target.value })} /></label>
       <div className="row">
         <span className={conn.ok ? "ok" : "bad"}>{conn.ok ? "● 연결됨" : `● ${conn.message}`}</span>

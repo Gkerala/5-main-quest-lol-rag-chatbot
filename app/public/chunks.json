@@ -35079,6 +35079,36 @@
   ]
  },
  {
+  "id": "guide-basic-제작자-정리-모두롤-자료-ko",
+  "type": "guide",
+  "lang": "ko",
+  "url": "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot#readme",
+  "title": "롤 기초 (제작자 정리)",
+  "section": "롤 기초 > 제작자 정리 (모두롤 자료)",
+  "text": "제작자 정리 (모두롤 자료): 제작자 정리는 모두롤 제작자가 직접 모은 자료다. 용어 하나에 뜻이 여럿이거나 커뮤니티마다 쓰는 법이 다른 것(예: 원챔, 장인, 올챔, 워웍, 탑신봉자, 역천괴)을 여러 출처의 뜻과 근거 링크째 정리했다. 항목마다 분류가 있다: 사실(공식·위키로 확인), 용례(커뮤니티에서 쓰는 방식), 제작자 경험(외부 근거 없음). 공식 자료처럼 확실한 출처가 아니라서, 챗봇은 이 자료로 답할 때 \"제작자 정리에 따르면\"이라고 밝힌다",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot#readme",
+   "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot/blob/main/data/maker_notes.md"
+  ]
+ },
+ {
+  "id": "guide-basic-모두롤-설정-ko",
+  "type": "guide",
+  "lang": "ko",
+  "url": "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot#readme",
+  "title": "롤 기초 (제작자 정리)",
+  "section": "롤 기초 > 모두롤 설정",
+  "text": "모두롤 설정: 오른쪽 위 ⚙에서 바꾼다. \"출처와 근거가 확실한 자료만 답하기\"를 체크하면(기본) 공식 자료·위키처럼 출처 링크가 있는 자료로만 답하고 제작자 정리는 빼고 답한다. 체크를 풀면 제작자 정리도 함께 답에 쓴다. \"근거가 약하면 … 자료에서 찾지 못했습니다로 답하기\"를 체크하면(기본) 검색된 근거가 약할 때 모델을 부르지 않고 찾지 못했다고 답한다. 서버 목록 옆 ＋로 내 colab 서버 주소와 모델명을 추가할 수 있다",
+  "when": "2026-12",
+  "entities": [],
+  "sources": [
+   "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot#readme",
+   "https://github.com/Gkerala/5-main-quest-lol-rag-chatbot/blob/main/data/maker_notes.md"
+  ]
+ },
+ {
   "id": "spell-summonerbarrier-ko",
   "type": "spell",
   "lang": "ko",

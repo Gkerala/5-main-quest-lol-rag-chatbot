@@ -9,6 +9,13 @@ export const PRESETS = [
   { label: "공용 colab (4B)", baseUrl: "https://gaming-finlike-directive.ngrok-free.dev/v1", model: "cyankiwi/Qwen3.5-4B-AWQ-4bit" },
 ];
 
+/** 주소 정리: 앞뒤 공백·끝 슬래시를 지우고 /v1 로 끝나게 맞춘다. http(s)가 아니면 null. */
+export function normalizeBaseUrl(raw: string): string | null {
+  const u = raw.trim().replace(/\/+$/, "");
+  if (!/^https?:\/\/[^\s/]+/i.test(u)) return null;
+  return u.endsWith("/v1") ? u : `${u}/v1`;
+}
+
 function headers(cfg: ApiConfig): HeadersInit {
   return {
     "ngrok-skip-browser-warning": "1",
@@ -18,7 +25,7 @@ function headers(cfg: ApiConfig): HeadersInit {
 }
 
 export function httpMessage(status: number): string {
-  if (status === 401) return "401: 인증 실패. 서버나 프록시의 키를 확인하세요.";
+  if (status === 401) return "401: 인증 실패. 키를 검사하는 서버라 모두롤(키 칸 없음)로는 연결할 수 없습니다.";
   if (status === 404) return "404: 주소 경로(/v1까지)나 모델명을 확인하세요.";
   if (status === 429) return "429: 요청이 많습니다. 잠시 뒤 다시 시도하세요.";
   if (status >= 500) return `${status}: 서버 오류입니다. 잠시 뒤 다시 시도하세요.`;

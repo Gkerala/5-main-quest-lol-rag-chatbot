@@ -139,8 +139,6 @@ pre { white-space: pre-wrap; background: var(--panel-2); padding: 10px; border-r
 .kind.champion { background: #e0645c33; }
 .kind.overview { background: #93a1bc33; }
 .kind.note { background: #e6b45033; }
-.switch { border-radius: 999px; }
-.switch.on { border-color: var(--good); color: var(--good); background: #3fb37f1a; }
 .mode { font-size: 0.75rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 3px 10px; margin-left: auto; margin-right: 8px; white-space: nowrap; }
 .mode.on { color: var(--good); border-color: #3fb37f66; }
 .beginner { display: inline-block; margin: 0 0 16px; padding: 10px 18px; border-radius: 999px; border-color: var(--gold); background: var(--gold-soft); font-weight: 700; }
@@ -185,3 +183,16 @@ button, input, select { border-radius: 0; }
 .example:hover:not(:disabled) { border-color: transparent; border-left-color: var(--blue); filter: none; background: #1b2030; transform: translateY(-2px); }
 .example:nth-child(even):hover:not(:disabled) { border-left-color: var(--poor); }
 .example { transition: transform 0.12s, background 0.12s; }
+/* 설정 설명 글씨를 또렷하게(사용자 요청 2026-12-04). 설정은 모두 체크박스 */
+.toggle .hint, .settings .hint { color: #d3d8e3; font-size: 0.92rem; }
+/* 바뀐 낱말을 색으로 구분: 빼고 = 파랑(켜짐과 같은 색), 함께 = 노랑 */
+.hint b.state-off { color: var(--blue); background: #2d7ff922; padding: 1px 6px; }
+.hint b.state-on { color: var(--warn); background: #e6b45022; padding: 1px 6px; }
+/* 내 서버 추가(＋): 추가한 서버는 이름 버튼 + 삭제(×) 한 쌍 */
+.custom-server { display: inline-flex; }
+.custom-server .remove { padding: 6px 8px; margin-left: -1px; color: var(--muted); }
+.add-server { font-weight: 800; min-width: 36px; }
+.add-form { display: grid; gap: 8px; border: 1px dashed var(--line); padding: 10px; }
+.add-form .primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+.toggle input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
+.toggle { cursor: pointer; color: #ffffff; }
