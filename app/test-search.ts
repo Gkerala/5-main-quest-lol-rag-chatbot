@@ -86,3 +86,13 @@ const easyTank = recommend(profiles, { style: "Tank", easy: true, range: "melee"
 assert.ok(easyTank.every((p) => p.profile.tags.includes("Tank") && !p.profile.ranged && p.profile.info.difficulty <= 4), JSON.stringify(easyTank.map((p) => p.profile.ko)));
 assert.ok(isBroad("롤 운영은 어떻게 해?") && isBroad("처음인데 뭐부터 해야 해?") && !isBroad("아트록스 Q 쿨타임"));
 console.log("recommend ok", easyTank.map((p) => `${p.profile.ko}(${p.profile.info.difficulty})`).join(", "));
+
+// F2: 비하 표현은 답변에서 순화·생략하고, 질문에 그 단어가 있으면(뜻 질문) 그대로 둔다
+import { maskSlurs } from "./src/lib/facts.ts";
+assert.equal(maskSlurs("탑신병자 성향이면 탑이 맞아요", "탑 조지는 애 포지션 추천"), "(비하 표현) 성향이면 탑이 맞아요");
+assert.equal(maskSlurs("서포터는 도구가 아니에요", "서폿 뭐해", ["term-도구-ko"]), "서포터는 (비하 표현)가 아니에요");
+assert.equal(maskSlurs("만들었던 도구를 휘둘러요", "그웬 누구야", ["champion-16.23.1-gwen-ko"]), "만들었던 도구를 휘둘러요");
+assert.equal(maskSlurs("우리 팀 개백정, 와드싸개", "정글 뭐해"), "우리 팀 (비하 표현), (비하 표현)");
+assert.equal(maskSlurs("탑신병자는 비하 표현이에요", "탑신병자가 무슨 뜻이야?"), "탑신병자는 비하 표현이에요");
+assert.equal(maskSlurs("와드를 박아요", "와드 언제 박아?"), "와드를 박아요");
+console.log("maskSlurs ok");

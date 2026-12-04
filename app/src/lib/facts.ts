@@ -52,6 +52,16 @@ export function blockedTopic(question: string): string | null {
   return null;
 }
 
+// 사람을 부르는 비하 표현(slang_draft.md "비하"): 질문 이해에는 쓰고 답변에는 내지 않는다(사용자 결정 2026-12-03, 동료 피드백 F2).
+// 질문에 그 단어가 있으면(뜻을 묻는 경우) 그대로 두고, 아니면 "(비하 표현)"으로 바꾼다. 순화어(탑신봉자)도 쓰지 않는다(사용자 결정 2026-12-04).
+// "도구"는 그웬 소개·패치 문장에서 일반어로도 쓰여, 비하 뜻 청크(term-도구-ko)가 프롬프트에 들어간 답변에서만 바꾼다.
+// 망나니는 챔피언 소개에도 나와서, 오픈·꼴픽 같은 행동 은어는 일상어와 겹쳐서 뺐다.
+const SLURS = /탑신병자|탑신봉자|개?백정|[가-힣]*싸개|혹덩어리|[가-힣]*충챔/g;
+export function maskSlurs(answer: string, question: string, promptIds: string[] = []): string {
+  const re = promptIds.includes("term-도구-ko") ? new RegExp(`${SLURS.source}|도구`, "g") : SLURS;
+  return answer.replace(re, (w) => (question.includes(w) ? w : "(비하 표현)"));
+}
+
 // 역할극·말투 흉내 요청: 근거로 답할 사실이 없어 정중히 안내한다(사용자 결정 2026-12-03, 선택지 a).
 const ROLEPLAY = /말투|처럼\s*말|흉내|역할\s*극|롤\s*플|빙의|성대\s*모사|연기해|in the voice|talk like|speak like|role\s*-?\s*play/i;
 export function roleplayGuide(question: string, championName: string | null): string | null {

@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -145,7 +145,8 @@ export default function App() {
         recommend: RECOMMEND.test(question),
         ambiguous: rw.rewrites.some((r) => r.kind === "ambiguous"),
       }, factLinesFor(facts, latest, changes));
-      const status = await streamChat(cfg, messages, ctrl.signal, (t) => { answer += t; update(id, { answer }); });
+      let raw = "";
+      const status = await streamChat(cfg, messages, ctrl.signal, (t) => { raw += t; answer = maskSlurs(raw, question, used.map((h) => h.chunk.id)); update(id, { answer }); });
       update(id, { status, stage: status === "cut" ? "응답이 중단됨" : "판정", quote: checkQuotes(answer, used) });
     } catch (e) {
       const message = String(e instanceof Error ? e.message : e);
