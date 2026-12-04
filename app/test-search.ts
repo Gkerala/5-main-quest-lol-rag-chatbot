@@ -68,13 +68,15 @@ import { definitionTerm } from "./src/lib/facts.ts";
 assert.equal(definitionTerm("원챔이 뭐야?"), "원챔");
 assert.equal(definitionTerm("국밥챔 뜻 알려줘"), "국밥챔");
 assert.equal(definitionTerm("아트록스 Q 쿨타임 뭐야?"), "아트록스 Q 쿨타임");
+assert.equal(definitionTerm("마법사하고 딜러 차이가 뭐야?"), null); // F1: 비교 질문은 용어 질문이 아니다
+assert.equal(definitionTerm("탑과 정글 차이 뭐야"), null);
 console.log("define ok");
 assert.ok(rewriteQuery("칼 든 그브 Q 쿨타임", aliases).rewrites.some((w) => w.to === "마스터 이"));
 assert.ok(rewriteQuery("구른다 Q 쿨타임", aliases).rewrites.some((w) => w.kind === "ambiguous"));
 assert.equal(rewriteQuery("새 패치 뭐 바뀌었어", aliases).rewrites.filter((w) => w.from === "새").length, 0);
 console.log("alias crosscheck ok");
 
-import { isBroad, recommend, type Profile } from "./src/lib/recommend.ts";
+import { isBroad, recommend, slangTerms, type Profile } from "./src/lib/recommend.ts";
 const profiles: Profile[] = JSON.parse(readFileSync("public/champions.json", "utf-8"));
 for (const style of ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support"] as const) {
   for (const range of ["melee", "ranged", "any"] as const) {
@@ -85,6 +87,10 @@ for (const style of ["Tank", "Fighter", "Assassin", "Mage", "Marksman", "Support
 const easyTank = recommend(profiles, { style: "Tank", easy: true, range: "melee" });
 assert.ok(easyTank.every((p) => p.profile.tags.includes("Tank") && !p.profile.ranged && p.profile.info.difficulty <= 4), JSON.stringify(easyTank.map((p) => p.profile.ko)));
 assert.ok(isBroad("롤 운영은 어떻게 해?") && isBroad("처음인데 뭐부터 해야 해?") && !isBroad("아트록스 Q 쿨타임"));
+const terms = slangTerms(chunks);
+assert.ok(terms.includes("스노우볼") && terms.includes("가출") && terms.includes("유기"), terms.slice(0, 20).join(","));
+assert.ok(!isBroad("운영에서 스노우볼 굴린다고 아직도 말하죠?", terms)); // F3
+assert.ok(isBroad("롤 운영은 어떻게 해?", terms));
 console.log("recommend ok", easyTank.map((p) => `${p.profile.ko}(${p.profile.info.difficulty})`).join(", "));
 
 // F2: 비하 표현은 답변에서 순화·생략하고, 질문에 그 단어가 있으면(뜻 질문) 그대로 둔다

@@ -102,7 +102,9 @@ export const factLine = (f: SkillFact) => `[${f.chunk.id}] (게임 패치 ${game
 
 // "○○이 뭐야?", "○○ 뜻" 같은 용어 질문에서 용어를 뽑는다. 자료에 그 용어가 없으면 다른 용어의 뜻을 빌려 쓰지 않도록 코드가 막는다.
 const DEFINE = /^\s*['"]?(.{1,15}?)['"]?\s*(?:이|가|은|는|란|이란)?\s*(?:뭐야|뭐예요|뭐에요|뭔가요|뭐임|무슨\s*뜻|뜻이?\s*뭐|뜻\s*알려|무엇인가요|what\s+is|what's)/i;
+// "마법사하고 딜러 차이가 뭐야?" 같은 비교 질문은 용어 하나를 묻는 게 아니라서 뺀다(동료 피드백 F1: 문장 전체를 용어로 보고 막았다).
+const COMPARE = /차이|비교|\svs\.?\s|(?:하고|이랑|랑|와|과)\s/i;
 export function definitionTerm(question: string): string | null {
   const m = question.match(DEFINE);
-  return m ? m[1].trim() : null;
+  return m && !COMPARE.test(m[1]) ? m[1].trim() : null;
 }

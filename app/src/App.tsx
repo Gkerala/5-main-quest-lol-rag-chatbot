@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { MenuCard, SurveyCard } from "./Beginner";
-import { isBroad, type Profile } from "./lib/recommend";
+import { isBroad, slangTerms, type Profile } from "./lib/recommend";
 import {
   PRESETS, buildMessages, checkModels, checkQuotes, judgeAnswer, selectForPrompt, streamChat,
   type ApiConfig, type Judge,
@@ -89,13 +89,14 @@ export default function App() {
     const rw = rewriteQuery(question, docs.aliases);
     // 입문자의 넓은 질문: 챔피언 추천은 설문으로, 운영처럼 넓은 질문은 주제 메뉴로(모델을 부르지 않음)
     const wantsChampion = RECOMMEND.test(question) && /챔|champion/i.test(question);
-    if (!fromGuide && !rw.entities.length && (wantsChampion || isBroad(question))) {
+    if (!fromGuide && !rw.entities.length && (wantsChampion || isBroad(question, slangTerms(docs.chunks)))) {
       openGuide(wantsChampion ? "survey" : "menu", question);
       setInput("");
       return;
     }
     const pool = verifiedOnly ? docs.verified : docs;
-    const facts = [...findSkillFacts(question, rw.entities, pool.chunks), ...findSpellFacts(question, pool.chunks)];
+    const spellFacts = findSpellFacts(question, pool.chunks);
+    const facts = [...findSkillFacts(question, rw.entities, pool.chunks), ...spellFacts];
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
     let qv: number[] | null = null;
@@ -123,6 +124,10 @@ export default function App() {
       answer = guide;
       update(id, { answer, status: "done", stage: "완료", quote: "none" });
       return;
+    } else if (spellFacts.length) {
+      // 소환사 주문 쿨타임은 코드 계산으로 바로 답한다. 모델에 맡기면 다른 %·초를 지어냈다(동료 피드백 F4, 12-04 배포 확인)
+      answer = spellFacts.map((f) => f.text).join("\n");
+      update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });

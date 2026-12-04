@@ -46,8 +46,16 @@ export function recommend(profiles: Profile[], a: Answers, changed: string[] = [
 
 // 범위가 큰 질문(운영, 뭐부터 해야 해 …)은 바로 답하지 않고 주제를 고르게 한다.
 const BROAD = /운영|뭐부터|뭘\s*해야|무엇을\s*해야|어떻게\s*(해야|하면)\s*(잘|이기)|잘하는\s*(법|방법)|^\s*팁|입문|초보|처음(인데|이에요|이야|이라)|기초/;
-export function isBroad(question: string): boolean {
-  return BROAD.test(question);
+/** terms: 은어 사전의 용어 이름(slangTerms). "운영에서 스노우볼 굴린다고…"처럼 구체적인 은어를 물으면 넓은 질문이 아니다(동료 피드백 F3). */
+export function isBroad(question: string, terms: string[] = []): boolean {
+  return BROAD.test(question) && !terms.some((t) => question.includes(t));
+}
+
+/** 은어 청크("스노우볼 (굴리다) (중립): …", "가출 / 유기 (비하): …")의 머리에서 용어 이름을 뽑는다. 한 글자 용어는 다른 말과 겹쳐서 뺀다. */
+export function slangTerms(chunks: { type: string; text: string }[]): string[] {
+  return chunks.filter((c) => c.type === "concept")
+    .flatMap((c) => c.text.split(/\s\(|:/)[0].split(/\s*[/,]\s*/))
+    .map((t) => t.trim()).filter((t) => t.length >= 2 && !t.includes("○"));
 }
 
 export const TOPICS = [
