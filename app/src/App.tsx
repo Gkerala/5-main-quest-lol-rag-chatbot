@@ -160,10 +160,10 @@ export default function App() {
       update(id, { answer, facts: facts.map((f) => (skill.includes(f) ? { ...f, direct: true } : f)), status: "done", stage: "판정", quote: "none" });
     } else if (other) {
       answer = `${other}은(는) 모두롤 범위 밖이에요. 모두롤은 리그 오브 레전드(소환사의 협곡) 정보만 답해요.`;
-      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+      update(id, { answer, used: [], latest: null, facts: [], status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
-      update(id, { answer, status: "done", stage: "판정", quote: "none" });
+      update(id, { answer, used: [], latest: null, facts: [], status: "done", stage: "판정", quote: "none" });
     } else if (claim && !claim.chunk) {
       answer = `'${claim.name}'이(가) ${claim.subject}의 별명이라는 내용은 모두롤 자료에서 확인되지 않아요. 모두롤 은어 사전에 있는 말만 확인해 드릴 수 있어요.`;
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
