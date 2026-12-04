@@ -558,11 +558,18 @@
  },
  "players": {
   "역천괴": "Keria",
+  "케리아": "Keria",
+  "Keria": "Keria",
   "불사대마왕": "Faker",
+  "페이커": "Faker",
+  "Faker": "Faker",
   "대상혁": "Faker",
   "매라": "MadLife",
+  "매드라이프": "MadLife",
+  "MadLife": "MadLife",
   "인섹": "Insec",
-  "인섹킥": "Insec"
+  "인섹킥": "Insec",
+  "Insec": "Insec"
  },
  "names": {
   "Aatrox": {

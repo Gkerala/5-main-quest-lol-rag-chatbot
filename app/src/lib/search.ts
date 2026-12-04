@@ -62,7 +62,7 @@ export function editDistance(a: string, b: string): number {
 
 /** 질문 속 별명·선수 별명·오타를 공식 이름으로 바꾼다. 바꾼 내역도 돌려준다. */
 /** known: 은어 사전 용어처럼 이미 뜻이 있는 낱말. 오타 교정에서 뺀다("디나이" → 다이애나 방지). */
-export function rewriteQuery(query: string, aliases: Aliases, known: string[] = []): { query: string; rewrites: Rewrite[]; entities: string[] } {
+export function rewriteQuery(query: string, aliases: Aliases, known: string[] = []): { query: string; rewrites: Rewrite[]; entities: string[]; players: string[] } {
   const knownKeys = new Set(known.map(squash));
   const isKo = /[가-힣]/.test(query);
   const alias = new Map(Object.entries(aliases.champions).map(([k, v]) => [squash(k), v]));
@@ -70,6 +70,7 @@ export function rewriteQuery(query: string, aliases: Aliases, known: string[] = 
   const official = Object.entries(aliases.names).flatMap(([id, n]) => [[squash(n.ko), id], [squash(n.en), id]] as const);
   const rewrites: Rewrite[] = [];
   const entities = new Set<string>();
+  const foundPlayers = new Set<string>(); // 질문에 나온 선수(닉네임). 챔피언 자료를 근거에서 빼는 데 쓴다
   const nameOf = (id: string) => (isKo ? aliases.names[id].ko : aliases.names[id].en);
 
   // 게임 이름 줄임말: "롤", "LoL" → 리그 오브 레전드 ("롤드컵", "롤토체스"는 그대로)
@@ -104,8 +105,11 @@ export function rewriteQuery(query: string, aliases: Aliases, known: string[] = 
       return names.join(" ") + rest;
     }
     if (players.has(key)) {
-      rewrites.push({ from: base, to: players.get(key)!, kind: "player" });
-      return `${base}(${players.get(key)})${rest}`;
+      const nick = players.get(key)!;
+      foundPlayers.add(nick);
+      if (squash(nick) === key) return tok; // "Faker"처럼 이미 닉네임이면 그대로
+      rewrites.push({ from: base, to: nick, kind: "player" });
+      return `${base}(${nick})${rest}`;
     }
     if (alias.has(key)) {
       const id = alias.get(key)!;
@@ -132,7 +136,7 @@ export function rewriteQuery(query: string, aliases: Aliases, known: string[] = 
     }
     return tok;
   });
-  return { query: out.join(""), rewrites, entities: [...entities] };
+  return { query: out.join(""), rewrites, entities: [...entities], players: [...foundPlayers] };
 }
 
 // ---------- BM25 ----------

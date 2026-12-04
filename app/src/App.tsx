@@ -117,7 +117,9 @@ export default function App() {
     const weak = searched.weak && !latest;
     const term = definitionTerm(question);
     // 용어 질문("디나이가 뭐야?")은 그 용어가 들어 있는 근거만 넘긴다. 글자가 비슷한 다른 청크(다이애나 소개)가 섞이지 않게
-    const picked = selectForPrompt(question, hits, undefined, rw.entities);
+    // 선수 질문("페이커 연봉")에 챔피언 이름이 없으면 챔피언 전용 자료(소개·스킬·패치)는 뺀다. 페이커 ↔ 파이크 같은 글자 혼동 방지(Q9)
+    const playerOnly = rw.players.length && !rw.entities.length;
+    const picked = selectForPrompt(question, playerOnly ? hits.filter((h) => !h.chunk.entities.length) : hits, undefined, rw.entities);
     const onTerm = term ? picked.filter((h) => mentions(h.chunk, term)) : [];
     // 별명 주장("미드를 황족이라 부른대")은 코드가 은어 사전과 맞춰 본다. 확인되면 그 근거만, 아니면 아래에서 코드가 답한다
     const claim = checkClaim(question, pool.chunks);

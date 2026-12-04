@@ -151,3 +151,10 @@ const gukbap = checkClaim("미드를 롤 유저들이 국밥이라 부른데. �
 assert.equal(gukbap?.name, "국밥"); assert.equal(gukbap?.chunk, null);
 assert.equal(checkClaim("미드의 별명이 뭐야?", chunks), null); // 주장이 아니라 질문
 console.log("claim ok");
+
+// Q9: 선수 이름("페이커")을 선수로 알아보고, 챔피언 전용 자료(파이크)는 근거에서 뺀다
+const q9 = rewriteQuery("페이커 연봉 얼마야?", aliases);
+assert.deepEqual(q9.players, ["Faker"]); assert.equal(q9.entities.length, 0);
+assert.ok(chunks.find((c) => c.id === "champion-16.23.1-pyke-ko")!.entities.length > 0, "파이크 소개는 챔피언 자료");
+assert.deepEqual(rewriteQuery("Faker 우승 몇 번?", aliases).players, ["Faker"]);
+console.log("player ok");

@@ -76,6 +76,9 @@ def build_slang():
                 nick = player.split("(")[1].split(",")[0].strip(" )") if "(" in player else player
                 for alias in split_names(term.split("(")[0]):
                     players[alias] = nick
+                # 선수 이름 자체(한글 "페이커", 영문 "Faker")도 선수로 알아보게 넣는다(Q9: 페이커 ↔ 파이크 혼동)
+                players[player.split("(")[0].strip()] = nick
+                players[nick] = nick
                 link = re.search(r"\((https?://[^)]+)\)", source)
                 text = f"{term}: {player}의 별명 ({kind}). {re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', source)}"
                 url = link.group(1) if link else MADE_BY_ME
