@@ -7,7 +7,7 @@ import {
   type ApiConfig, type Judge,
 } from "./lib/api";
 import { embedQuery, type Progress } from "./lib/embedding";
-import { blockedTopic, definitionTerm, factLine, findSkillFacts, gamePatch, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
+import { blockedTopic, definitionTerm, factLine, findSkillFacts, findSpellFacts, gamePatch, maskSlurs, roleplayGuide, type SkillFact } from "./lib/facts";
 import { Bm25, RECOMMEND, hybridLms, latestPatch, latestPatchChanges, preferLatestPatch, rewriteQuery, type Aliases, type Chunk, type Hit, type LatestPatch, type Rewrite } from "./lib/search";
 
 type Turn = {
@@ -95,7 +95,7 @@ export default function App() {
       return;
     }
     const pool = verifiedOnly ? docs.verified : docs;
-    const facts = findSkillFacts(question, rw.entities, pool.chunks);
+    const facts = [...findSkillFacts(question, rw.entities, pool.chunks), ...findSpellFacts(question, pool.chunks)];
     setTurns((ts) => [...ts, { id, question, answer: "", rewrites: rw.rewrites, hits: [], used: [], facts, weak: false, stage: "임베딩", status: "running" }]);
     setInput("");
     let qv: number[] | null = null;
@@ -399,7 +399,7 @@ function factLinesFor(facts: SkillFact[], latest?: LatestPatch | null, changes?:
   ];
 }
 
-const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개", note: "제작자 정리", guide: "기초" };
+const KIND: Record<string, string> = { skill: "스킬", patch: "패치", concept: "은어", esports: "롤드컵", champion: "챔피언", overview: "소개", note: "제작자 정리", guide: "기초", spell: "소환사 주문", rune: "룬", item: "아이템" };
 const STAGES = ["임베딩", "검색", "생성", "판정"];
 
 function Stages({ stage, running }: { stage: string; running: boolean }) {

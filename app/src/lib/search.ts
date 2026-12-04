@@ -5,6 +5,8 @@
 export type Chunk = {
   id: string; type: string; lang: string; url: string; title: string;
   section: string; text: string; when: string; entities: string[]; vector?: number[];
+  // 소환사 주문·룬·아이템(build_spells.py): 코드가 쿨타임을 계산할 때 쓴다
+  name?: string; cooldown?: number; spellHaste?: number; aliases?: string[];
 };
 export type Aliases = {
   champions: Record<string, string>;

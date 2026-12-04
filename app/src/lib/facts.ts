@@ -41,6 +41,28 @@ export function findSkillFacts(question: string, entities: string[], chunks: Chu
   return facts;
 }
 
+// 소환사 주문 쿨타임(동료 피드백 F4): "우통 들고 쿨감신 가면 점멸 몇 초?"처럼 주문 이름과 가속 출처(룬·아이템, 은어 포함)가
+// 질문에 있으면 Data Dragon 수치로 코드가 계산한다. 실제 대기시간 = 기본 × 100 ÷ (100 + 가속 합).
+const SPELL_NUMERIC = /쿨|재사용|대기|몇\s*초|cooldown|\bcd\b/i;
+export function findSpellFacts(question: string, chunks: Chunk[]): SkillFact[] {
+  if (!SPELL_NUMERIC.test(question)) return [];
+  const ko = /[가-힣]/.test(question);
+  const q = question.toLowerCase();
+  const named = (c: Chunk) => [c.name, ...(c.aliases ?? [])].some((n) => n && q.includes(n.toLowerCase()));
+  const mine = chunks.filter((c) => c.lang === (ko ? "ko" : "en"));
+  const sources = mine.filter((c) => c.spellHaste && named(c));
+  const haste = sources.reduce((s, c) => s + c.spellHaste!, 0);
+  return mine.filter((c) => c.type === "spell" && c.cooldown && named(c)).map((chunk) => {
+    const base = chunk.cooldown!;
+    const real = Math.round((base * 100) / (100 + haste) * 100) / 100; // 게임 표시와 같게 소수 둘째 자리
+    const parts = sources.map((c) => `${c.name} ${c.spellHaste}`).join(" + ");
+    const text = ko
+      ? `${chunk.name} 기본 재사용 대기시간 ${base}초.` + (haste ? ` 소환사 주문 가속 ${haste}(${parts})를 적용하면 ${base} × 100 ÷ (100 + ${haste}) = 약 ${real}초.` : "")
+      : `${chunk.name} base cooldown ${base}s.` + (haste ? ` With ${haste} Summoner Spell Haste (${parts}): ${base} × 100 / (100 + ${haste}) ≈ ${real}s.` : "");
+    return { chunk, key: "spell", text };
+  });
+}
+
 // 답하지 않는 주제(PRD 약한 근거 규칙 4): 검색 점수와 상관없이 코드가 거절한다.
 const BLOCKED: [RegExp, string][] = [
   [/핵(?!심)|치트|cheat|hack|매크로|스크립트|script/i, "불법 프로그램(핵·스크립트)"],

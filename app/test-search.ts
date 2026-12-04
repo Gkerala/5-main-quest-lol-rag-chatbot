@@ -96,3 +96,13 @@ assert.equal(maskSlurs("우리 팀 개백정, 와드싸개", "정글 뭐해"), "
 assert.equal(maskSlurs("탑신병자는 비하 표현이에요", "탑신병자가 무슨 뜻이야?"), "탑신병자는 비하 표현이에요");
 assert.equal(maskSlurs("와드를 박아요", "와드 언제 박아?"), "와드를 박아요");
 console.log("maskSlurs ok");
+
+// F4: 소환사 주문 쿨타임을 가속 출처(은어 포함)로 코드가 계산
+import { findSpellFacts } from "./src/lib/facts.ts";
+const [flash] = findSpellFacts("우통 들고 쿨감신 가면 점멸 몇 초야?", chunks);
+assert.ok(flash?.text.includes("약 234.38초"), JSON.stringify(flash?.text));
+assert.ok(findSpellFacts("점멸 쿨 몇 초?", chunks)[0]?.text.startsWith("점멸 기본 재사용 대기시간 300초."));
+assert.equal(findSpellFacts("점멸 어떻게 써?", chunks).length, 0);
+assert.ok(findSpellFacts("Flash cooldown with Cosmic Insight?", chunks)[0]?.text.includes("≈ 254.24s"));
+assert.ok(findSpellFacts("우통 들면 점멸 쿨 몇 초?", chunks)[0]?.text.includes("약 254.24초")); // 사용자 게임 내 확인 2026-12-04
+console.log("spell facts ok");

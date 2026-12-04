@@ -10,10 +10,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["skill", "patch", "term", "esports", "champion", "overview", "guide"]
+SOURCES = ["skill", "patch", "term", "esports", "champion", "overview", "guide", "spell"]
 MIN_CHARS = 120
 MAX_CHARS = 900
-KEEP_SEPARATE = {"term", "esports", "champion", "overview", "guide"}
+KEEP_SEPARATE = {"term", "esports", "champion", "overview", "guide", "spell"}
 
 
 def group_key(c: dict) -> tuple:
