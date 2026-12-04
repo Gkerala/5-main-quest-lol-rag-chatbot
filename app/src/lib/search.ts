@@ -61,7 +61,9 @@ export function editDistance(a: string, b: string): number {
 }
 
 /** 질문 속 별명·선수 별명·오타를 공식 이름으로 바꾼다. 바꾼 내역도 돌려준다. */
-export function rewriteQuery(query: string, aliases: Aliases): { query: string; rewrites: Rewrite[]; entities: string[] } {
+/** known: 은어 사전 용어처럼 이미 뜻이 있는 낱말. 오타 교정에서 뺀다("디나이" → 다이애나 방지). */
+export function rewriteQuery(query: string, aliases: Aliases, known: string[] = []): { query: string; rewrites: Rewrite[]; entities: string[] } {
+  const knownKeys = new Set(known.map(squash));
   const isKo = /[가-힣]/.test(query);
   const alias = new Map(Object.entries(aliases.champions).map(([k, v]) => [squash(k), v]));
   const players = new Map(Object.entries(aliases.players).map(([k, v]) => [squash(k), v]));
@@ -113,7 +115,7 @@ export function rewriteQuery(query: string, aliases: Aliases): { query: string; 
       return to + rest;
     }
     // 오타: 자모 편집 거리. 3음절 이상, 거리 1(5음절 이상은 2)까지만
-    if ([...base].length >= MIN_TYPO_SYLLABLES && /[가-힣a-z]/i.test(base)) {
+    if ([...base].length >= MIN_TYPO_SYLLABLES && /[가-힣a-z]/i.test(base) && !knownKeys.has(key)) {
       const j = toJamo(key);
       const limit = [...base].length >= 5 ? 2 : 1;
       let best: { id: string; d: number } | null = null;

@@ -20,11 +20,11 @@ type Turn = {
 type Conn = { ok: boolean; message: string };
 
 const EXAMPLES = [
-  { tag: "기본", q: "롤이 뭐야?" },
+  { tag: "기본", q: "🌱 롤이 처음이에요", guide: true }, // 누르면 입문 주제 메뉴
   { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "챔피언", q: "다리우스가 누구야?" },
   { tag: "스킬 수치", q: "아트록스 Q 쿨타임 뭐야?" },
-  { tag: "은어", q: "국밥챔이 뭐야?" },
+  { tag: "은어", q: "디나이가 뭐야?" },
   { tag: "롤드컵", q: "2023 롤드컵 우승팀은?" },
 ];
 const REASONS = ["정보가 틀려요", "원하는 정보가 없어요", "출처와 답변 내용이 달라요", "너무 길거나 어려워요", "기타"];
@@ -88,7 +88,7 @@ export default function App() {
   async function ask(question: string, fromGuide = false) {
     if (!docs || !question.trim()) return;
     const id = Date.now();
-    const rw0 = rewriteQuery(question, docs.aliases);
+    const rw0 = rewriteQuery(question, docs.aliases, slangTerms(docs.chunks)); // 은어는 오타 교정에서 뺀다
     const rw = { ...rw0, query: expandItemAliases(rw0.query, docs.chunks) }; // 아이템 줄임말 → 정식 이름
     // 입문자의 넓은 질문: 챔피언 추천은 설문으로, 운영처럼 넓은 질문은 주제 메뉴로(모델을 부르지 않음)
     const wantsChampion = RECOMMEND.test(question) && /챔|champion/i.test(question);
@@ -115,12 +115,15 @@ export default function App() {
     // "최근/이번 패치" 질문은 자료의 최신 패치를 코드가 정하고 그 청크를 앞에 둔다
     const { hits, latest } = preferLatestPatch(question, searched.hits, pool.chunks, rw.entities);
     const weak = searched.weak && !latest;
-    const used = selectForPrompt(question, hits, undefined, rw.entities);
+    const term = definitionTerm(question);
+    // 용어 질문("디나이가 뭐야?")은 그 용어가 들어 있는 근거만 넘긴다. 글자가 비슷한 다른 청크(다이애나 소개)가 섞이지 않게
+    const picked = selectForPrompt(question, hits, undefined, rw.entities);
+    const onTerm = term ? picked.filter((h) => mentions(h.chunk, term)) : [];
+    const used = onTerm.length ? onTerm : picked;
     const changes = latest ? latestPatchChanges(pool.chunks, latest.version, /[가-힣]/.test(question) ? "ko" : "en") : null;
     update(id, { hits, used, latest, weak: weak && !facts.length, stage: "생성" });
     let answer = "";
     const blocked = blockedTopic(question);
-    const term = definitionTerm(question);
     const missingTerm = term && !rw.entities.length && !rw.rewrites.length && !pool.chunks.some((c) => mentions(c, term)) ? term : null;
     const guide = roleplayGuide(question, rw.entities[0] ? docs.aliases.names[rw.entities[0]][/[가-힣]/.test(question) ? "ko" : "en"] : null);
     if (guide) {
@@ -249,11 +252,10 @@ export default function App() {
           <section className="hero">
             <h2>무엇이 궁금하세요?</h2>
             <p>패치 변경점 · 챔피언 스킬 수치 · 아이템·룬·소환사 주문 · 은어와 별명 · 롤드컵 결승 기록을 찾아 드려요.</p>
-            <button className="beginner" onClick={() => openGuide("menu", "처음이에요")} disabled={!docs}>🌱 롤이 처음이에요</button>
             <p className="ask-hint">어떻게 질문해야 할지 모르겠다면?</p>
             <div className="examples">
               {EXAMPLES.map((e) => (
-                <button key={e.q} className="example" onClick={() => ask(e.q)} disabled={!docs}>
+                <button key={e.q} className="example" onClick={() => ("guide" in e ? openGuide("menu", "처음이에요") : ask(e.q))} disabled={!docs}>
                   <span className="tag">{e.tag}</span>{e.q}
                 </button>
               ))}

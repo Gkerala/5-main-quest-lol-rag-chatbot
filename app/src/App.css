@@ -141,7 +141,6 @@ pre { white-space: pre-wrap; background: var(--panel-2); padding: 10px; border-r
 .kind.note { background: #e6b45033; }
 .mode { font-size: 0.75rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 3px 10px; margin-left: auto; margin-right: 8px; white-space: nowrap; }
 .mode.on { color: var(--good); border-color: #3fb37f66; }
-.beginner { display: inline-block; margin: 0 0 16px; padding: 10px 18px; border-radius: 999px; border-color: var(--gold); background: var(--gold-soft); font-weight: 700; }
 .guide-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .guide-card p { margin: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -177,7 +176,6 @@ button, input, select { border-radius: 0; }
 .fact-head { color: var(--blue); }
 .send { border-radius: 0; background: var(--poor); color: #fff; transform: skewX(-8deg); }
 .composer input { border-radius: 0; }
-.beginner { border-radius: 0; transform: skewX(-8deg); background: var(--blue); border: none; color: #fff; }
 .chip, .pill, .mode, .kind, .card, .guide-card, .pick { border-radius: 0; }
 /* 예시 카드: 올리면 바탕만 밝아지고 살짝 떠오름(팀 색 선은 유지) */
 .example:hover:not(:disabled) { border-color: transparent; border-left-color: var(--blue); filter: none; background: #1b2030; transform: translateY(-2px); }

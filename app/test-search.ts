@@ -138,3 +138,8 @@ assert.equal(normalizeBaseUrl("https://abc.ngrok-free.dev/v1/"), "https://abc.ng
 assert.equal(normalizeBaseUrl("abc.ngrok-free.dev"), null);
 assert.equal(normalizeBaseUrl("javascript:alert(1)"), null);
 console.log("server url ok");
+
+// 은어(디나이)는 챔피언 이름(다이애나) 오타로 고치지 않는다
+assert.equal(rewriteQuery("디나이가 뭐야?", aliases, slangTerms(chunks)).rewrites.length, 0);
+assert.ok(rewriteQuery("아트록수 패치", aliases, slangTerms(chunks)).rewrites.some((w) => w.kind === "typo")); // 진짜 오타는 그대로 고친다
+console.log("known words ok");
