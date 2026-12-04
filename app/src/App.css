@@ -1,28 +1,24 @@
+/* 디자인: e스포츠 중계 그래픽(사용자 선택 2026-12-04). 블루·레드 팀 색, 항상 다크.
+   --gold는 강조색 이름으로 남겨 두고 값만 레드로 바꿨다(기존 규칙을 그대로 쓰려고). */
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap');
 :root {
-  --bg: #0b1220;
-  --panel: #121b2e;
-  --panel-2: #18243b;
-  --line: #24324d;
-  --text: #e6ebf5;
-  --muted: #93a1bc;
-  --gold: #d4ad5f;
-  --gold-soft: #d4ad5f22;
-  --blue: #5aa9e6;
-  --good: #3fb37f;
-  --poor: #e0645c;
+  --bg: #07080c;
+  --panel: #11131a;
+  --panel-2: #181b24;
+  --line: #232838;
+  --text: #ffffff;
+  --muted: #8b93a7;
+  --gold: #ff4655;
+  --gold-soft: #ff465514;
+  --blue: #2d7ff9;
+  --good: #2d7ff9;
+  --poor: #ff4655;
   --warn: #e6b450;
   color-scheme: dark;
   font-family: "Pretendard", system-ui, "Malgun Gothic", sans-serif;
-  background: var(--bg);
+  background: linear-gradient(135deg, #0b1430 0%, #07080c 40%, #07080c 60%, #2a0b12 100%) fixed;
   color: var(--text);
   line-height: 1.55;
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f6fa; --panel: #ffffff; --panel-2: #f0f2f7; --line: #dde2ec;
-    --text: #1b2333; --muted: #5d6a82; --gold: #a97b22; --gold-soft: #a97b2218; --blue: #1f6fb2;
-    color-scheme: light;
-  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -161,3 +157,25 @@ pre { white-space: pre-wrap; background: var(--panel-2); padding: 10px; border-r
 .pick-name small { color: var(--muted); font-weight: 400; margin-left: 4px; }
 .pick ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
 .kind.guide { background: #5aa9e633; }
+
+/* e스포츠 중계 그래픽: 굵은 제목, 블루·레드 선, 각진 모서리, 비스듬한 태그·버튼 */
+body { background: transparent; }
+.brand h1, .hero h2 { font-family: "Black Han Sans", "Pretendard", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+.hero h2 { font-size: 2.4rem; font-style: italic; }
+.hero h2::after { content: ""; display: block; width: 120px; height: 4px; margin: 10px auto 0; background: linear-gradient(90deg, var(--blue) 50%, var(--poor) 50%); }
+.topbar { border-bottom: 2px solid; border-image: linear-gradient(90deg, var(--blue), var(--poor)) 1; background: #07080cee; }
+button, input, select { border-radius: 0; }
+.example { border: none; border-left: 4px solid var(--blue); border-radius: 0; }
+.example:nth-child(even) { border-left-color: var(--poor); }
+.tag { align-self: flex-start; background: var(--blue); color: #fff; font-weight: 800; padding: 1px 8px; transform: skewX(-12deg); }
+.example:nth-child(even) .tag { background: var(--poor); }
+.bubble.user { border-radius: 0; border: none; background: #ff465522; border-right: 4px solid var(--poor); }
+.bubble.bot { border-radius: 0; border: none; border-left: 4px solid var(--blue); }
+.badge { border-radius: 0; font-weight: 800; }
+.badge b { font-size: 1.4rem; }
+.fact { border-left-color: var(--blue); background: #2d7ff914; }
+.fact-head { color: var(--blue); }
+.send { border-radius: 0; background: var(--poor); color: #fff; transform: skewX(-8deg); }
+.composer input { border-radius: 0; }
+.beginner { border-radius: 0; transform: skewX(-8deg); background: var(--blue); border: none; color: #fff; }
+.chip, .pill, .mode, .kind, .card, .guide-card, .pick { border-radius: 0; }

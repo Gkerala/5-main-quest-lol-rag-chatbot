@@ -20,13 +20,12 @@ type Turn = {
 type Conn = { ok: boolean; message: string };
 
 const EXAMPLES = [
-  { tag: "스킬 수치", q: "아트록스 Q 쿨타임 뭐야?" },
-  { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "기본", q: "롤이 뭐야?" },
+  { tag: "패치", q: "이번 패치에서 애니 뭐 바뀌었어?" },
   { tag: "챔피언", q: "다리우스가 누구야?" },
+  { tag: "스킬 수치", q: "아트록스 Q 쿨타임 뭐야?" },
   { tag: "은어", q: "국밥챔이 뭐야?" },
   { tag: "롤드컵", q: "2023 롤드컵 우승팀은?" },
-  { tag: "이런 건 못 해요", q: "내일 날씨 어때?" },
 ];
 const REASONS = ["정보가 틀려요", "원하는 정보가 없어요", "출처와 답변 내용이 달라요", "너무 길거나 어려워요", "기타"];
 const LOG_KEY = "lol-rag-log";
@@ -126,7 +125,8 @@ export default function App() {
       return;
     } else if (spellFacts.length) {
       // 소환사 주문 쿨타임은 코드 계산으로 바로 답한다. 모델에 맡기면 다른 %·초를 지어냈다(동료 피드백 F4, 12-04 배포 확인)
-      answer = spellFacts.map((f) => f.text).join("\n");
+      // 확정 수치 칸과 본문이 같은 문장으로 두 번 나오지 않게, 주문 수치는 본문에만 패치 기준과 출처 [ID]를 붙여 쓴다
+      answer = spellFacts.map((f) => `${f.text} (게임 패치 ${gamePatch(f.chunk.when)} 기준) [${f.chunk.id}]`).join("\n");
       update(id, { answer, status: "done", stage: "판정", quote: "none" });
     } else if (blocked) {
       answer = `${blocked} 관련 질문에는 답하지 않아요. 게임 규칙 위반이 될 수 있어요.`;
@@ -276,7 +276,7 @@ export default function App() {
                   모두롤 자료의 가장 최근 패치는 <b>{t.latest.version}</b>입니다 (패치노트 {t.latest.published} 공개).
                 </div>
               )}
-              {t.facts.map((f) => (
+              {t.facts.filter((f) => f.key !== "spell").map((f) => (
                 <div key={f.chunk.id + f.key} className="fact">
                   <div className="fact-head">게임 패치 {gamePatch(f.chunk.when)} 기준 (Data Dragon {f.chunk.when}) · 코드가 확인한 수치</div>
                   {f.text}
