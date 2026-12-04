@@ -197,3 +197,5 @@ import { patchMiss } from "./src/lib/facts.ts";
 assert.equal(maskSlurs("탑을 조지는 사람이에요", "탑 잘하는 애 포지션?"), "탑을 (비하 표현) 사람이에요");
 assert.equal(maskSlurs("탑 조지는 애는 탑을 잘해요", "탑 조지는 애 포지션?"), "탑 조지는 애는 탑을 잘해요");
 console.log("조지다 mask ok");
+assert.equal(maskSlurs("공식 방송에서는 탑신봉자로 돌려 말해요", "탑 별명?"), "공식 방송에서는 탑신봉자로 돌려 말해요");
+console.log("탑신봉자 ok");

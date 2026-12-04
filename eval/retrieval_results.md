@@ -1,17 +1,17 @@
-# 검색 평가 (질문 24개, 자료: 출처 확실 자료 3334개)
+# 검색 평가 (질문 24개, 자료: 출처 확실 자료 3322개)
 
 정답 청크가 검색 결과 K위 안에 있으면 Recall@K = 1. MRR은 정답의 첫 순위의 역수 평균(15위 밖이면 0). LLM을 쓰지 않아 매번 같은 결과가 나온다.
 
 | 검색 방식 | 별명·오타 처리 | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR |
 |---|---|---|---|---|---|---|
-| BM25만 | 켬 | 0.50 | 0.79 | 0.92 | 1.00 | 0.672 |
-| BM25만 | 끔 | 0.38 | 0.63 | 0.75 | 0.75 | 0.513 |
+| BM25만 | 켬 | 0.50 | 0.79 | 0.96 | 1.00 | 0.681 |
+| BM25만 | 끔 | 0.38 | 0.63 | 0.75 | 0.75 | 0.527 |
 | 임베딩만 | 켬 | 0.83 | 0.92 | 1.00 | 1.00 | 0.894 |
 | 임베딩만 | 끔 | 0.75 | 0.83 | 0.88 | 0.88 | 0.802 |
 | LMS 하이브리드 | 켬 | 0.83 | 0.92 | 1.00 | 1.00 | 0.894 |
 | LMS 하이브리드 | 끔 | 0.75 | 0.83 | 0.88 | 0.88 | 0.806 |
 | RRF | 켬 | 0.75 | 0.96 | 1.00 | 1.00 | 0.835 |
-| RRF | 끔 | 0.63 | 0.83 | 0.88 | 0.92 | 0.717 |
+| RRF | 끔 | 0.63 | 0.83 | 0.92 | 0.92 | 0.718 |
 
 ## 질문 종류별 (LMS 하이브리드)
 
@@ -46,13 +46,13 @@
 | Blitzcrank Q cooldown? | 스킬(영어) | 1 | skill-16.23.1-blitzcrank-p-en, skill-16.23.1-blitzcrank-w-en, skill-16.23.1-blitzcrank-r-en |
 | 국밥챔이 뭐야? | 은어 | 1 | term-국밥챔-ko, term-칼챔-ko, term-날먹챔-딸깍챔-ko |
 | 탑신병자 뜻 알려줘 | 은어 | 1 | term-탑신병자-ko, term-망나니-ko, guide-official-top-lane-en |
-| 억까가 무슨 뜻이야? | 은어 | 1 | term-억까-ko, term-○○싸개-ko, term-벽꿍-ko |
+| 억까가 무슨 뜻이야? | 은어 | 1 | term-억까-ko, term-○○싸개-ko, term-○○-조지다-ko |
 | 인섹킥이 뭐야? | 은어 | 1 | term-인섹-인섹킥-ko, term-배달-ko, term-벽꿍-ko |
 | 2023 롤드컵 우승팀은? | 롤드컵 | 1 | esports-worlds2023-final-ko, esports-worlds2013-final-ko, esports-worlds2025-final-ko |
 | 2016 롤드컵 결승 MVP 누구야? | 롤드컵 | 1 | esports-worlds2016-final-ko, esports-worlds2026-final-ko, esports-worlds2017-final-ko |
 | 26.23 패치에서 애니 뭐 바뀌었어? | 패치 | 2 | patch-26.23-아레나-챔피언-ko-1, patch-26.23-애니-main-ko-1, patch-26.23-annie-main-en-1 |
 | 아지르 공격 사거리 늘어난 패치 | 패치 | 1 | patch-26.23-아지르-main-ko-1, skill-16.23.1-azir-w-ko, patch-26.23-아레나-r-소환-티버-ko-1 |
-| CS가 뭐야? | 기초 | 1 | guide-basic-cs-미니언-막타-ko, term-크래시-ko, term-cc기-ko |
+| CS가 뭐야? | 기초 | 1 | guide-basic-cs-미니언-막타-ko, term-cc기-ko, term-공중에-뜸-선수-기절-선수-ko |
 | 와드는 왜 설치해? | 기초 | 1 | guide-basic-시야와-와드-ko, item-2055-ko, rune-deepward-ko |
 | 포탑은 무슨 역할이야? | 기초(공식) | 1 | guide-official-포탑-ko, patch-26.23-무작위-총력전-아수라장-체계-ko-1, term-통행료-ko |
 | 롤이 뭐야? | 게임 소개 | 2 | guide-official-리그-오브-레전드란-ko, overview-lol-ko-1, overview-lol-ko-3 |

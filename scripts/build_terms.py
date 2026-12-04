@@ -91,6 +91,9 @@ def build_slang():
             if own and url == SLANG_URL:
                 url = own.group(2)
                 text = text.replace(own.group(0), own.group(1))
+            elif url == SLANG_URL and "추가" in cells[-1]:
+                # 나무위키에서 오지 않고 사용자 요청·피드백으로 직접 쓴 행은 제작자 정리로 표시한다(사용자 결정 2026-12-04, a)
+                url = MADE_BY_ME
             chunks.append({
                 "id": term_id(term, chunks),
                 "type": "concept",
