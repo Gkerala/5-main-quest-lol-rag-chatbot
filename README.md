@@ -35,7 +35,7 @@ LMS의 vLLM Colab 노트북을 복사해 T4 런타임에서 씁니다.
 
 ## 구조
 ```mermaid
-flowchart LR
+flowchart TD
     Q([질문]) --> N["별명, 오타, 금지 주제 처리<br/>코드"]
     N -->|핵, 대리 같은 금지 주제| X([코드가 거절])
     N --> E["질문 임베딩<br/>embeddinggemma-300m, 브라우저 WASM"]
